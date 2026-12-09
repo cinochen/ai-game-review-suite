@@ -30,6 +30,7 @@ jobs:
           cp index.html _site/
           cp .nojekyll _site/
           cp README.md _site/
+          if [ -d docs ]; then mkdir -p _site/docs && cp -r docs/. _site/docs/; fi
           if [ -d src ]; then mkdir -p _site/src && cp -r src/. _site/src/; fi
           find _site -type f | head -20
           du -sh _site
