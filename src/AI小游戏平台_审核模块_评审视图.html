@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 小游戏平台 · 审核与作品管理（四模块评审视图）</title>
+<style>
+#protoFrame{display:none;width:100%;height:100%;border:0;background:#fff}
+/* 右侧点击后，左侧对应章节短暂高亮 */
+.doc .flash-sec{animation:secFlash 1.6s ease}
+@keyframes secFlash{0%{background:rgba(31,108,227,.14)}60%{background:rgba(31,108,227,.06)}100%{background:transparent}}
+
+.wbtn{margin-left:12px;height:26px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);color:#e7ebf2;font-size:12px;cursor:pointer;white-space:nowrap}
+.wbtn:hover{background:rgba(255,255,255,.16)}
+body.wide .pane.doc{width:100%!important;border-right:0}
+body.wide .doc-scroll{max-width:1330px;margin:0 auto}
+body.wide .pane.proto,body.wide .splitter{display:none!important}
+.doc h1.sec,.doc h1:not([class]){scroll-margin-top:14px}
+.doc h1:not([class]){font-size:17px;margin:30px 0 12px;padding-top:16px;border-top:1px solid #eef0f3;display:flex;align-items:center;gap:8px}
+.doc h3.sub-h{display:none}
+.doc figure.fig{margin:14px 0 18px}
+.doc figure.fig svg{width:100%;height:auto;display:block;border:1px solid #e5e6eb;border-radius:8px}
+.doc figure.fig figcaption{font-size:11.5px;color:#86909c;margin-top:6px;text-align:center;line-height:1.6}
+.doc figure.fig{cursor:zoom-in}
+.doc figure.fig.zoom{position:fixed;inset:0;z-index:200;margin:0;padding:3vh 3vw;background:#f5f6f8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:zoom-out}
+.doc figure.fig.zoom svg{max-width:94vw!important;max-height:82vh!important;width:auto!important;border:0}
+.doc figure.fig.zoom figcaption{font-size:12px;margin:0}
+.doc .pill.p0{background:#ffeceb;color:#d93026}
+
+/* ===== 材料缩略图与预览 ===== */
+.mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.mat{border:1px solid #e5e6eb;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .15s}
+.mat:hover{border-color:#b8c0cc}
+.mat .thumb{height:94px;background:#f7f8fa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mat .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mat .nm{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid #f2f4f6;font-size:11.5px;color:#3d4552}
+.mat .nm .stt{font-size:10.5px;white-space:nowrap}
+.docbox{width:100%;height:100%;background:#fff;position:relative;padding:10px;display:flex;flex-direction:column;gap:6px}
+.docbox .bar{height:5px;border-radius:3px;background:#e9edf3}
+.docbox .bar.w80{width:80%}.docbox .bar.w60{width:60%}.docbox .bar.w40{width:40%}
+.docbox .ph{width:30px;height:38px;border-radius:3px;background:#eef1f6;border:1px solid #e3e7ee;flex:0 0 30px}
+.docbox .row{display:flex;gap:7px;align-items:flex-start}
+.docbox .seal{position:absolute;right:9px;bottom:9px;width:28px;height:28px;border:1.5px solid #f0b3b3;border-radius:50%;color:#d98a8a;font-size:7px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)}
+.docbox .ex{position:absolute;top:6px;right:7px;font-size:9px;color:#a9b0bb;background:#f2f3f5;border-radius:3px;padding:0 4px}
+.docbox.lg{height:360px;padding:22px;gap:12px;border:1px solid #e5e6eb;border-radius:8px}
+.docbox.lg .bar{height:9px}
+.docbox.lg .ph{width:90px;height:116px;flex:0 0 90px}
+.matbox{position:fixed;inset:0;z-index:120;background:rgba(15,17,21,.82);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.matbox.on{display:flex}
+.matbox .inner{background:#fff;border-radius:12px;max-width:720px;width:100%;max-height:92vh;overflow:auto}
+.matbox .hd{padding:11px 14px;border-bottom:1px solid #eef0f3;font-size:13px;display:flex;align-items:center;gap:8px}
+.matbox .hd .sp2{margin-left:auto;color:#a9b0bb;cursor:pointer;font-size:16px}
+.matbox .bd{padding:14px}
+.matbox .bd img{width:100%;border-radius:8px;display:block}
+.matbox .tip{color:#86909c;font-size:11.5px;margin-top:10px;line-height:1.7}
+
+/* ===== 玩家端演示 ===== */
+.pv-wrap{display:flex;gap:28px;align-items:flex-start}
+.pv-phone{position:relative;width:360px;height:660px;flex:0 0 auto;background:#fff;
+  border:1px solid #e3e6ec;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(29,33,41,.08)}
+.pv-screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.pv-statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;
+  font-size:11px;color:#86909c;border-bottom:1px solid #f4f5f7}
+.pv-cover{height:190px;background-position:center;background-size:cover;position:relative}
+.pv-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62))}
+.pv-cover-txt{position:absolute;left:16px;bottom:12px;color:#fff;z-index:2}
+.pv-cover-txt b{font-size:16px;display:block}
+.pv-cover-txt small{font-size:11px;opacity:.8}
+.pv-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px}
+.pv-tags{display:flex;gap:6px}
+.pv-tag{font-size:11px;padding:2px 8px;border-radius:9px;background:#f2f3f5;color:#4e5969}
+.pv-desc{font-size:12px;color:#86909c;line-height:1.7}
+.pv-start{margin-top:auto;height:44px;border-radius:9px;background:#1f6ce3;color:#fff;
+  font-size:15px;font-weight:600;border:0;cursor:pointer}
+.pv-start:hover{background:#1a5dc4}
+.pv-hint{margin-top:8px;font-size:11px;color:#a9b0bb;text-align:center}
+.pv-mask{position:absolute;inset:0;background:rgba(15,17,21,.55);display:none;align-items:center;
+  justify-content:center;padding:24px;z-index:5}
+.pv-mask.on{display:flex}
+.pv-modal{background:#fff;border-radius:14px;padding:22px 18px 18px;text-align:center;width:100%}
+.pv-ico{width:46px;height:46px;border-radius:50%;background:#fff4e5;color:#e8930c;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  font-size:24px;font-weight:700;line-height:1}
+.pv-modal h3{font-size:16px;color:#1d2129;margin:0 0 6px}
+.pv-modal p{font-size:12px;color:#86909c;margin:0}
+.pv-reason{margin:12px 0 14px;padding:9px 11px;background:#fafbfc;border:1px solid #eef0f3;
+  border-radius:8px;text-align:left;font-size:12px;color:#4e5969;line-height:1.8}
+.pv-reason b{color:#1d2129}
+.pv-ok{width:100%;height:40px;border-radius:9px;background:#1f6ce3;color:#fff;border:0;
+  font-size:14px;font-weight:600;cursor:pointer}
+.pv-ok:hover{background:#1a5dc4}
+.pv-side{flex:1;min-width:0;font-size:12.5px;color:#4e5969;line-height:1.9}
+.pv-side h3{font-size:13.5px;color:#1d2129;margin:0 0 6px}
+.pv-side ol{padding-left:18px;margin:0 0 14px}
+.pv-side li{margin-bottom:4px}
+.pv-side .k{display:inline-block;min-width:64px;color:#86909c}
+
+.pv-scenes{display:flex;gap:8px;margin-bottom:16px}
+.pv-scene{height:30px;padding:0 14px;border:1px solid #d6dae1;border-radius:15px;background:#fff;
+  font-size:12.5px;color:#4e5969;cursor:pointer}
+.pv-scene.on{background:#1f6ce3;border-color:#1f6ce3;color:#fff}
+.pv-row{display:flex;gap:8px;font-size:12px;line-height:1.8;color:#4e5969}
+.pv-row .k{flex:0 0 auto;color:#86909c}
+.pv-row .v{flex:1;color:#1d2129}
+.pv-ghost{margin-top:8px;width:100%;height:36px;border-radius:9px;background:#fff;
+  border:1px solid #d6dae1;color:#4e5969;font-size:13px;cursor:pointer}
+.pv-ghost:hover{border-color:#b8c0cc}
+
+/* ===== 玩家端：PC 客户端窗口 ===== */
+.pv-client{position:relative;width:100%;height:560px;background:#fff;border:1px solid #e3e6ec;
+  border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(29,33,41,.08);display:flex;flex-direction:column}
+.pv-titlebar{height:34px;flex:0 0 34px;display:flex;align-items:center;gap:6px;padding:0 12px;
+  background:#f7f8fa;border-bottom:1px solid #eef0f3;font-size:11px;color:#86909c}
+.pv-win{width:9px;height:9px;border-radius:50%;background:#dfe3e9}
+.pv-tname{margin-left:8px}
+.pv-tctrl{margin-left:auto;letter-spacing:2px}
+.pv-layout{flex:1;display:flex;min-height:0}
+.pv-sidebar{width:132px;flex:0 0 132px;background:#fafbfc;border-right:1px solid #f0f2f5;
+  padding:12px 10px;display:flex;flex-direction:column;gap:4px}
+.pv-logo{font-size:12px;font-weight:700;color:#1f6ce3;padding:0 6px 10px}
+.pv-nav{font-size:12px;color:#4e5969;padding:7px 8px;border-radius:6px;cursor:default}
+.pv-nav.on{background:#eaf1fd;color:#1f6ce3;font-weight:600}
+.pv-suser{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#4e5969;padding-top:10px}
+.pv-ava{width:20px;height:20px;border-radius:50%;background:#1f6ce3;color:#fff;font-size:10px;
+  display:flex;align-items:center;justify-content:center}
+.pv-content{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.pv-topbar{display:flex;align-items:center;gap:10px}
+.pv-search{flex:1;height:26px;border:1px solid #eef0f3;border-radius:13px;background:#fafbfc;
+  font-size:11.5px;color:#a9b0bb;display:flex;align-items:center;padding:0 12px}
+.pv-tip{font-size:11px;color:#00b06f;background:#e9f8f0;border-radius:9px;padding:2px 8px}
+.pv-banner{flex:1;min-height:150px;max-height:250px;border-radius:10px;background-position:center;background-size:cover;position:relative}
+.pv-banner::after{content:"";position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
+.pv-banner-txt{position:absolute;left:14px;bottom:12px;color:#fff;z-index:2}
+.pv-banner-txt b{font-size:15px;display:block}
+.pv-banner-txt small{font-size:11px;opacity:.8}
+.pv-head{display:flex;align-items:flex-end;gap:12px}
+.pv-head > div{flex:1;min-width:0}
+.pv-play{height:38px;padding:0 26px;border-radius:8px;background:#1f6ce3;color:#fff;border:0;
+  font-size:14px;font-weight:600;cursor:pointer;flex:0 0 auto}
+.pv-play:hover{background:#1a5dc4}
+.pv-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;font-size:12px;
+  color:#4e5969;line-height:1.9}
+.pv-notes h3{font-size:12.5px;color:#1d2129;margin:0 0 4px}
+.pv-notes b{color:#1d2129;font-weight:600}
+@media (max-width:960px){
+  .pv-notes{grid-template-columns:1fr}
+  .pv-client{height:520px}
+}
+
+/* ===== 玩家端弹窗（面向用户） ===== */
+.pv-mask{position:absolute;inset:0;background:rgba(16,18,22,.55);display:none;
+  align-items:center;justify-content:center;padding:24px;z-index:5;backdrop-filter:blur(1px)}
+.pv-mask.on{display:flex}
+.pv-dialog{width:min(420px,94%);background:#fff;border-radius:14px;padding:26px 26px 20px;
+  text-align:center;box-shadow:0 18px 48px rgba(16,18,22,.22)}
+.pv-badge{width:52px;height:52px;border-radius:50%;background:#fff3e0;color:#e08a00;
+  display:flex;align-items:center;justify-content:center;margin:2px auto 14px;
+  font-size:26px;font-weight:700;line-height:1}
+.pv-dialog h3{font-size:18px;color:#12151a;margin:0 0 6px;letter-spacing:.2px}
+.pv-sub{font-size:12.5px;color:#8b9098;margin:0 0 18px;line-height:1.6}
+.pv-info{text-align:left;margin:0;padding:14px 0 0;border-top:1px solid #eef1f5;
+  display:flex;flex-direction:column;gap:9px}
+.pv-line{display:flex;gap:12px;font-size:13px;line-height:1.6}
+.pv-line dt{flex:0 0 64px;color:#8b9098;margin:0}
+.pv-line dd{flex:1;margin:0;color:#12151a}
+.pv-line dd b{color:#b7791f;font-weight:600}
+.pv-note{text-align:left;font-size:11.5px;color:#8b9098;line-height:1.7;
+  background:#fafbfc;border-radius:8px;padding:9px 11px;margin:16px 0 18px}
+.pv-actions{display:flex;gap:10px;justify-content:flex-end}
+.pv-btn{height:38px;padding:0 20px;border-radius:8px;font-size:13.5px;font-weight:600;
+  cursor:pointer;border:1px solid transparent}
+.pv-btn.primary{background:#1f6ce3;color:#fff;min-width:116px}
+.pv-btn.primary:hover{background:#1a5dc4}
+.pv-btn.ghost{background:#fff;color:#4e5969;border-color:#d9dee6;min-width:96px}
+.pv-btn.ghost:hover{border-color:#b9c3d1;color:#1d2129}
+@media (max-width:768px){
+  .pv-dialog{padding:22px 18px 16px}
+  .pv-actions{flex-direction:column-reverse}
+  .pv-btn{width:100%}
+}
+
+/* ===== 玩家端：NN 客户端尺寸（16:9） ===== */
+.pv-client{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;background:#0e0f11;
+  border:1px solid #e3e6ec;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 8px 26px rgba(29,33,41,.12)}
+.pv-titlebar{height:32px;flex:0 0 32px;display:flex;align-items:center;gap:6px;padding:0 12px;
+  background:#f7f8fa;border-bottom:1px solid #e8ebef;font-size:11px;color:#86909c}
+.pv-win{width:9px;height:9px;border-radius:50%;background:#dfe3e9}
+.pv-tname{margin-left:8px}
+.pv-tctrl{margin-left:auto;letter-spacing:2px}
+.pv-game{position:absolute;inset:32px 0 0;background-position:center;background-size:cover}
+.pv-hud{position:absolute;inset:0;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;
+  font-size:11px;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pv-back,.pv-gname,.pv-hud-right{background:rgba(0,0,0,.28);border-radius:4px;padding:2px 8px}
+.pv-hud-right{margin-left:auto;letter-spacing:1px}
+.pv-startpanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;
+  padding:22px 30px;border-radius:14px;background:rgba(12,14,18,.62);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);color:#fff;width:min(340px,86%)}
+.pv-sp-title{font-size:19px;font-weight:700;letter-spacing:.5px}
+.pv-sp-sub{font-size:11.5px;color:rgba(255,255,255,.62);margin:4px 0 16px}
+.pv-play{width:100%;height:40px;border-radius:9px;background:#1f6ce3;color:#fff;border:0;
+  font-size:14px;font-weight:600;cursor:pointer}
+.pv-play:hover{background:#1a5dc4}
+.pv-sp-tip{margin-top:10px;font-size:10.5px;color:rgba(255,255,255,.5)}
+.pv-mask{position:absolute;inset:32px 0 0;background:rgba(0,0,0,.62);display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:5}
+.pv-mask.on{display:flex}
+.pv-dialog{width:min(360px,92%);background:#fff;border-radius:12px;padding:18px 20px 16px;
+  text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.pv-badge{width:40px;height:40px;border-radius:50%;background:#fff3e0;color:#e08a00;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:21px;font-weight:700}
+.pv-dialog h3{font-size:16px;color:#12151a;margin:0 0 4px}
+.pv-sub{font-size:11.5px;color:#8b9098;margin:0 0 12px}
+.pv-info{text-align:left;margin:0;padding:10px 0 0;border-top:1px solid #eef1f5;
+  display:flex;flex-direction:column;gap:6px}
+.pv-line{display:flex;gap:10px;font-size:12px;line-height:1.55}
+.pv-line dt{flex:0 0 58px;color:#8b9098;margin:0}
+.pv-line dd{flex:1;margin:0;color:#12151a}
+.pv-line dd b{color:#b7791f;font-weight:600}
+.pv-note{text-align:left;font-size:10.5px;color:#8b9098;line-height:1.6;background:#fafbfc;
+  border-radius:7px;padding:7px 9px;margin:10px 0 12px}
+.pv-actions{display:flex;gap:8px;justify-content:flex-end}
+.pv-btn{height:32px;padding:0 16px;border-radius:7px;font-size:12.5px;font-weight:600;
+  cursor:pointer;border:1px solid transparent}
+.pv-btn.primary{background:#1f6ce3;color:#fff;min-width:104px}
+.pv-btn.primary:hover{background:#1a5dc4}
+.pv-btn.ghost{background:#fff;color:#4e5969;border-color:#d9dee6;min-width:86px}
+.pv-btn.ghost:hover{border-color:#b9c3d1;color:#1d2129}
+@media (max-width:768px){
+  .pv-dialog{padding:16px 14px 12px}
+  .pv-actions{flex-direction:column-reverse}
+  .pv-btn{width:100%}
+}
+
+/* ===== 玩家端弹窗：简洁版 ===== */
+.pv-client{height:auto !important}
+.pv-dialog{width:min(340px,90%) !important;padding:20px 20px 16px !important;text-align:left !important}
+.pv-badge{width:44px;height:44px;border-radius:50%;background:#fff3e0;color:#e08a00;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:23px;font-weight:700}
+.pv-text{margin:0;font-size:13px;line-height:1.9;color:#1d2129;letter-spacing:.2px}
+.pv-actions{margin-top:18px;display:flex;justify-content:center}
+.pv-btn.primary{width:100%;height:38px;border-radius:8px;background:#1f6ce3;color:#fff;
+  border:0;font-size:14px;font-weight:600;cursor:pointer;min-width:0}
+.pv-btn.primary:hover{background:#1a5dc4}
+
+/* ===== 弹窗微调：3px 圆角 / 黑色按钮 / 右上角关闭 ===== */
+.pv-dialog{border-radius:3px !important;position:relative;padding-top:22px !important}
+.pv-close{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:transparent;
+  color:#a9b0bb;font-size:18px;line-height:22px;text-align:center;cursor:pointer;border-radius:3px;padding:0}
+.pv-close:hover{background:#f2f3f5;color:#12151a}
+.pv-btn.primary,.pv-btn.ghost{border-radius:3px !important}
+.pv-btn.primary{background:#12151a !important;color:#fff !important}
+.pv-btn.primary:hover{background:#000 !important}
+.pv-badge{background:#fff3e0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:#1d2129;background:#f5f6f8;overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;font-size:inherit}
+input,select{font-family:inherit;font-size:12.5px;color:#1d2129}
+
+/* ---------- 顶栏 ---------- */
+.topbar{height:46px;background:#1d2129;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;flex:0 0 46px}
+.topbar .logo{font-size:13.5px;font-weight:600;letter-spacing:.2px}
+.topbar .sep{width:1px;height:16px;background:rgba(255,255,255,.2)}
+.topbar .sub{font-size:12px;color:rgba(255,255,255,.6)}
+.topbar .tag{font-size:10.5px;padding:2px 8px;border-radius:9px;background:rgba(31,108,227,.22);color:#8ab4ff;border:1px solid rgba(31,108,227,.45)}
+.topbar .hint{margin-left:auto;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+/* ---------- 分屏 ---------- */
+.split{display:flex;height:calc(100vh - 46px);min-height:0}
+.pane{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.pane.doc{width:46%;background:#fff;border-right:1px solid #e5e6eb}
+.splitter{width:6px;flex:0 0 6px;cursor:col-resize;background:#f2f3f5;position:relative;transition:background .15s}
+.splitter:hover,.splitter.on{background:#c6d4f5}
+.splitter::after{content:"";position:absolute;left:2px;top:50%;width:2px;height:32px;margin-top:-16px;border-radius:2px;background:#c9ced8}
+.pane.proto{flex:1;background:#f5f6f8}
+
+/* ---------- 左：文档 ---------- */
+.doc-scroll{overflow:auto;padding:26px 34px 80px}
+.doc h1.cover-t{font-size:25px;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+.doc .cover-sub{font-size:12.5px;color:#86909c;margin-bottom:14px}
+.doc .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.doc .chip{font-size:11px;padding:3px 9px;border-radius:11px;background:#eff3fb;color:#1f6ce3;border:1px solid #d6e2f8}
+.doc .chip.warn{background:#fff3e6;color:#d9730d;border-color:#ffdcb8}
+.doc h1.sec{font-size:17px;margin:30px 0 12px;padding-top:16px;border-top:1px solid #eef0f3;display:flex;align-items:center;gap:8px}
+.doc h1.sec:first-of-type{border-top:0;padding-top:0}
+.doc h2{font-size:13.5px;margin:20px 0 8px;color:#1d2129}
+.doc p{font-size:12.8px;line-height:1.85;color:#3d4552;margin-bottom:9px}
+.doc ul{margin:0 0 10px 18px}
+.doc li{font-size:12.8px;line-height:1.8;color:#3d4552;margin-bottom:3px}
+.doc b{color:#1d2129}
+.doc code{font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;background:#f2f3f5;padding:1px 5px;border-radius:4px}
+.doc table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
+.doc th{background:#f7f8fa;text-align:left;font-weight:600;color:#4e5969;padding:7px 9px;border:1px solid #e5e6eb}
+.doc td{padding:7px 9px;border:1px solid #e5e6eb;color:#3d4552;vertical-align:top;line-height:1.65}
+.doc td.c{text-align:center;color:#86909c}
+.doc .note{font-size:12px;color:#4e5969;background:#f7f9ff;border-left:3px solid #1f6ce3;padding:9px 12px;border-radius:0 6px 6px 0;margin:10px 0 16px;line-height:1.75}
+.doc .note.warn{background:#fffaf2;border-left-color:#f5a623}
+.doc .goto{font-size:11px;color:#1f6ce3;font-weight:400;margin-left:6px;padding:2px 8px;border-radius:9px;background:#eff3fb;border:1px solid #d6e2f8}
+.doc .goto:hover{background:#e2ebfb}
+.doc .toc{font-size:12.5px;line-height:2;color:#4e5969;margin:4px 0 20px}
+.doc .toc a{color:#4e5969;text-decoration:none;border-bottom:1px dashed #d6dae1}
+.pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:9px;font-weight:600;white-space:nowrap}
+.pill.p0{background:#ffeceb;color:#d93026}
+.pill.p1{background:#fff6e6;color:#b5730b}
+.pill.new{background:#e8f6ee;color:#0d8b4d}
+
+/* ---------- 右：运营后台 ---------- */
+.p-top{height:44px;flex:0 0 44px;background:#fff;border-bottom:1px solid #e5e6eb;display:flex;align-items:center;gap:12px;padding:0 16px}
+.p-top .brand{font-size:13px;font-weight:600}
+.p-top .badge{font-size:10.5px;padding:2px 8px;border-radius:9px;background:#fff3e6;color:#d9730d;border:1px solid #ffdcb8}
+.p-top .who{margin-left:auto;font-size:11.5px;color:#86909c}
+.p-body{display:flex;flex:1;min-height:0}
+.p-nav{width:186px;flex:0 0 186px;background:#fff;border-right:1px solid #e5e6eb;padding:10px 0;overflow:auto}
+.p-nav .grp{font-size:10.5px;color:#a9b0bb;letter-spacing:.08em;padding:10px 16px 6px}
+.p-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:12.8px;color:#4e5969;cursor:pointer;border-left:2px solid transparent}
+.p-nav a:hover{background:#f7f8fa}
+.p-nav a.on{background:#eff3fb;color:#1f6ce3;border-left-color:#1f6ce3;font-weight:600}
+.p-nav a .cnt{margin-left:auto;font-size:10.5px;background:#ffeceb;color:#d93026;border-radius:9px;padding:0 6px}
+.p-main{flex:1;overflow:auto;padding:18px 20px 40px;min-width:0}
+.pg-title{font-size:17px;font-weight:600;margin-bottom:4px}
+.pg-desc{font-size:12px;color:#86909c;margin-bottom:14px;line-height:1.7}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input[type=text]{height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 10px;width:210px;background:#fff}
+.toolbar select{height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 8px;background:#fff}
+.toolbar .sp{margin-left:auto}
+.btn{height:30px;padding:0 12px;border-radius:6px;border:1px solid #d6dae1;background:#fff;font-size:12.5px;color:#3d4552}
+.btn:hover{border-color:#b8c0cc}
+.btn.primary{background:#1f6ce3;border-color:#1f6ce3;color:#fff}
+.btn.primary:hover{background:#1a5dc4}
+.btn.danger{color:#d93026;border-color:#f8c9c5}
+.btn.danger:hover{background:#fff5f4}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.card{background:#fff;border:1px solid #e5e6eb;border-radius:10px;overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e5e6eb;border-radius:10px;padding:12px 14px}
+.kpi .k{font-size:11.5px;color:#86909c;margin-bottom:6px}
+.kpi .v{font-size:21px;font-weight:700;letter-spacing:-.4px}
+.kpi .v small{font-size:12px;font-weight:500;color:#86909c;margin-left:3px}
+.kpi .f{font-size:11px;color:#a9b0bb;margin-top:4px}
+table.grid{width:100%;border-collapse:collapse;font-size:12.2px}
+table.grid th{background:#fafbfc;text-align:left;font-weight:600;color:#4e5969;padding:8px 10px;border-bottom:1px solid #eef0f3;white-space:nowrap;position:sticky;top:0;z-index:1}
+table.grid td{padding:9px 10px;border-bottom:1px solid #f2f4f6;color:#3d4552;vertical-align:middle}table.grid td.nw,table.grid th.nw{white-space:nowrap}table.grid td.ops-c{white-space:nowrap;text-align:right;width:1%}
+table.grid tr:hover td{background:#fafbfd}
+table.grid tr{cursor:pointer}
+table.grid td.num{font-variant-numeric:tabular-nums}
+table.grid td.r{text-align:right}
+table.grid .sub{display:block;font-size:11px;color:#a9b0bb;margin-top:2px}
+.st{font-size:11px;padding:2px 8px;border-radius:9px;white-space:nowrap;display:inline-block}
+.st.green{background:#e8f6ee;color:#0d8b4d}
+.st.blue{background:#eff3fb;color:#1f6ce3}
+.st.amber{background:#fff6e6;color:#b5730b}
+.st.red{background:#ffeceb;color:#d93026}
+.st.gray{background:#f2f3f5;color:#6b7280}
+.st.purple{background:#f4edff;color:#7a3fd1}
+.ops{display:flex;gap:6px;flex-wrap:nowrap}
+.ops button{font-size:11.5px;color:#1f6ce3;padding:2px 4px;border-radius:4px}
+.ops button:hover{background:#eff3fb}
+.ops button.del{color:#d93026}
+.ops button.del:hover{background:#ffeceb}
+
+/* ---------- 抽屉 ---------- */
+.mask{position:fixed;inset:0;background:rgba(29,33,41,.42);opacity:0;pointer-events:none;transition:opacity .18s;z-index:60}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:480px;max-width:92vw;background:#fff;z-index:70;
+  transform:translateX(102%);transition:transform .22s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(29,33,41,.12)}
+.drawer.on{transform:none}
+.dw-head{padding:16px 20px;border-bottom:1px solid #eef0f3;display:flex;align-items:flex-start;gap:10px}
+.dw-head h3{font-size:15.5px;font-weight:600}
+.dw-head .sub{font-size:11.5px;color:#86909c;margin-top:3px}
+.dw-head .x{margin-left:auto;color:#a9b0bb;font-size:18px;line-height:1;padding:2px 6px}
+.dw-body{flex:1;overflow:auto;padding:16px 20px 28px}
+.dw-foot{padding:12px 20px;border-top:1px solid #eef0f3;display:flex;gap:8px;justify-content:flex-end;background:#fcfcfd}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:8px 10px;font-size:12.5px;margin-bottom:16px}
+.kv dt{color:#86909c}
+.kv dd{color:#1d2129}
+.sub-h{font-size:12px;font-weight:600;color:#4e5969;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.sub-h::before{content:"";width:3px;height:11px;border-radius:2px;background:#1f6ce3}
+.mini{width:100%;border-collapse:collapse;font-size:11.8px;border:1px solid #eef0f3;border-radius:8px;overflow:hidden}
+.mini th{background:#fafbfc;text-align:left;color:#6b7280;font-weight:600;padding:7px 9px;border-bottom:1px solid #eef0f3}
+.mini td{padding:7px 9px;border-bottom:1px solid #f5f6f8;color:#3d4552}
+.mini tr:last-child td{border-bottom:0}
+.tl{position:relative;padding-left:16px;font-size:12px;color:#4e5969}
+.tl::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:1px;background:#e5e6eb}
+.tl .it{position:relative;margin-bottom:10px}
+.tl .it::before{content:"";position:absolute;left:-15px;top:5px;width:7px;height:7px;border-radius:50%;background:#1f6ce3;box-shadow:0 0 0 3px #eff3fb}
+.tl .it .t{color:#a9b0bb;font-size:11px}
+
+/* ---------- 弹窗 / toast ---------- */
+.modal{position:fixed;z-index:80;left:50%;top:22%;transform:translate(-50%,-8px);width:440px;max-width:92vw;background:#fff;
+  border-radius:12px;box-shadow:0 18px 48px rgba(29,33,41,.2);opacity:0;pointer-events:none;transition:.18s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.modal .mh{padding:15px 18px 6px;font-size:15px;font-weight:600}
+.modal .mb{padding:4px 18px 14px;font-size:12.8px;color:#4e5969;line-height:1.75}
+.modal .mb .row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.modal .mb select,.modal .mb input[type=text]{height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 8px;flex:1}
+.modal .mf{padding:10px 18px 16px;display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,12px);background:#1d2129;color:#fff;font-size:12.5px;
+  padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{padding:40px;text-align:center;color:#a9b0bb;font-size:12.5px}
+
+/* ===== 后台：五步进度条 ===== */
+.a-steps{display:flex;align-items:center;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
+.a-step{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#86909c}
+.a-step span{width:20px;height:20px;border-radius:50%;background:#f2f3f5;color:#a9b0bb;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:0 0 auto}
+.a-step.is-done span{background:#e8f6ee;color:#0d8b4d}
+.a-step.is-on span{background:#1f6ce3;color:#fff}
+.a-step.is-on b{color:#1d2129}
+.a-step b{font-weight:500}
+.a-steps > i{flex:0 0 14px;height:1px;background:#e5e8ee}
+/* ================= 排版规范（统一字号层级） ================= */
+.doc{font-size:13px;line-height:1.9;color:#3d4552}
+.doc h1.cover-t{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.4px;color:#14181f;margin:0 0 8px}
+.doc .cover-sub{font-size:12.5px;color:#86909c;margin-bottom:14px}
+.doc .chips{margin-bottom:22px}
+.doc .chip{font-size:11px;line-height:1.6;padding:3px 9px}
+
+/* 章 —— 20px，带上分隔线 */
+.doc h1.sec{display:block;font-size:21px;line-height:1.4;font-weight:700;letter-spacing:-.2px;color:#14181f;
+  margin:40px 0 14px;padding:18px 0 0;border-top:1px solid #e9ebef}
+.doc h1.sec:first-of-type,#c1{border-top:0;margin-top:10px;padding-top:0}
+
+/* 节 —— 16px */
+.doc h2{font-size:16px;line-height:1.5;font-weight:600;letter-spacing:0;color:#1d2129;margin:28px 0 10px}
+
+/* 小节 —— 14px，左侧竖线做层级的第三档 */
+.doc h3{font-size:14px;line-height:1.6;font-weight:600;letter-spacing:0;color:#333b47;
+  margin:20px 0 8px;padding-left:9px;border-left:2px solid #cfe0f7}
+
+/* 正文与列表 */
+.doc p{font-size:13px;line-height:1.9;color:#3d4552;margin:0 0 10px}
+.doc ul{margin:0 0 12px 18px}
+.doc li{font-size:13px;line-height:1.85;color:#3d4552;margin-bottom:4px}
+.doc b,.doc strong{color:#14181f}
+
+/* 表格 */
+.doc table{font-size:12px;margin:10px 0 18px}
+.doc th{font-size:11.8px;font-weight:600;letter-spacing:.02em;padding:8px 10px}
+.doc td{font-size:12px;line-height:1.7;padding:8px 10px}
+.doc td.c{color:#86909c}
+.doc table tbody td:first-child{font-weight:600;color:#1d2129}
+.doc table tbody td:first-child b{font-weight:600}
+
+/* 提示块与图注 */
+.doc .note{font-size:12.2px;line-height:1.8;margin:12px 0 18px}
+.doc figure.fig figcaption{font-size:11.5px;line-height:1.6}
+.doc .toc{font-size:12.5px;line-height:2.05;color:#4e5969;margin:6px 0 22px}
+.doc .goto{font-size:11px;vertical-align:2px;margin-left:8px}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">NN 游戏监管</div>
+  <div class="sep"></div>
+  <div class="sub">AI 小游戏平台 · 审核与作品管理</div>
+  <span class="tag">V1.6 评审稿</span>
+  <span class="tag" style="background:rgba(0,182,119,.16);color:#5ee0b0;border-color:rgba(0,182,119,.4)">审核模块</span>
+  <div class="hint">左：审核模块 PRD（4 节）· 右：对应原型 · 点导航或「右侧查看原型」可双向跳转</div>
+  <button class="wbtn" id="wideBtn" title="收起右侧原型，文档全宽阅读（快捷键 W）">⛶ 宽屏看图</button>
+</header>
+
+<div class="split" id="split">
+  <section class="pane doc">
+    <div class="doc-scroll doc">
+      <h1 class="cover-t">AI 小游戏平台 · 审核与作品管理</h1>
+      <div class="cover-sub">需求文档 · 节选自 V1.6 评审稿 · 2026-12-03</div>
+      <div class="chips">
+        <span class="chip">1　游戏审核（工单池 · AI 预检 · 认领锁）</span>
+        <span class="chip">2　开发者审核（C 端认证申请核验）</span>
+        <span class="chip">3　开发者管理（资质 · 提现 · 处置）</span>
+        <span class="chip warn">4　AI 游戏管理（上架 · 下架 · 归档）</span>
+      </div>
+
+            <div class="toc">
+<a href="#c1">1 游戏审核管理</a> · <a href="#c2">2 开发者认证审核</a> · <a href="#c3">3 开发者管理</a> · <a href="#c4">4 AI 游戏管理</a>
+      </div>
+<h1 class="sec" id="c1">1  游戏审核管理 <button class="goto" data-goto="audit">右侧查看原型 ↗</button></h1>
+      <p>同一张工单，两端都能看到、都能操作，<b>状态必须实时一致</b>。字段与创作者端（tob.html）对齐：AI 预检、提审材料与预览、结论与驳回意见；沙盒试玩与圈画批注本期原型未覆盖。</p>
+
+      <h2 id="c1-1">1.1  工单池</h2>
+      <table>
+        <tr><th style="width:20%">字段</th><th>说明与交互</th></tr>
+        <tr><td>游戏 / 工单</td><td>游戏名加粗，第二行工单号（长号截断，悬浮显示全号）</td></tr>
+        <tr><td>提交方</td><td>开发者名 + 版本号；点开发者名可跳 3</td></tr>
+        <tr><td>风险 / 状态</td><td>风险由 AI 预检给出（低 / 中 / 高）；状态：待初审 / 待复审 / 待终审 / 已完结</td></tr>
+        <tr><td>SLA</td><td>剩余时间；<b>＜6 小时标红</b>，＜2 小时再挂「即将超时」</td></tr>
+      </table>
+
+      <h2 id="c1-2">1.2  审核详情（抽屉）</h2>
+      <ul>
+        <li><b>AI 预检五项</b>：内容安全 / 付费点与申报一致 / 外链 / AI 生成标识 / 未成年人机制；每项给结论与依据片段。</li>
+        <li><b>材料清单与预览</b>：游戏封面、试玩截图、防沉迷四张截图、营业执照、承诺书、AI 生成溯源说明、软著登记证等，
+          按「主体与版权 / 内容说明 / 付费与内购 / 未成年人机制 / 技术信息 / 承诺书」六类归组核对，缺项标红；
+          每项以<b>缩略图</b>呈现，点击放大看原件，角上标核验结论（已核验 / 待人工判断 / 不通过）。</li>
+        <li><b>沙盒试玩</b>：成人 / 未成年账号一键切换，验证时长弹窗与付费拦截是否真实生效；支持圈画批注并截图入库。（本期原型未覆盖）</li>
+        <li><b>结论与意见</b>：通过 → 游戏进入「待上架」并<b>签发审定基线</b>（供 1 比对）；驳回 → 意见必填并附截图，原路推送到创作者端。</li>
+        <li><b>流转记录</b>：每条注明<b>来源端</b>（创作者端 / 系统 / 运营后台）与操作人，可追溯每次状态变化。</li>
+      </ul>
+
+      <h2 id="c1-3">1.3  双端一致的做法（重点）</h2>
+      <table>
+        <tr><th style="width:24%">机制</th><th>规则</th></tr>
+        <tr><td>单一数据源</td><td>不存在两份状态：两端读写同一张工单，任何一端操作都写一条流转</td></tr>
+        <tr><td>认领锁</td><td>任一端打开即加锁 <b>15 分钟</b>，另一端显示「XX 正在处理」并<b>只读</b>；到期自动释放</td></tr>
+        <tr><td>驳回同步</td><td>后台驳回，创作者端立即看到意见与截图并可整改重提；反之亦然</td></tr>
+        <tr><td>权限三级</td><td>初审 / 复审 / 终审不可越级；后台不提供「跳过复审」的隐藏入口</td></tr>
+      </table>
+
+      <h2 id="c1-4">1.4  异常分支</h2>
+      <ul>
+        <li><b>并发认领</b>：后到者提示「已被 XX 认领」，页面转只读，不静默覆盖结论。</li>
+        <li><b>超时</b>：SLA 到期自动升级到主管并通知，工单标记「超时」用于统计。</li>
+        <li><b>材料缺失</b>：打回补充（不算驳回），补齐后回到原环节，不重置流转记录。</li>
+        <li><b>审核期间开发者撤回</b>：工单关闭归档，已产生的预检结果保留。</li>
+      </ul>
+
+      
+<h1 class="sec" id="c2">2  开发者认证审核 <button class="goto" data-goto="devAudit">右侧查看原型 ↗</button></h1>
+      <p>创作者在 C 端提交身份认证后，进入本页审核。<b>认证通过才生成开发者身份</b>，才开放提审与结算权限；
+        不通过也不影响他继续以普通用户身份玩游戏。</p>
+
+      <h2 id="c2-1">2.1  C 端提交了什么</h2>
+      <table>
+        <tr><th style="width:8%">步</th><th style="width:20%">环节</th><th>提交内容</th></tr>
+        <tr><td>①</td><td>选择身份</td><td>企业 或 个人；同一主体只能认证一个创作者账号</td></tr>
+        <tr><td>②</td><td>主体信息</td><td>个人：姓名、身份证号、手机、邮箱；企业：企业名称、统一社会信用代码、法定代表人姓名与身份证号、手机、邮箱</td></tr>
+        <tr><td>③</td><td>证件材料</td><td>个人：身份证正反面；企业：营业执照、ICP 备案或许可证、法人身份证明</td></tr>
+        <tr><td>④</td><td>人脸核验</td><td>活体采集后与公安库比对；采集数据比对完成后 24 小时内销毁</td></tr>
+        <tr><td>⑤</td><td>结算账户</td><td>个人：本人银行卡 + 预留手机号（小额打款验证）；企业：对公账户（打款验证）</td></tr>
+        <tr><td>⑥</td><td>承诺函</td><td>个人签字 / 企业盖章后回传</td></tr>
+      </table>
+
+      <h2 id="c2-2">2.2  后台核验什么</h2>
+      <table>
+        <tr><th style="width:20%">核验项</th><th style="width:42%">判定标准</th><th>不通过时</th></tr>
+        <tr><td>身份真实性</td><td>姓名与身份证号一致；人脸比对通过</td><td>驳回，需重新采集</td></tr>
+        <tr><td>主体一致性</td><td>企业名称、统一社会信用代码与营业执照一致；法人信息与提交一致</td><td>驳回或要求补件</td></tr>
+        <tr><td>账户一致性</td><td>银行卡 / 对公账户名与主体完全一致；小额打款到账</td><td>驳回，该账户不可结算</td></tr>
+        <tr><td>材料完整性</td><td>执照清晰、在有效期内；ICP 主体与企业一致</td><td>要求补件（限 3 次）</td></tr>
+        <tr><td>唯一性</td><td>同一证件号 / 同一企业主体只能绑定一个创作者账号</td><td>驳回并提示走主体变更工单</td></tr>
+        <tr><td>风险核查</td><td>黑名单、失信被执行人、涉诉记录</td><td>驳回或转人工复核</td></tr>
+      </table>
+
+      <h2 id="c2-3">2.3  页面交互</h2>
+      <ul>
+        <li><b>列表</b>：申请人或主体（下方带申请编号）/ 类型（个人 · 企业）/ 提交时间 / 状态（待初审 · 待补件 · 待打款验证 · 已通过 · 已驳回）/ 剩余时限。</li>
+        <li><b>详情抽屉</b>：主体信息、证件图（可放大查看）、人脸核验结果、结算账户与打款状态、承诺函，以及<b>材料原件缩略图</b>（每张带核验结论，点击放大可看原件）。</li>
+        <li><b>动作</b>：通过、驳回（原因必选，六类预置原因 + 备注）、要求补件（补件后重新计时，最多 3 次）、转人工复核（本期原型未覆盖）。</li>
+        <li><b>通过后</b>：自动生成开发者记录（DV-xxxx）并出现在 3 开发者管理，状态「正常」，可立即提审。</li>
+      </ul>
+
+      <h2 id="c2-4">2.4  时效与通知</h2>
+      <table>
+        <tr><th style="width:20%">项目</th><th>规则</th></tr>
+        <tr><td>审核时限</td><td>1–2 个工作日；超时提醒并计入运营时效看板</td></tr>
+        <tr><td>结果通知</td><td>短信 + 站内信；驳回附原因与「重新提交」入口</td></tr>
+        <tr><td>补件计时</td><td>补件后重新起算，不计入首次审核时长</td></tr>
+        <tr><td>数据留存</td><td>人脸采集数据 24 小时内销毁，不留存原图；证件按监管要求加密留存</td></tr>
+      </table>
+      <div class="note">这道闸门与 3 的分工要分清：<b>本页决定「能不能成为开发者」</b>，3 决定「成为开发者之后能提什么、能提多少（提现）」。
+        认证未通过的人，在 3 里根本不会出现。</div>
+
+      
+<h1 class="sec" id="c3">3  开发者管理 <button class="goto" data-goto="dev">右侧查看原型 ↗</button></h1>
+      <p>开发者注册即成为开发者，<b>不需要审核</b>，注册后就能提交游戏。所以这一页不承担准入审批，承担的是「查得到、管得住」。</p>
+
+      <h2 id="c3-1">3.1  列表</h2>
+      <table>
+        <tr><th style="width:20%">字段</th><th>说明与交互</th></tr>
+        <tr><td>开发者</td><td>名称加粗，第二行「编号 · 企业 / 个人」；点整行或「详情」都开抽屉</td></tr>
+        <tr><td>实名 / 资质</td><td>三态：已核验（绿）/ 待核验（橙）/ 不通过（红）；待核验时状态列旁挂「限制提现」</td></tr>
+        <tr><td>在架 / 全部</td><td>两个数分开，一眼看出「交得多、过得少」</td></tr>
+        <tr><td>累计分成</td><td>主数值 + 第二行「待结 ¥x」；右对齐</td></tr>
+        <tr><td>状态</td><td>正常 / 限制 / 新入驻；<b>限制由风控写入</b>，运营只能看不能改</td></tr>
+      </table>
+
+      <h2 id="c3-2">3.2  详情（抽屉三段）</h2>
+      <ul>
+        <li><b>基本信息</b>：编号、类型、实名 / 资质、入驻时间、联系方式、分成比例（标注「可按游戏单独覆盖」）、累计分成与待结。</li>
+        <li><b>上传的游戏</b>：表格「游戏 / 审核或上架状态 / 流水」；点行 → 关闭抽屉、切到 <b>4 AI 游戏管理</b> 并按该开发者自动筛选。</li>
+        <li><b>分成明细（按月）</b>：账期、流水、分成、状态；「查看结算」跳 <b>开发者分成 开发者分成</b>并定位到该开发者。</li>
+      </ul>
+
+      <h2 id="c3-3">3.3  规则与边界</h2>
+      <table>
+        <tr><th style="width:26%">场景</th><th>处理</th></tr>
+        <tr><td>资质未核验</td><td>允许提审、允许上架，但<b>不可提现</b>；分成照常累计，打款时拦截</td></tr>
+        <tr><td>开发者被限制</td><td>已上架游戏可继续在架（除非风控单独处置）；新提审走人工加强审核</td></tr>
+        <tr><td>分成比例变更</td><td>本页<b>只读</b>：比例只能在 分账配置 分账配置里改，且需审批、只对之后生效的订单起作用</td></tr>
+      </table>
+      <div class="note">本页不提供「删除开发者」：开发者与游戏、订单、分成强关联，删除会断链。停用即可（停用后不可提审、不可提现，历史保留）。</div>
+
+      
+<h1 class="sec" id="c4">4  AI 游戏管理 <button class="goto" data-goto="games">右侧查看原型 ↗</button></h1>
+      <p>审核通过后的游戏在这里集中管理。一屏要同时回答三个问题：<b>这游戏好不好</b>（积分）、<b>谁的、怎么分</b>（开发者与分成）、<b>现在能不能玩</b>（状态与渠道）。</p>
+
+      <h2 id="c4-1">4.1  列表</h2>
+      <table>
+        <tr><th style="width:20%">字段</th><th>说明与交互</th></tr>
+        <tr><td>游戏</td><td>名称 + 「编号 · 分类 · 适龄 · 渠道」；渠道为空显示「—」</td></tr>
+        <tr><td>开发者</td><td>名称 + 第二行「分成 20%」，比例来自开发者级，可被游戏覆盖</td></tr>
+        <tr><td>积分</td><td>保留一位小数；无评分显示「—」（审核中的游戏无积分）</td></tr>
+        <tr><td>累计流水</td><td>与 订单管理 同源，只算已支付且未退款部分</td></tr>
+        <tr><td>状态</td><td>待审 / 复审中（审核阶段）→ 待上架 → 在架 →（限流 / 降级）→ 已下架 → 已归档</td></tr>
+      </table>
+      <p>筛选：全部 / 在架 / 待上架 / 已下架；搜索名称与编号。操作列固定三颗：<b>详情 / 上下架 / 归档</b>。</p>
+
+      <h2 id="c4-2">4.2  详情</h2>
+      <ul>
+        <li><b>基础信息</b>：编号、分类与适龄、开发者（+ 分成比例）、积分、累计流水、渠道、状态、上架时间。</li>
+        <li><b>近期订单</b>：订单号 / 金额 / 渠道 / 状态，最多 5 条，超出给「查看全部订单」跳 订单管理 并筛选（本期原型未覆盖）。</li>
+        <li><b>操作区</b>：归档（左，危险）、上架或下架（中）、编辑货架（主按钮）。</li>
+      </ul>
+
+      <h2 id="c4-3">4.3  三个操作的行为</h2>
+      <table>
+        <tr><th style="width:14%">操作</th><th style="width:30%">前置校验</th><th>执行后</th></tr>
+        <tr><td>上架</td><td>审核已通过、素材完整、未被风控冻结</td><td>状态 → 在架、记录上架时间；玩家端立即可见</td></tr>
+        <tr><td>下架</td><td>无</td><td>状态 → 已下架、玩家端不可见；<b>可随时恢复</b>，订单与分成不受影响</td></tr>
+        <tr><td>归档</td><td>二次确认，写清「不可再上架、记录保留」</td><td>状态 → 已归档；从默认列表隐藏，可在归档区找回</td></tr>
+      </table>
+      <div class="note warn"><b>没有「物理删除」</b>：已有订单、分成、审核记录的游戏一旦删除，财务与审计链路就断了。只有从未上架、无任何记录的草稿才允许物理删除（入口在创作者端，不在本后台）。</div>
+
+      <h2 id="c4-4">4.4  状态由谁写入</h2>
+      <p>同一状态机三方写入，以后写入为准并留痕：<b>审核</b>（通过 → 待上架）、<b>运营</b>（上架 / 下架 / 归档）、<b>风控</b>（限流 / 降级 / 下架，带案件号与原因）。
+        运营在列表看到的异常状态，点详情能看到「由哪个案件触发、什么时候解除」。</p>
+
+      
+<p style="color:#a9b0bb;font-size:11.5px;margin-top:30px">— 本节选自完整 PRD 第 5 章 · 右栏为对应原型，数据均为演示 —</p>
+    </div>
+  </section>
+
+  <div class="splitter" id="splitter"></div>
+
+  <section class="pane proto">
+    <div class="p-top">
+      <span class="brand">统一工作区</span>
+      <span class="badge">原型 · 数据为演示</span>
+      <span class="who">运营后台 · 审核与作品管理（4 个页面）</span>
+    </div>
+    <div class="p-body">
+
+      <nav class="p-nav">
+        <div class="grp">运营后台 · 审核与作品管理</div>
+        <a data-page="audit" class="on">游戏审核<span class="cnt">3</span></a>
+        <a data-page="devAudit">开发者审核<span class="cnt">5</span></a>
+        <a data-page="dev">开发者管理<span class="cnt">7</span></a>
+        <a data-page="games">AI 游戏管理</a>
+      </nav>
+
+      <main class="p-main" id="pMain"></main>
+      <iframe id="protoFrame" title="风控处置台原型"></iframe>
+    </div>
+  </section>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="dw-head">
+    <div><h3 id="dwTitle">—</h3><div class="sub" id="dwSub"></div></div>
+    <button class="x" id="dwClose">×</button>
+  </div>
+  <div class="dw-body" id="dwBody"></div>
+  <div class="dw-foot" id="dwFoot"></div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="mh" id="mTitle">确认</div>
+  <div class="mb" id="mBody"></div>
+  <div class="mf" id="mFoot"></div>
+</div>
+<div class="matbox" id="matbox"><div class="inner"><div class="hd"></div><div class="bd"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据（演示） ================= */
+var DEV = [
+  {id:'DV-1001',name:'星野工作室',type:'企业',real:'已核验',games:3,onshelf:2,total:86420,pending:12300,rate:'20%',status:'正常',since:'2026-03-12',contact:'陈亦然 · 138****2210'},
+  {id:'DV-1002',name:'陈亦然',type:'个人',real:'已核验',games:2,onshelf:2,total:23880,pending:4120,rate:'25%',status:'正常',since:'2026-05-08',contact:'陈亦然 · 139****8871'},
+  {id:'DV-1003',name:'青禾工作室',type:'企业',real:'已核验',games:2,onshelf:1,total:41260,pending:0,rate:'20%',status:'正常',since:'2026-02-20',contact:'李青禾 · 137****4402'},
+  {id:'DV-1004',name:'像素工坊',type:'企业',real:'已核验',games:1,onshelf:1,total:9600,pending:1800,rate:'20%',status:'限制',since:'2026-04-02',contact:'王砚 · 186****7731'},
+  {id:'DV-1005',name:'灵栖游戏',type:'企业',real:'已核验',games:2,onshelf:0,total:5240,pending:980,rate:'22%',status:'正常',since:'2026-06-18',contact:'周灵 · 135****9012'},
+  {id:'DV-1006',name:'机械心脏',type:'个人',real:'待核验',games:1,onshelf:0,total:0,pending:0,rate:'25%',status:'新入驻',since:'2026-11-02',contact:'赵一鸣 · 150****3388'},
+  {id:'DV-1007',name:'雾隐长安',type:'企业',real:'已核验',games:1,onshelf:0,total:18700,pending:3400,rate:'20%',status:'正常',since:'2026-08-14',contact:'孙珩 · 133****6671'}
+];
+
+var GAME = [
+  {id:'G-2001',name:'雾隐长安',dev:'DV-1007',status:'复审中',score:4.6,gmv:0,ch:'—',up:'',age:'12+',cat:'解谜 / 剧情'},
+  {id:'G-2002',name:'星际守卫',dev:'DV-1001',status:'在架',score:9.0,gmv:128600,ch:'主站 · 雷神',up:'2026-10-02',age:'12+',cat:'策略'},
+  {id:'G-2003',name:'像素方块塔防',dev:'DV-1002',status:'在架',score:8.6,gmv:64200,ch:'主站 · NN',up:'2026-09-18',age:'6+',cat:'策略'},
+  {id:'G-2004',name:'云端跳跳乐',dev:'DV-1003',status:'在架',score:8.4,gmv:0,ch:'主站',up:'2026-08-30',age:'6+',cat:'休闲'},
+  {id:'G-2005',name:'机甲改装工坊',dev:'DV-1004',status:'限流',score:9.4,gmv:98400,ch:'主站 · 雷神',up:'2026-07-14',age:'12+',cat:'模拟经营'},
+  {id:'G-2006',name:'赛博消消乐',dev:'DV-1005',status:'已下架',score:7.8,gmv:31200,ch:'主站',up:'2026-06-02',age:'12+',cat:'休闲'},
+  {id:'G-2007',name:'银河矿工行动',dev:'DV-1001',status:'在架',score:9.3,gmv:45100,ch:'雷神',up:'2026-10-20',age:'6+',cat:'模拟经营'},
+  {id:'G-2008',name:'深空回响',dev:'DV-1001',status:'降级',score:8.1,gmv:12600,ch:'主站',up:'2026-09-05',age:'16+',cat:'冒险'},
+  {id:'G-2009',name:'灵栖夜话',dev:'DV-1005',status:'待上架',score:8.0,gmv:0,ch:'—',up:'',age:'12+',cat:'解谜'},
+  {id:'G-2010',name:'机械迷城',dev:'DV-1006',status:'待审',score:null,gmv:0,ch:'—',up:'',age:'6+',cat:'解谜'}
+];
+
+var ORDER = [
+  {id:'OR-20261116-0031',game:'星际守卫',dev:'DV-1001',user:'U-8821****',amount:41,ch:'主站',time:'2026-11-16 14:22',status:'已支付'},
+  {id:'OR-20261116-0028',game:'机甲改装工坊',dev:'DV-1004',user:'U-6620****',amount:68,ch:'雷神',time:'2026-11-16 11:05',status:'已完成'},
+  {id:'OR-20261116-0019',game:'像素方块塔防',dev:'DV-1002',user:'U-3391****',amount:24,ch:'NN',time:'2026-11-16 09:41',status:'已支付'},
+  {id:'OR-20261115-0117',game:'星际守卫',dev:'DV-1001',user:'U-1187****',amount:41,ch:'主站',time:'2026-11-15 21:36',status:'退款中'},
+  {id:'OR-20261115-0093',game:'银河矿工行动',dev:'DV-1001',user:'U-7742****',amount:32,ch:'雷神',time:'2026-11-15 19:02',status:'已支付'},
+  {id:'OR-20261115-0061',game:'深空回响',dev:'DV-1001',user:'U-5521****',amount:28,ch:'主站',time:'2026-11-15 15:18',status:'已退款'},
+  {id:'OR-20261114-0208',game:'机甲改装工坊',dev:'DV-1004',user:'U-9013****',amount:68,ch:'主站',time:'2026-11-14 22:07',status:'已完成'},
+  {id:'OR-20261114-0142',game:'像素方块塔防',dev:'DV-1002',user:'U-2280****',amount:24,ch:'主站',time:'2026-11-14 16:55',status:'已完成'},
+  {id:'OR-20261114-0033',game:'星际守卫',dev:'DV-1001',user:'U-4471****',amount:41,ch:'雷神',time:'2026-11-14 10:12',status:'已完成'},
+  {id:'OR-20261113-0286',game:'赛博消消乐',dev:'DV-1005',user:'U-6613****',amount:18,ch:'主站',time:'2026-11-13 20:44',status:'已完成'},
+  {id:'OR-20261113-0157',game:'机甲改装工坊',dev:'DV-1004',user:'U-3302****',amount:68,ch:'雷神',time:'2026-11-13 13:20',status:'待支付'},
+  {id:'OR-20261112-0401',game:'银河矿工行动',dev:'DV-1001',user:'U-8890****',amount:32,ch:'主站',time:'2026-11-12 19:33',status:'已完成'}
+];
+
+var SHARE = [
+  {dev:'DV-1001',month:'2026-10',gmv:32400,chFee:194,platFee:1620,amount:4860,frozen:0,status:'已结算',paid:'2026-11-10'},
+  {dev:'DV-1001',month:'2026-11',gmv:21600,chFee:130,platFee:1080,amount:3240,frozen:3240,status:'待结算',paid:'—'},
+  {dev:'DV-1002',month:'2026-10',gmv:12800,chFee:77,platFee:640,amount:3200,frozen:0,status:'已结算',paid:'2026-11-10'},
+  {dev:'DV-1003',month:'2026-10',gmv:8600,chFee:52,platFee:430,amount:1720,frozen:0,status:'已结算',paid:'2026-11-10'},
+  {dev:'DV-1004',month:'2026-10',gmv:9400,chFee:56,platFee:470,amount:1880,frozen:1880,status:'冻结',paid:'—'},
+  {dev:'DV-1005',month:'2026-10',gmv:5200,chFee:31,platFee:260,amount:1040,frozen:0,status:'已结算',paid:'2026-11-10'},
+  {dev:'DV-1007',month:'2026-10',gmv:17400,chFee:104,platFee:870,amount:3480,frozen:0,status:'已结算',paid:'2026-11-10'}
+];
+
+var DETAIL = [
+  {order:'OR-20261028-0112',game:'星际守卫',gmv:41,chFee:.25,platFee:2.05,amount:8.2},
+  {order:'OR-20261028-0087',game:'银河矿工行动',gmv:32,chFee:.19,platFee:1.6,amount:6.4},
+  {order:'OR-20261027-0231',game:'星际守卫',gmv:41,chFee:.25,platFee:2.05,amount:8.2},
+  {order:'OR-20261026-0190',game:'深空回响',gmv:28,chFee:.17,platFee:1.4,amount:5.6}
+];
+
+/* ================= 工具 ================= */
+function $(s){return document.querySelector(s)}
+function money(n){return '¥' + (n||0).toLocaleString('zh-CN')}
+function devName(id){var d=DEV.filter(function(x){return x.id===id})[0];return d?d.name:'—'}
+function devObj(id){return DEV.filter(function(x){return x.id===id})[0]}
+function gameOfDev(id){return GAME.filter(function(g){return g.dev===id})}
+function stClass(s){
+  if(s.indexOf('在架')>=0) return 'green';
+  if(s.indexOf('审核')>=0||s.indexOf('复审')>=0||s.indexOf('待审')>=0) return 'blue';
+  if(s.indexOf('待上架')>=0||s.indexOf('限流')>=0||s.indexOf('退款中')>=0||s.indexOf('待结算')>=0||s.indexOf('待支付')>=0||s.indexOf('待核验')>=0) return 'amber';
+  if(s.indexOf('下架')>=0||s.indexOf('降级')>=0||s.indexOf('限制')>=0||s.indexOf('冻结')>=0||s.indexOf('已退款')>=0) return 'red';
+  if(s.indexOf('归档')>=0||s.indexOf('新入驻')>=0) return 'gray';
+  return 'gray';
+}
+function st(s){return '<span class="st '+stClass(s)+'">'+s+'</span>'}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* ================= 页面定义 ================= */
+var STATE = {page:'audit', q:'', filter:'全部', protoView:''};
+
+function kpi(items){
+  return '<div class="kpis">'+items.map(function(k){
+    return '<div class="kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+(k[3]?'<small>'+k[3]+'</small>':'')+'</div><div class="f">'+k[2]+'</div></div>';
+  }).join('')+'</div>';
+}
+
+function table(cols, rows){
+  if(!rows.length) return '<div class="empty">没有符合条件的记录</div>';
+  var h='<table class="grid"><thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>';
+  h+=rows.join(''); return h+'</tbody></table>';
+}
+
+var PAGES = {};
+
+/* ---------- 开发者管理 ---------- */
+PAGES.dev = {
+  title:'开发者管理',
+  desc:'注册即成为开发者，无需审核。这里负责查得到人、查得到他的作品与状态、查得到分成；资质不完整的标记为「可提审、不可提现」。',
+  render:function(){
+    var q=STATE.q.toLowerCase(), f=STATE.filter;
+    var rows=DEV.filter(function(d){
+      var okQ=!q||d.name.toLowerCase().indexOf(q)>=0||d.id.toLowerCase().indexOf(q)>=0;
+      var okF=f==='全部'||d.status===f;
+      return okQ&&okF;
+    }).map(function(d){
+      return '<tr data-open="dev" data-id="'+d.id+'">'
+        +'<td><b>'+d.name+'</b><span class="sub">'+d.id+' · '+d.type+'</span></td>'
+        +'<td>'+(d.real==='已核验'?'<span class="st green">已核验</span>':'<span class="st amber">'+d.real+'</span>')+'</td>'
+        +'<td class="num">'+d.onshelf+' / '+d.games+'</td>'
+        +'<td class="num">'+money(d.total)+'<span class="sub">待结 '+money(d.pending)+'</span></td>'
+        +'<td>'+st(d.status)+'</td>'
+        +'<td class="ops-c"><div class="ops"><button data-open="dev" data-id="'+d.id+'">详情</button></div></td>'
+        +'</tr>';
+    });
+    return kpi([
+      ['开发者总数',DEV.length,'企业 5 · 个人 2'],
+      ['资质待核验',DEV.filter(function(d){return d.real!=='已核验'}).length,'未核验不可提现'],
+      ['本月待结算',money(DEV.reduce(function(s,d){return s+d.pending},0)),'次月 10 日出账'],
+      ['受限开发者',DEV.filter(function(d){return d.status==='限制'}).length,'存在违规，已冻结结算']
+    ])
+    +'<div class="toolbar"><input type="text" id="q" placeholder="搜索开发者名称 / 编号">'
+    +'<select id="f"><option>全部</option><option>正常</option><option>限制</option><option>新入驻</option></select>'
+    +'<div class="sp"></div><button class="btn">导出</button><button class="btn primary">新建开发者</button></div>'
+    +'<div class="card">'+table(['开发者','实名/资质','在架 / 全部','累计分成','状态',''],rows)+'</div>';
+  },
+  drawer:function(id){
+    var a=AUDIT.filter(function(x){return x.id===id})[0];
+    var step=a.status==='待初审'?1:a.status==='待复审'?2:a.status==='待终审'?3:5;
+    var NAMES=['填写并提交资料','平台审核','国家新闻出版署终审','发放游戏版号','发行上架'];
+    var steps=NAMES.map(function(nm,k){
+      var idx=k+1, cls=idx<step?'is-done':idx===step?'is-on':'';
+      return '<div class="a-step '+cls+'"><span>'+(idx<step?'✓':idx)+'</span><b>'+nm+'</b></div>';
+    }).join('<i></i>');
+
+    var body='<dl class="kv">'
+      +'<dt>工单号</dt><dd>'+a.id+'</dd>'
+      +'<dt>游戏 / 版本</dt><dd>'+a.game+' · '+a.ver+'</dd>'
+      +'<dt>提交方</dt><dd>'+devName(a.dev)+'</dd>'
+      +'<dt>风险等级</dt><dd>'+(a.level==='中风险'?'<span class="st amber">中风险</span>':'<span class="st green">低风险</span>')+'</dd>'
+      +'<dt>当前状态</dt><dd>'+st(a.status)+' · SLA '+a.sla+'</dd>'
+      +'<dt>审核时限</dt><dd>3 个工作日（'+a.sla+'）</dd>'
+      +'</dl>'
+
+      +'<div class="sub-h">五步进度（对应状态机 4.5）</div>'
+      +'<div class="a-steps">'+steps+'</div>'
+
+      +'<div class="sub-h">AI 预检（5 项）</div>'
+      +'<table class="mini"><tr><th style="width:40%">检查项</th><th>结论与依据</th></tr>'
+      +'<tr><td>内容安全（文本 / 图像）</td><td><span class="st amber">命中 2 处待人工判断</span> · 片段 #3-12、#7-04</td></tr>'
+      +'<tr><td>付费点与申报一致性</td><td><span class="st green">一致</span> · 3 个内购点位均已申报</td></tr>'
+      +'<tr><td>外链与跳转</td><td><span class="st green">未发现</span></td></tr>'
+      +'<tr><td>AI 生成内容标识</td><td><span class="st green">已标识</span> · 显式 + 隐式</td></tr>'
+      +'<tr><td>未成年人机制</td><td><span class="st amber">时长弹窗可被跳过</span> · 需整改</td></tr>'
+      +'</table>'
+      +'<div class="note" style="margin-top:8px">预检预警按类别分组：<b>文本安全 / 未保机制 / 版权初筛 / AI 溯源</b>；每条含具体位置与处置建议。</div>'
+
+      +'<div class="sub-h">署终审信息（转报后展示）</div>'
+      +'<table class="mini"><tr><th>受理编号</th><th>受理时间</th><th>审核时限</th><th>当前环节</th></tr>'
+      +'<tr><td>国新出审〔2026〕1174 号</td><td>2026-11-05 10:20</td><td>受理后 60 个工作日</td><td>国家新闻出版署终审</td></tr>'
+      +'</table>'
+
+      +'<div class="sub-h">审核时间线</div>'
+      +'<div class="tl">'
+      +'<div class="it"><div class="t">2026-10-28 14:20 · 创作者</div><div class="c"><b>提交审核</b> · 陈亦然（创作者）</div></div>'
+      +'<div class="it"><div class="t">2026-10-28 14:23 · 系统</div><div class="c"><b>平台预检完成</b> · 耗时 3 分 12 秒 · 命中 2 项预警（文本安全 / 未保机制）</div></div>'
+      +'<div class="it"><div class="t">2026-10-29 10:05 · 审核员 SH-0213</div><div class="c"><b>平台初审通过</b> · 转复审，重点核对付费点位与时长弹窗</div></div>'
+      +'<div class="it"><div class="t">2026-10-30 09:00 · 审核员 SH-0417</div><div class="c"><b>平台复审中</b> · 处理时限剩余 1 天 6 小时</div></div>'
+      +'</div>'
+
+      +'<div class="sub-h">提审材料明细（按块折叠 · 只读快照）</div>'
+      +'<table class="mini"><tr><th style="width:28%">材料块</th><th>内容</th><th style="width:18%">状态</th></tr>'
+      +'<tr><td>主体与版权</td><td>营业执照、软著登记证 R-2026-0311</td><td><span class="st green">已核验</span></td></tr>'
+      +'<tr><td>内容说明</td><td>游戏简介、玩法说明、AI 生成占比 18%</td><td><span class="st green">已核验</span></td></tr>'
+      +'<tr><td>付费与内购</td><td>3 个内购点位、定价与概率公示</td><td><span class="st green">已核验</span></td></tr>'
+      +'<tr><td>未成年人机制</td><td>实名注册、时段时长、付费拦截、游客模式 4 张截图</td><td><span class="st amber">需整改</span></td></tr>'
+      +'<tr><td>技术信息</td><td>包体 1.8 GB、在线试玩已开启</td><td><span class="st green">已核验</span></td></tr>'
+      +'</table>'
+
+      +'<div class="sub-h">历史版本</div>'
+      +'<table class="mini"><tr><th>版本</th><th>提交时间</th><th>审核结果</th><th>说明</th></tr>'
+      +'<tr><td>v1.2.0</td><td>2026-10-28 14:20</td><td><span class="st blue">审核中</span></td><td>当前提审版本</td></tr>'
+      +'<tr><td>v1.1.0</td><td>2026-09-18 11:02</td><td><span class="st red">已驳回</span></td><td>付费点位未申报</td></tr>'
+      +'</table>'
+
+      +'<div class="note" style="margin-top:12px">字段与创作者端 <b>tob.html</b> 逐项一致；材料为提审时快照，后台不可修改，结论与驳回意见双向同步。沙盒试玩与圈画批注本期原型未覆盖。</div>';
+
+    var foot=(a.status==='待初审'||a.status==='待复审')
+      ? '<button class="btn" onclick="toast(\'已标记疑点（演示）\')">标记疑点</button>'
+        +'<button class="btn danger" onclick="rejectAudit(\''+a.id+'\')">驳回创作者</button>'
+        +'<button class="btn primary" onclick="passAudit(\''+a.id+'\')">审核通过</button>'
+      : '<button class="btn" onclick="closeDrawer()">关闭</button>';
+
+    return {title:a.game+' · 审核详情',sub:a.id+' · '+a.status,body:body,foot:foot};
+  }
+};
+
+/* ---------- 游戏审核 ---------- */
+var AUDIT = [
+  {id:'AIGC-2026-11-04821',game:'雾隐长安',ver:'v1.2.0',dev:'DV-1007',level:'中风险',status:'待复审',submit:'2026-10-28 14:20',sla:'还剩 6 小时'},
+  {id:'AIGC-2026-11-04864',game:'机械迷城',ver:'v0.9.0',dev:'DV-1006',level:'低风险',status:'待初审',submit:'2026-11-15 09:12',sla:'还剩 21 小时'},
+  {id:'AIGC-2026-11-04871',game:'灵栖夜话',ver:'v1.0.0',dev:'DV-1005',level:'中风险',status:'待终审',submit:'2026-11-14 16:40',sla:'还剩 3 小时'}
+];
+
+function passAudit(id){
+  var a=AUDIT.filter(function(x){return x.id===id})[0];
+  a.status = a.status==='待初审' ? '待复审' : '待终审';
+  closeDrawer(); render();
+  toast('已通过：'+a.game+' 进入「'+a.status+'」，结论已同步至创作者端');
+}
+function rejectAudit(id){
+  var a=AUDIT.filter(function(x){return x.id===id})[0];
+  openModal('驳回工单 · '+a.game,
+    '<div class="row"><span style="flex:0 0 84px;color:#86909c">驳回材料块</span>'
+    +'<select id="rjBlock"><option>未成年人机制</option><option>内容说明</option><option>付费与内购</option><option>主体与版权</option><option>技术信息</option></select></div>'
+    +'<div class="row"><span style="flex:0 0 84px;color:#86909c">问题描述</span>'
+    +'<input id="rjDesc" placeholder="按材料块写清问题与整改方向" style="flex:1;height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 9px"></div>'
+    +'<div style="color:#86909c;font-size:11.5px;margin-top:8px">驳回意见按材料块分组推送，创作者详情页对应块标注「需整改」。</div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    +'<button class="btn danger" onclick="doRejectAudit(\''+id+'\')">确认驳回</button>');
+}
+function doRejectAudit(id){
+  var a=AUDIT.filter(function(x){return x.id===id})[0];
+  a.status='已驳回';
+  closeModal(); closeDrawer(); render();
+  toast('已驳回：'+a.game+'（意见已推送至创作者端）');
+}
+
+PAGES.audit = {
+  title: '游戏审核',
+  desc: '与创作者端同一工单、同一状态机。任一端认领后另一端只读；结论、驳回意见、截图双向同步。',
+  render: function () {
+    var rows = AUDIT.map(function (a) {
+      return '<tr data-open="audit" data-id="' + a.id + '">'
+        + '<td><b>' + a.game + '</b><span class="sub">' + a.id.replace('AIGC-2026-11-', 'AIGC-') + '</span></td>'
+        + '<td class="nw">' + devName(a.dev) + '<span class="sub">' + a.ver + '</span></td>'
+        + '<td>' + (a.level === '中风险' ? '<span class="st amber">中风险</span>' : '<span class="st green">低风险</span>') + '</td>'
+        + '<td>' + st(a.status) + '</td>'
+        + '<td class="nw">' + a.submit + '</td>'
+        + '<td class="ops-c"><span class="st ' + (a.sla.indexOf('3 小时') >= 0 ? 'red' : 'gray') + '">' + a.sla + '</span> <button class="btn sm" data-open="audit" data-id="' + a.id + '">审核</button></td>'
+        + '</tr>';
+    });
+    return kpi([
+      ['待处理工单', AUDIT.length, '其中 1 单 3 小时内到期'],
+      ['今日已审', 12, '通过 9 · 驳回 3'],
+      ['平均审核时长', '18 小时', '目标 ≤ 3 个工作日'],
+      ['另一端处理中', 1, '认领后本端只读']
+    ])
+      + '<div class="toolbar"><input type="text" id="q" placeholder="搜索工单号 / 游戏 / 提交方">'
+      + '<select id="f"><option>全部</option><option>待初审</option><option>待复审</option><option>待终审</option></select>'
+      + '<div class="sp"></div><button class="btn">导出台账</button><button class="btn">批量分配</button></div>'
+      + '<div class="card">' + table(['游戏 / 工单', '提交方', '风险', '状态', '提交时间', 'SLA / 操作'], rows) + '</div>'
+      + '<div class="pg-desc" style="margin-top:12px;color:#86909c;font-size:11.5px">点击任意工单进入审核详情：五步进度、AI 预检、审批信息、时间线、材料明细与历史版本。沙盒试玩与圈画批注本期未覆盖。</div>';
+  },
+  drawer: function (id) {
+    var a = AUDIT.filter(function (x) { return x.id === id; })[0];
+    var step = a.status === '待初审' ? 1 : a.status === '待复审' ? 2 : a.status === '待终审' ? 3 : 5;
+    var NAMES = ['填写并提交资料', '平台审核', '国家新闻出版署终审', '发放游戏版号', '发行上架'];
+    var steps = NAMES.map(function (nm, k) {
+      var idx = k + 1, cls = idx < step ? 'is-done' : idx === step ? 'is-on' : '';
+      return '<div class="a-step ' + cls + '"><span>' + (idx < step ? '✓' : idx) + '</span><b>' + nm + '</b></div>';
+    }).join('<i></i>');
+
+    var body = '<dl class="kv">'
+      + '<dt>工单号</dt><dd>' + a.id + '</dd>'
+      + '<dt>游戏 / 版本</dt><dd>' + a.game + ' · ' + a.ver + '</dd>'
+      + '<dt>提交方</dt><dd>' + devName(a.dev) + '</dd>'
+      + '<dt>风险等级</dt><dd>' + (a.level === '中风险' ? '<span class="st amber">中风险</span>' : '<span class="st green">低风险</span>') + '</dd>'
+      + '<dt>当前状态</dt><dd>' + st(a.status) + ' · SLA ' + a.sla + '</dd>'
+      + '<dt>审核时限</dt><dd>3 个工作日（' + a.sla + '）</dd>'
+      + '</dl>'
+
+      + '<div class="sub-h">五步进度（对应状态机 4.5）</div>'
+      + '<div class="a-steps">' + steps + '</div>'
+
+      + '<div class="sub-h">AI 预检（5 项）</div>'
+      + '<table class="mini"><tr><th style="width:40%">检查项</th><th>结论与依据</th></tr>'
+      + '<tr><td>内容安全（文本 / 图像）</td><td><span class="st amber">命中 2 处待人工判断</span> · 片段 #3-12、#7-04</td></tr>'
+      + '<tr><td>付费点与申报一致性</td><td><span class="st green">一致</span> · 3 个内购点位均已申报</td></tr>'
+      + '<tr><td>外链与跳转</td><td><span class="st green">未发现</span></td></tr>'
+      + '<tr><td>AI 生成内容标识</td><td><span class="st green">已标识</span> · 显式 + 隐式</td></tr>'
+      + '<tr><td>未成年人机制</td><td><span class="st amber">时长弹窗可被跳过</span> · 需整改</td></tr>'
+      + '</table>'
+      + '<div class="note" style="margin-top:8px">预检预警按类别分组：<b>文本安全 / 未保机制 / 版权初筛 / AI 溯源</b>；每条含具体位置与处置建议。</div>'
+
+      + '<div class="sub-h">署终审信息（转报后展示）</div>'
+      + '<table class="mini"><tr><th>受理编号</th><th>受理时间</th><th>审核时限</th><th>当前环节</th></tr>'
+      + '<tr><td>国新出审〔2026〕1174 号</td><td>2026-11-05 10:20</td><td>受理后 60 个工作日</td><td>国家新闻出版署终审</td></tr>'
+      + '</table>'
+
+      + '<div class="sub-h">审核时间线</div>'
+      + '<div class="tl">'
+      + '<div class="it"><div class="t">2026-10-28 14:20 · 创作者</div><div class="c"><b>提交审核</b> · 陈亦然（创作者）</div></div>'
+      + '<div class="it"><div class="t">2026-10-28 14:23 · 系统</div><div class="c"><b>平台预检完成</b> · 耗时 3 分 12 秒 · 命中 2 项预警（文本安全 / 未保机制）</div></div>'
+      + '<div class="it"><div class="t">2026-10-29 10:05 · 审核员 SH-0213</div><div class="c"><b>平台初审通过</b> · 转复审，重点核对付费点位与时长弹窗</div></div>'
+      + '<div class="it"><div class="t">2026-10-30 09:00 · 审核员 SH-0417</div><div class="c"><b>平台复审中</b> · 处理时限剩余 1 天 6 小时</div></div>'
+      + '</div>'
+
+      + '<div class="sub-h">提审材料明细（按块折叠 · 只读快照 · 点击预览原件）</div>'
+      + matBlockAudit()
+      + '<table class="mini"><tr><th style="width:28%">材料块</th><th>内容</th><th style="width:18%">状态</th></tr>'
+      + '<tr><td>主体与版权</td><td>营业执照、软著登记证 R-2026-0311</td><td><span class="st green">已核验</span></td></tr>'
+      + '<tr><td>内容说明</td><td>游戏简介、玩法说明、AI 生成占比 18%</td><td><span class="st green">已核验</span></td></tr>'
+      + '<tr><td>付费与内购</td><td>3 个内购点位、定价与概率公示</td><td><span class="st green">已核验</span></td></tr>'
+      + '<tr><td>未成年人机制</td><td>实名注册、时段时长、付费拦截、游客模式 4 张截图</td><td><span class="st amber">需整改</span></td></tr>'
+      + '<tr><td>技术信息</td><td>包体 1.8 GB、在线试玩已开启</td><td><span class="st green">已核验</span></td></tr>'
+      + '</table>'
+
+      + '<div class="sub-h">历史版本</div>'
+      + '<table class="mini"><tr><th>版本</th><th>提交时间</th><th>审核结果</th><th>说明</th></tr>'
+      + '<tr><td>v1.2.0</td><td>2026-10-28 14:20</td><td><span class="st blue">审核中</span></td><td>当前提审版本</td></tr>'
+      + '<tr><td>v1.1.0</td><td>2026-09-18 11:02</td><td><span class="st red">已驳回</span></td><td>付费点位未申报</td></tr>'
+      + '</table>'
+
+      + '<div class="note" style="margin-top:12px">字段与创作者端 <b>tob.html</b> 逐项一致；材料为提审时快照，后台不可修改，结论与驳回意见双向同步。</div>';
+
+    var foot = (a.status === '待初审' || a.status === '待复审')
+      ? '<button class="btn" onclick="toast(\'已标记疑点（演示）\')">标记疑点</button>'
+        + '<button class="btn danger" onclick="rejectAudit(\'' + a.id + '\')">驳回创作者</button>'
+        + '<button class="btn primary" onclick="passAudit(\'' + a.id + '\')">审核通过</button>'
+      : '<button class="btn" onclick="closeDrawer()">关闭</button>';
+
+    return { title: a.game + ' · 审核详情', sub: a.id + ' · ' + a.status, body: body, foot: foot };
+  }
+};
+
+function doAudit(kind){
+  var t=$('#dwTitle').textContent.replace(' · 审核详情','');
+  AUDIT = AUDIT.filter(function(a){return a.game!==t});
+  closeDrawer(); render();
+  toast(kind==='通过' ? '已通过，游戏进入「待上架」，创作者端状态已同步' : '已驳回，意见与截图已推送到创作者端');
+}
+
+/* ---------- AI 游戏管理 ---------- */
+PAGES.games = {
+  title:'AI 游戏管理',
+  desc:'审核通过后的游戏集中在这里：积分、开发者、分成比例、流水、渠道与状态一屏可见；可上下架、归档。',
+  render:function(){
+    var f=STATE.filter, q=STATE.q.toLowerCase();
+    var rows=GAME.filter(function(g){
+      var okQ=!q||g.name.toLowerCase().indexOf(q)>=0||g.id.toLowerCase().indexOf(q)>=0;
+      var okF=f==='全部'||g.status===f||(f==='在架'&&g.status.indexOf('在架')>=0);
+      return okQ&&okF;
+    }).map(function(g){
+      var d=devObj(g.dev);
+      return '<tr data-open="games" data-id="'+g.id+'">'
+        +'<td><b>'+g.name+'</b><span class="sub">'+g.id+' · '+g.cat+' · '+g.age+' · '+g.ch+'</span></td>'
+        +'<td class="nw">'+devName(g.dev)+'<span class="sub">分成 '+(d?d.rate:'—')+'</span></td>'
+        +'<td class="num">'+(g.score?g.score.toFixed(1):'—')+'</td>'
+        +'<td class="num">'+money(g.gmv)+'</td>'
+        +'<td>'+st(g.status)+'</td>'
+        +'<td class="ops-c"><div class="ops">'
+          +'<button data-open="games" data-id="'+g.id+'">详情</button>'
+          +'<button data-toggle="'+g.id+'">'+(g.status.indexOf('在架')>=0?'下架':'上架')+'</button>'
+          +'<button class="del" data-archive="'+g.id+'">归档</button>'
+        +'</div></td></tr>';
+    });
+    return kpi([
+      ['在架游戏',GAME.filter(function(g){return g.status.indexOf('在架')>=0}).length,'含限流 1 款'],
+      ['待上架',GAME.filter(function(g){return g.status==='待上架'}).length,'审核已通过，待运营操作'],
+      ['本月流水',money(GAME.reduce(function(s,g){return s+g.gmv},0)),'含历史累计口径'],
+      ['异常状态',GAME.filter(function(g){return g.status==='限流'||g.status==='降级'||g.status==='已下架'}).length,'由风控处置写入']
+    ])
+    +'<div class="toolbar"><input type="text" id="q" placeholder="搜索游戏名称 / 编号">'
+    +'<select id="f"><option>全部</option><option>在架</option><option>待上架</option><option>已下架</option></select>'
+    +'<div class="sp"></div><button class="btn">导出</button><button class="btn">批量上架</button></div>'
+    +'<div class="card">'+table(['游戏','开发者','积分','累计流水','状态','操作'],rows)+'</div>'
+    +'<div class="pg-desc" style="margin-top:12px;font-size:11.5px">说明：已有订单或审核记录的游戏只能「归档」（软删），不提供物理删除；状态由审核、运营、风控三方写入，同一状态机。</div>';
+  },
+  drawer:function(id){
+    var g=GAME.filter(function(x){return x.id===id})[0], d=devObj(g.dev);
+    var orders=ORDER.filter(function(o){return o.game===g.name});
+    var body='<dl class="kv">'
+      +'<dt>游戏编号</dt><dd>'+g.id+'</dd>'
+      +'<dt>分类 / 适龄</dt><dd>'+g.cat+' · '+g.age+'</dd>'
+      +'<dt>开发者</dt><dd>'+d.name+'（'+d.id+'）· 分成 '+d.rate+'</dd>'
+      +'<dt>积分</dt><dd>'+(g.score?g.score.toFixed(1)+' 分':'审核中，暂无')+'</dd>'
+      +'<dt>累计流水</dt><dd><b>'+money(g.gmv)+'</b></dd>'
+      +'<dt>渠道</dt><dd>'+g.ch+'</dd>'
+      +'<dt>状态</dt><dd>'+st(g.status)+'</dd>'
+      +'<dt>上架时间</dt><dd>'+(g.up||'—')+'</dd>'
+      +'</dl>'
+      +'<div class="sub-h">近期订单（'+orders.length+'）</div>'
+      +'<table class="mini"><tr><th>订单号</th><th>金额</th><th>渠道</th><th>状态</th></tr>'
+      + (orders.length?orders.slice(0,5).map(function(o){
+          return '<tr><td>'+o.id+'</td><td>'+money(o.amount)+'</td><td>'+o.ch+'</td><td>'+st(o.status)+'</td></tr>'
+        }).join(''):'<tr><td colspan="4" style="color:#a9b0bb">暂无订单</td></tr>')
+      +'</table>';
+    return {title:g.name, sub:g.id+' · '+g.cat,
+      body:body,
+      foot:'<button class="btn" data-archive="'+g.id+'">归档游戏</button>'
+          +'<button class="btn" data-toggle="'+g.id+'">'+(g.status.indexOf('在架')>=0?'下架':'上架')+'</button>'
+          +'<button class="btn primary" onclick="toast(\'已进入货架信息编辑\')">编辑货架</button>'};
+  }
+};
+
+function toggleShelf(id){
+  var g=GAME.filter(function(x){return x.id===id})[0];
+  if(g.status.indexOf('在架')>=0){ g.status='已下架'; toast(g.name+'：已下架，玩家端不可见'); }
+  else { g.status='在架'; g.up='2026-11-16'; toast(g.name+'：已上架'); }
+  closeDrawer(); render();
+}
+
+function archiveGame(id){
+  var g=GAME.filter(function(x){return x.id===id})[0];
+  openModal('归档游戏', '<div>确认把 <b>'+g.name+'</b> 归档？</div>'
+    +'<div style="color:#86909c;margin-top:8px">归档后玩家不可见、不可再上架；订单、分成与审核记录全部保留，可在归档区找回。</div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    +'<button class="btn danger" onclick="doArchive(\''+id+'\')">确认归档</button>');
+}
+function doArchive(id){
+  var g=GAME.filter(function(x){return x.id===id})[0];
+  g.status='已归档'; closeModal(); closeDrawer(); render();
+  toast(g.name+'：已归档（记录保留，可找回）');
+}
+
+/* ---------- 订单管理 ---------- */
+PAGES.orders = {
+  title:'订单管理',
+  desc:'玩家在平台内的购买订单。可查详情、可退款；退款需财务权限，已分成部分在下一期结算冲正。',
+  render:function(){
+    var f=STATE.filter, q=STATE.q.toLowerCase();
+    var rows=ORDER.filter(function(o){
+      var okQ=!q||o.id.toLowerCase().indexOf(q)>=0||o.game.toLowerCase().indexOf(q)>=0;
+      var okF=f==='全部'||o.status===f;
+      return okQ&&okF;
+    }).map(function(o){
+      return '<tr data-open="orders" data-id="'+o.id+'">'
+        +'<td><b>'+o.id+'</b><span class="sub">'+o.time+'</span></td>'
+        +'<td>'+o.game+'<span class="sub">'+devName(o.dev)+' · '+o.ch+'</span></td>'
+        +'<td>'+o.user+'</td>'
+        +'<td class="num">'+money(o.amount)+'</td>'
+        +'<td>'+st(o.status)+'</td>'
+        +'<td class="ops-c"><div class="ops"><button data-open="orders" data-id="'+o.id+'">详情</button></div></td>'
+        +'</tr>';
+    });
+    return kpi([
+      ['今日订单',9,'较昨日 +2'],
+      ['今日流水',money(326),'主站 214 · 渠道 112'],
+      ['退款中',ORDER.filter(function(o){return o.status==='退款中'}).length,'需财务在 24h 内处理'],
+      ['退款率',((ORDER.filter(function(o){return o.status==='已退款'}).length/ORDER.length)*100).toFixed(1)+'%','高于 3% 触发风控关注']
+    ])
+    +'<div class="toolbar"><input type="text" id="q" placeholder="搜索订单号 / 游戏">'
+    +'<select id="f"><option>全部</option><option>已支付</option><option>已完成</option><option>退款中</option><option>已退款</option><option>待支付</option></select>'
+    +'<div class="sp"></div><button class="btn">导出</button></div>'
+    +'<div class="card">'+table(['订单号 / 时间','游戏','玩家','金额','状态',''],rows)+'</div>';
+  },
+  drawer:function(id){
+    var o=ORDER.filter(function(x){return x.id===id})[0];
+    var d=devObj(o.dev);
+    var canRefund=o.status==='已支付'||o.status==='已完成';
+    var body='<dl class="kv">'
+      +'<dt>订单号</dt><dd>'+o.id+'</dd>'
+      +'<dt>游戏 / 开发者</dt><dd>'+o.game+' · '+d.name+'</dd>'
+      +'<dt>玩家</dt><dd>'+o.user+'</dd>'
+      +'<dt>金额</dt><dd><b>'+money(o.amount)+'</b>　渠道 '+o.ch+'</dd>'
+      +'<dt>下单时间</dt><dd>'+o.time+'</dd>'
+      +'<dt>状态</dt><dd>'+st(o.status)+'</dd>'
+      +'</dl>'
+      +'<div class="sub-h">分成拆分</div>'
+      +'<table class="mini"><tr><th>项目</th><th>金额</th></tr>'
+      +'<tr><td>玩家实付</td><td>'+money(o.amount)+'</td></tr>'
+      +'<tr><td>支付通道费（1%）</td><td>-'+money((o.amount*0.01).toFixed(2))+'</td></tr>'
+      +'<tr><td>平台服务费（5%）</td><td>-'+money((o.amount*0.05).toFixed(2))+'</td></tr>'
+      +'<tr><td>开发者分成（'+(d?d.rate:'—')+'）</td><td>'+money((o.amount*0.2).toFixed(2))+'</td></tr>'
+      +'</table>'
+      +'<div class="sub-h">流转</div>'
+      +'<div class="tl"><div class="it"><div class="t">'+o.time+'</div>下单并支付成功（'+o.ch+'）</div>'
+      +'<div class="it"><div class="t">'+o.time+'</div>订单进入结算池，按自然月归集</div>'
+      +(o.status==='已退款'?'<div class="it"><div class="t">2026-11-15 16:20</div>退款完成，分成已冲正</div>':'')
+      +'</div>';
+    return {title:'订单 '+o.id, sub:o.game+' · '+o.ch,
+      body:body,
+      foot: canRefund
+        ? '<button class="btn" onclick="toast(\'已复制订单信息\')">复制</button>'
+          +'<button class="btn danger" data-refund="'+o.id+'">发起退款</button>'
+        : '<button class="btn" onclick="closeDrawer()">关闭</button>'};
+  }
+};
+
+function refundOrder(id){
+  var o=ORDER.filter(function(x){return x.id===id})[0];
+  openModal('退款 · '+o.id,
+    '<div style="margin-bottom:6px">游戏：<b>'+o.game+'</b>　实付：<b>'+money(o.amount)+'</b></div>'
+    +'<div class="row"><span style="width:66px;color:#86909c">退款原因</span>'
+    +'<select id="rfReason"><option>玩家申请（未游玩）</option><option>未成年人误充</option><option>内容违规下架</option><option>支付异常</option></select></div>'
+    +'<div class="row"><span style="width:66px;color:#86909c">退款金额</span><input type="text" id="rfAmt" value="'+o.amount+'"></div>'
+    +'<div style="color:#86909c;font-size:11.5px;margin-top:6px;line-height:1.7">确认后：订单转「退款中」→ 财务审核 → 原路退回。<br>'
+    +'该笔已计分成将在下一期结算中<b>冲正</b>；未成年人误充不计入开发者责任。</div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    +'<button class="btn danger" onclick="doRefund(\''+id+'\')">确认退款</button>');
+}
+function doRefund(id){
+  var o=ORDER.filter(function(x){return x.id===id})[0];
+  o.status='退款中'; closeModal(); closeDrawer(); render();
+  toast('退款申请已提交：'+id+'（等待财务确认）');
+}
+
+/* ---------- 开发者分成 ---------- */
+PAGES.revenue = {
+  title:'开发者分成',
+  desc:'按开发者汇总每期该拿多少，也能下钻到每一笔订单的扣费明细。冻结由违规处置或投诉触发，解冻需双人复核。',
+  render:function(){
+    var q=STATE.q.toLowerCase();
+    var rows=SHARE.filter(function(s){return !q||devName(s.dev).toLowerCase().indexOf(q)>=0}).map(function(s){
+      var d=devObj(s.dev);
+      return '<tr data-open="revenue" data-id="'+s.dev+'|'+s.month+'">'
+        +'<td><b>'+d.name+'</b><span class="sub">'+d.id+' · '+d.rate+'</span></td>'
+        +'<td>'+s.month+'</td>'
+        +'<td class="num">'+money(s.gmv)+'</td>'
+        +'<td class="num">-'+money(s.chFee)+'<span class="sub">平台 -'+money(s.platFee)+'</span></td>'
+        +'<td class="num"><b>'+money(s.amount)+'</b></td>'
+        +'<td>'+st(s.status)+(s.frozen?'<span class="sub">冻结 '+money(s.frozen)+'</span>':'')+'</td>'
+        +'<td class="ops-c"><div class="ops"><button data-open="revenue" data-id="'+s.dev+'|'+s.month+'">明细</button></div></td>'
+        +'</tr>';
+    });
+    var total=SHARE.reduce(function(a,s){return a+s.amount},0);
+    var frozen=SHARE.reduce(function(a,s){return a+s.frozen},0);
+    return kpi([
+      ['本期应结',money(total),'7 位开发者'],
+      ['已结算',money(total-frozen),'11-10 已打款'],
+      ['冻结中',money(frozen),'1 位受限开发者'],
+      ['平均分成比例','21.7%','按开发者档位浮动']
+    ])
+    +'<div class="toolbar"><input type="text" id="q" placeholder="搜索开发者">'
+    +'<select><option>2026-11</option><option>2026-10</option><option>2026-09</option></select>'
+    +'<div class="sp"></div><button class="btn">导出结算单</button><button class="btn primary">发起结算</button></div>'
+    +'<div class="card">'+table(['开发者','账期','订单流水','扣费','开发者分成','状态',''],rows)+'</div>';
+  },
+  drawer:function(key){
+    var p=key.split('|'), devId=p[0], month=p[1];
+    var s=SHARE.filter(function(x){return x.dev===devId&&x.month===month})[0], d=devObj(devId);
+    var body='<dl class="kv">'
+      +'<dt>开发者</dt><dd>'+d.name+'（'+d.id+'）</dd>'
+      +'<dt>账期</dt><dd>'+month+'（自然月）</dd>'
+      +'<dt>订单流水</dt><dd>'+money(s.gmv)+'</dd>'
+      +'<dt>支付通道费</dt><dd>-'+money(s.chFee)+'</dd>'
+      +'<dt>平台服务费</dt><dd>-'+money(s.platFee)+'</dd>'
+      +'<dt>开发者分成</dt><dd><b>'+money(s.amount)+'</b>（比例 '+d.rate+'）</dd>'
+      +'<dt>状态</dt><dd>'+st(s.status)+(s.frozen?' · 冻结 '+money(s.frozen):'')+'</dd>'
+      +'</dl>'
+      +'<div class="sub-h">明细（抽 4 笔）</div>'
+      +'<table class="mini"><tr><th>订单号</th><th>实付</th><th>通道费</th><th>平台费</th><th>分成</th></tr>'
+      +DETAIL.map(function(x){
+        return '<tr><td>'+x.order+'</td><td>'+money(x.gmv)+'</td><td>'+money(x.chFee)+'</td><td>'+money(x.platFee)+'</td><td>'+money(x.amount)+'</td></tr>'
+      }).join('')
+      +'</table>';
+    return {title:d.name+' · '+month, sub:'分成结算明细',
+      body:body,
+      foot:'<button class="btn" onclick="toast(\'结算单已导出（含水印）\')">导出结算单</button>'
+          +(s.frozen?'<button class="btn primary" onclick="toast(\'解冻需主管复核，已提交\')">申请解冻</button>':''),
+      };
+  }
+};
+
+/* ================= 渲染 ================= */
+function render(){
+  if(STATE.page==='proto'){
+    $('#pMain').style.display='none'; $('#protoFrame').style.display='block';
+    var fr=$('#protoFrame'), want='风控处置台原型.html'+(STATE.protoView?('?view='+STATE.protoView):'');
+    if(fr.getAttribute('data-cur')!==want){ fr.src=want; fr.setAttribute('data-cur',want); }
+    [].forEach.call(document.querySelectorAll('.p-nav a[data-page]'),function(a){
+      a.classList.toggle('on', a.getAttribute('data-page')===STATE.page && (a.getAttribute('data-proto')||'')===STATE.protoView);
+    });
+    return;
+  }
+  $('#pMain').style.display=''; $('#protoFrame').style.display='none';
+  var def=PAGES[STATE.page], html=def.render();
+  $('#pMain').innerHTML='<div class="pg-title">'+def.title+'</div><div class="pg-desc">'+def.desc+'</div>'+html;
+
+  var q=$('#q');
+  if(q){ q.value=STATE.q; q.oninput=function(){ STATE.q=this.value; var sel=STATE.filter; render(); $('#f').value=sel; $('#q').focus(); var v=$('#q'); v.setSelectionRange(v.value.length,v.value.length); }; }
+  var f=$('#f');
+  if(f){ f.value=STATE.filter; f.onchange=function(){ STATE.filter=this.value; render(); }; }
+
+  [].forEach.call(document.querySelectorAll('.p-nav a[data-page]'),function(a){
+    a.classList.toggle('on', a.getAttribute('data-page')===STATE.page);
+  });
+}
+
+function go(page){ STATE.page=page; STATE.q=''; STATE.filter='全部'; render(); $('#pMain').scrollTop=0; }
+
+/* ================= 抽屉 / 弹窗 ================= */
+function openDrawer(kind,id){
+  var data=PAGES[kind].drawer(id);
+  $('#dwTitle').textContent=data.title; $('#dwSub').textContent=data.sub;
+  $('#dwBody').innerHTML=data.body; $('#dwFoot').innerHTML=data.foot||'';
+  $('#mask').classList.add('on'); $('#drawer').classList.add('on');
+}
+function closeDrawer(){ $('#mask').classList.remove('on'); $('#drawer').classList.remove('on'); }
+function openModal(title,body,foot){
+  $('#mTitle').textContent=title; $('#mBody').innerHTML=body; $('#mFoot').innerHTML=foot;
+  $('#modal').classList.add('on');
+}
+function closeModal(){ $('#modal').classList.remove('on'); }
+
+/* ================= 事件 ================= */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.p-nav a[data-page]');
+  if(a){
+    var pv2=a.getAttribute('data-proto');
+    if(pv2){
+      STATE.page='proto'; STATE.protoView=pv2; render();
+      scrollDocTo('proto:' + pv2);
+    } else {
+      var pg=a.getAttribute('data-page'); go(pg); scrollDocTo(pg);
+    }
+    return;
+  }
+
+  var g=e.target.closest('[data-goto]');
+  if(g){
+    var t=g.getAttribute('data-goto');
+    if(PAGES[t]){ go(t); } else { STATE.page='proto'; STATE.protoView=t; render(); }
+    return;
+  }
+
+  var dg=e.target.closest('[data-goto-dev]');
+  if(dg){ closeDrawer(); go('games'); STATE.q=devName(dg.getAttribute('data-goto-dev')); render(); var q=$('#q'); if(q){q.value=STATE.q;} return; }
+
+  var t=e.target.closest('[data-toggle]');
+  if(t){ e.stopPropagation(); toggleShelf(t.getAttribute('data-toggle')); return; }
+
+  var ar=e.target.closest('[data-archive]');
+  if(ar){ e.stopPropagation(); archiveGame(ar.getAttribute('data-archive')); return; }
+
+  var rf=e.target.closest('[data-refund]');
+  if(rf){ e.stopPropagation(); refundOrder(rf.getAttribute('data-refund')); return; }
+
+  var op=e.target.closest('[data-open]');
+  if(op){ openDrawer(op.getAttribute('data-open'), op.getAttribute('data-id')); return; }
+});
+$('#dwClose').onclick=closeDrawer;
+$('#mask').onclick=function(){ closeDrawer(); closeModal(); };
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeDrawer(); closeModal(); } });
+
+/* 分隔条拖拽 */
+(function(){
+  var sp=$('#splitter'), split=$('#split'), doc=document.querySelector('.pane.doc'), on=false;
+  sp.addEventListener('mousedown',function(e){ on=true; sp.classList.add('on'); document.body.style.userSelect='none'; e.preventDefault(); });
+  window.addEventListener('mousemove',function(e){
+    if(!on) return;
+    var w=Math.min(Math.max(e.clientX,420), window.innerWidth-520);
+    doc.style.width=w+'px';
+  });
+  window.addEventListener('mouseup',function(){ if(on){ on=false; sp.classList.remove('on'); document.body.style.userSelect=''; } });
+})();
+
+/* 文档锚点平滑滚动 */
+[].forEach.call(document.querySelectorAll('.toc a'),function(a){
+  a.onclick=function(e){
+    e.preventDefault();
+    var el=document.querySelector(this.getAttribute('href'));
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+});
+
+render();
+
+/* 右侧模块 → 左侧章节 */
+var DOC_MAP = {
+  audit: 'c1', devAudit: 'c2', dev: 'c3', games: 'c4'
+};
+function scrollDocTo(key) {
+  var id = DOC_MAP[key];
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash-sec');
+  void el.offsetWidth;                 // 重置动画
+  el.classList.add('flash-sec');
+  setTimeout(function () { el.classList.remove('flash-sec'); }, 1700);
+}
+
+/* 宽屏看图 */
+(function(){
+  var b=document.getElementById('wideBtn');
+  if(!b) return;
+  function sync(){ b.textContent = document.body.classList.contains('wide') ? '⛶ 恢复分屏' : '⛶ 宽屏看图'; }
+  b.addEventListener('click', function(){ document.body.classList.toggle('wide'); sync(); });
+  document.addEventListener('keydown', function(e){
+    if((e.key==='w'||e.key==='W') && !/input|textarea/i.test(document.activeElement.tagName)){
+      document.body.classList.toggle('wide'); sync();
+    }
+  });
+})();
+
+/* 架构图点击放大 */
+document.addEventListener('click', function(e){
+  var fig = e.target.closest('.doc figure.fig');
+  if(!fig) return;
+  var on = fig.classList.toggle('zoom');
+  document.body.style.overflow = on ? 'hidden' : '';
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var f = document.querySelector('.doc figure.fig.zoom');
+    if(f){ f.classList.remove('zoom'); document.body.style.overflow=''; }
+  }
+});
+/* ================= 分账配置（原型） ================= */
+var SHARE_PENDING = {};
+var SHARE_ROW = function (label, inner) {
+  return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">'
+    + '<span style="flex:0 0 84px;color:#86909c;font-size:12.5px">' + label + '</span>' + inner + '</div>';
+};
+var SHARE_INPUT = 'flex:1;height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 9px;font-size:12.5px';
+
+PAGES.shares = {
+  title: '分账配置',
+  desc: '分成是规则不是数字：比例默认挂在开发者上，游戏级只做例外覆盖；改动需审批，且只对生效日之后的订单生效。',
+  render: function () {
+    var devs = [
+      ['DV-1001', '星野工作室', '优质', '20', '2026-09-01', '2026-08-28 陈*', '生效中'],
+      ['DV-1002', '陈亦然', '成长', '25', '2026-10-01', '2026-09-26 陈*', '生效中'],
+      ['DV-1004', '像素工坊', '成长', '20', '2026-11-20', '今天 10:12 王*', '待生效'],
+      ['DV-1003', '青禾工作室', '成长', '18', '—', '今天 09:40 王*', '待审批']
+    ];
+    var covers = [
+      ['星际守卫', 'G-2002', '星野工作室', '20', '25', '独家首发 · CT-2026-0412'],
+      ['像素方块塔防', 'G-2003', '陈亦然', '25', '', '—']
+    ];
+    var changes = [
+      ['CH-0312', '青禾工作室', '20% → 18%', '王*', '待审批', '2026-12-01', '待审批'],
+      ['CH-0311', '像素工坊', '20% → 22%', '王*', '李主管', '2026-11-20', '待生效'],
+      ['CH-0309', '星际守卫（覆盖）', '— → 25%', '王*', '李主管 · 财务张*', '2026-10-01', '已生效'],
+      ['CH-0304', '陈亦然', '22% → 25%', '陈*', '李主管', '2026-10-01', '已生效']
+    ];
+
+    function pill(t) {
+      var m = { '生效中': 'green', '已生效': 'green', '待生效': 'amber', '待审批': 'blue' };
+      return '<span class="st ' + (m[t] || 'gray') + '">' + t + '</span>';
+    }
+
+    var g = '<div class="kpis">'
+      + '<div class="kpi"><div class="k">支付通道费率（主站）</div><div class="v">0.6<small>%</small></div><div class="f">雷神 1.0% · NN 0.8%</div></div>'
+      + '<div class="kpi"><div class="k">平台服务费档位</div><div class="v">8 / 5 / 3<small>%</small></div><div class="f">新入驻 / 成长 / 优质</div></div>'
+      + '<div class="kpi"><div class="k">结算周期</div><div class="v">次月 10 日<small>出账</small></div><div class="f">T+30 打款</div></div>'
+      + '<div class="kpi"><div class="k">起结金额</div><div class="v">¥100</div><div class="f">未达顺延下一期</div></div>'
+      + '</div>'
+      + '<div class="toolbar"><span class="pg-desc" style="margin:0">全局参数改动需<b>财务 + 主管</b>双审批</span>'
+      + '<div class="sp"></div><button class="btn" onclick="toast(\'全局参数进入编辑：需财务 + 主管双审批\')">编辑全局参数</button></div>';
+
+    var t1 = '<div class="card"><table class="grid"><thead><tr>'
+      + '<th>开发者</th><th>档位</th><th>当前比例</th><th>生效日</th><th>最近变更</th><th>状态</th><th></th>'
+      + '</tr></thead><tbody>'
+      + devs.map(function (d) {
+        var st = SHARE_PENDING[d[0]] ? '待审批' : d[6];
+        return '<tr><td><b>' + d[1] + '</b><span class="sub">' + d[0] + ' · ' + d[2] + '</span></td>'
+          + '<td>' + d[2] + '</td><td class="num nw"><b>' + d[3] + '%</b></td><td class="nw">' + d[4] + '</td>'
+          + '<td class="mut">' + d[5] + '</td><td>' + pill(st) + '</td>'
+          + '<td class="ops-c"><button class="btn sm" onclick="openRate(\'' + d[1] + '\',' + d[3] + ')">调整</button></td></tr>';
+      }).join('')
+      + '</tbody></table></div>';
+
+    var t2 = '<div class="card" style="margin-top:14px"><table class="grid"><thead><tr>'
+      + '<th>游戏</th><th>开发者</th><th>继承比例</th><th>覆盖比例</th><th>原因 / 期限</th><th></th>'
+      + '</tr></thead><tbody>'
+      + covers.map(function (c) {
+        return '<tr><td><b>' + c[0] + '</b><span class="sub">' + c[1] + '</span></td><td>' + c[2] + '</td>'
+          + '<td class="num">' + c[3] + '%</td>'
+          + '<td class="num">' + (c[4] ? '<b>' + c[4] + '%</b>' : '<span class="mut">— 继承</span>') + '</td>'
+          + '<td class="mut">' + c[5] + '</td>'
+          + '<td class="ops-c"><button class="btn sm" onclick="openCover(\'' + c[0] + '\',' + c[3] + ',\'' + c[4] + '\')">'
+          + (c[4] ? '调整覆盖' : '设置覆盖') + '</button></td></tr>';
+      }).join('')
+      + '</tbody></table></div>';
+
+    var t3 = '<div class="card" style="margin-top:14px"><table class="grid"><thead><tr>'
+      + '<th>变更单</th><th>对象</th><th>原值 → 新值</th><th>申请人</th><th>审批人</th><th>生效日</th><th>状态</th>'
+      + '</tr></thead><tbody>'
+      + changes.map(function (c) {
+        return '<tr><td class="nw">' + c[0] + '</td><td>' + c[1] + '</td><td class="num nw">' + c[2] + '</td>'
+          + '<td>' + c[3] + '</td><td class="mut">' + c[4] + '</td><td class="nw">' + c[5] + '</td><td>' + pill(c[6]) + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div>';
+
+    return g + t1 + t2 + t3
+      + '<div class="pg-desc" style="margin-top:12px;font-size:11.5px">规则：只向未来生效（变更前的订单按原比例，不追溯）；审批通过前比例不变；覆盖优先于继承，到期自动回落；全部变更可按单回滚。</div>';
+  }
+};
+
+function calcRate(cur, next) {
+  var gmv = 32400, ch = gmv * 0.006, plat = gmv * 0.05, base = gmv - ch - plat;
+  var oldPay = base * cur / 100, newPay = base * (Number(next) || 0) / 100;
+  var box = document.getElementById('calcBox');
+  if (!box) return;
+  box.innerHTML = '近 30 天流水 <b>' + money(gmv) + '</b>　扣通道费 ' + money(ch.toFixed(2))
+    + '　扣平台服务费 ' + money(plat) + '<br>按 ' + cur + '% 应结 <b>' + money(oldPay.toFixed(2))
+    + '</b>　→　按 ' + (next || 0) + '% 应结 <b>' + money(newPay.toFixed(2)) + '</b>　差额 <b>'
+    + (newPay >= oldPay ? '+' : '') + money((newPay - oldPay).toFixed(2)) + '</b>';
+}
+
+function openRate(name, cur) {
+  openModal('调整分成比例 · ' + name,
+    SHARE_ROW('开发者', '<input value="' + name + '" disabled style="' + SHARE_INPUT + ';background:#f7f8fa">')
+    + SHARE_ROW('当前比例', '<input value="' + cur + '%" disabled style="' + SHARE_INPUT + ';background:#f7f8fa">')
+    + SHARE_ROW('新比例', '<input id="newRate" type="number" min="0" max="50" value="' + cur + '" style="' + SHARE_INPUT + '">'
+      + '<span style="color:#86909c">%</span>')
+    + SHARE_ROW('生效日', '<input id="effDate" type="date" value="2026-12-01" style="' + SHARE_INPUT + '">')
+    + SHARE_ROW('变更原因', '<input id="rateReason" placeholder="必填，例如：独家首发协议 CT-2026-0412" style="' + SHARE_INPUT + '">')
+    + '<div id="calcBox" style="background:#f7f9ff;border:1px solid #e2ebfb;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.9"></div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    + '<button class="btn primary" onclick="submitRate(\'' + name + '\')">提交审批</button>');
+  var i = document.getElementById('newRate');
+  i.addEventListener('input', function () { calcRate(cur, this.value); });
+  calcRate(cur, cur);
+}
+
+function submitRate(name) {
+  var v = Number(document.getElementById('newRate').value);
+  var r = document.getElementById('rateReason').value.trim();
+  if (!r) { toast('请填写变更原因'); return; }
+  if (v < 0 || v > 50) { toast('比例需在 0–50% 之间'); return; }
+  var hit = DEV.filter(function (d) { return d.name === name; })[0];
+  if (hit) SHARE_PENDING[hit.id] = v;
+  closeModal(); render();
+  toast('已提交变更单：' + name + ' 比例调整为 ' + v + '%（待主管审批，生效日前不改变结算）');
+}
+
+function openCover(game, inherit, cov) {
+  openModal('设置游戏级覆盖 · ' + game,
+    SHARE_ROW('游戏', '<input value="' + game + '" disabled style="' + SHARE_INPUT + ';background:#f7f8fa">')
+    + SHARE_ROW('继承比例', '<input value="' + inherit + '%（来自开发者）" disabled style="' + SHARE_INPUT + ';background:#f7f8fa">')
+    + SHARE_ROW('覆盖比例', '<input id="covRate" type="number" min="0" max="50" value="' + (cov || inherit) + '" style="' + SHARE_INPUT + '">'
+      + '<span style="color:#86909c">%</span>')
+    + SHARE_ROW('覆盖期限', '<input id="covEnd" type="date" value="2027-03-31" style="' + SHARE_INPUT + '">')
+    + SHARE_ROW('原因', '<input id="covReason" placeholder="必填，例如：联运协议、独家首发" style="' + SHARE_INPUT + '">')
+    + '<div style="background:#fffaf2;border:1px solid #ffe6c2;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.8;color:#6b5a3e">差额超过 5% 时审批流自动加签财务双人复核；到期未续期将自动回落到继承比例，并在到期前 7 天提醒。</div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    + '<button class="btn primary" onclick="submitCover(\'' + game + '\')">提交审批</button>');
+}
+
+function submitCover(game) {
+  var r = document.getElementById('covReason').value.trim();
+  if (!r) { toast('请填写覆盖原因'); return; }
+  closeModal();
+  toast('已提交游戏级覆盖：' + game + '（待审批；到期自动回落到继承比例）');
+}/* ================= 开发者认证审核（原型） ================= */
+var DEV_APPS = [
+  { id: 'AP-2026-10231', name: '陈亦然', type: '个人', time: '2026-11-18 10:12', st: '待初审', sla: '剩余 1 天',
+    idno: '3101**********1027', phone: '158****8045', email: 'chen@example.com',
+    face: '通过', bank: '招商银行 · 尾号 6612', pay: '已到账', sign: '已签字',
+    items: [['身份证人像面', 'ok'], ['身份证国徽面', 'ok'], ['人脸核验', 'ok'], ['银行卡一致性', 'ok'], ['小额打款验证', 'ok'], ['承诺函', 'ok']] },
+  { id: 'AP-2026-10230', name: '星野互娱', type: '企业', time: '2026-11-17 16:40', st: '待打款验证', sla: '剩余 6 小时',
+    idno: '9111**********88XK', phone: '010-8***2210', email: 'ops@xingye.cn',
+    face: '通过', bank: '建设银行 · 对公 尾号 4402', pay: '待验证', sign: '已盖章',
+    items: [['营业执照', 'ok'], ['ICP 备案', 'ok'], ['法人身份证明', 'ok'], ['法人人脸核验', 'ok'], ['对公账户', 'ok'], ['对公打款验证', 'wait'], ['盖章承诺函', 'ok']] },
+  { id: 'AP-2026-10228', name: '雾隐长安文化', type: '企业', time: '2026-11-16 09:05', st: '待补件', sla: '—',
+    idno: '9111**********42XL', phone: '135****6671', email: 'hi@wuyin.cn',
+    face: '通过', bank: '工商银行 · 对公 尾号 9102', pay: '待验证', sign: '未回传',
+    items: [['营业执照', 'ok'], ['ICP 备案', 'bad'], ['法人身份证明', 'ok'], ['法人人脸核验', 'ok'], ['对公账户', 'ok'], ['对公打款验证', 'wait'], ['盖章承诺函', 'bad']] },
+  { id: 'AP-2026-10225', name: '机械心脏', type: '个人', time: '2026-11-14 20:30', st: '已通过', sla: '已完成',
+    idno: '3201**********5513', phone: '150****3388', email: 'me@heart.dev',
+    face: '通过', bank: '农业银行 · 尾号 2277', pay: '已到账', sign: '已签字',
+    items: [['身份证人像面', 'ok'], ['身份证国徽面', 'ok'], ['人脸核验', 'ok'], ['银行卡一致性', 'ok'], ['小额打款验证', 'ok'], ['承诺函', 'ok']] },
+  { id: 'AP-2026-10220', name: '像素工坊', type: '企业', time: '2026-11-12 11:20', st: '已驳回', sla: '已驳回',
+    idno: '9111**********07YT', phone: '186****7731', email: 'pixel@studio.cn',
+    face: '不一致', bank: '中国银行 · 对公 尾号 6640', pay: '未验证', sign: '已盖章',
+    items: [['营业执照', 'ok'], ['ICP 备案', 'ok'], ['法人身份证明', 'ok'], ['法人人脸核验', 'bad'], ['对公账户', 'bad'], ['对公打款验证', 'wait'], ['盖章承诺函', 'ok']] }
+];
+
+var DEV_MARK = { ok: '<span class="st green">已核验</span>', wait: '<span class="st amber">待验证</span>', bad: '<span class="st red">不通过</span>' };
+
+PAGES.devAudit = {
+  title: '开发者认证审核',
+  desc: '创作者在 C 端提交身份认证后进入本页：核验主体、证件、人脸与结算账户。通过才生成开发者身份、开放提审与结算；未通过不影响其以普通用户身份游玩。',
+  render: function () {
+    var pending = DEV_APPS.filter(function (a) { return a.st.indexOf('已') !== 0; }).length;
+    var pass = DEV_APPS.filter(function (a) { return a.st === '已通过'; }).length;
+    var fix = DEV_APPS.filter(function (a) { return a.st === '待补件'; }).length;
+
+    var rows = DEV_APPS.map(function (a) {
+      var tag = a.st === '已通过' ? 'green' : a.st === '已驳回' ? 'red' : a.st === '待补件' ? 'amber' : 'blue';
+      return '<tr data-open="devAudit" data-id="' + a.id + '">'
+        + '<td><b>' + a.name + '</b><span class="sub">' + a.id + ' · ' + a.type + '</span></td>'
+        + '<td>' + a.type + '</td><td class="nw">' + a.time + '</td>'
+        + '<td><span class="st ' + tag + '">' + a.st + '</span></td>'
+        + '<td class="nw">' + a.sla + '</td>'
+        + '<td class="ops-c"><div class="ops"><button data-open="devAudit" data-id="' + a.id + '">审核</button></div></td></tr>';
+    }).join('');
+
+    return '<div class="kpis">'
+      + '<div class="kpi"><div class="k">待处理申请</div><div class="v">' + pending + '</div><div class="f">含待补件 ' + fix + ' 件</div></div>'
+      + '<div class="kpi"><div class="k">今日通过</div><div class="v">2</div><div class="f">生成开发者账号 2 个</div></div>'
+      + '<div class="kpi"><div class="k">平均审核时长</div><div class="v">1.4<small>天</small></div><div class="f">目标 ≤ 2 个工作日</div></div>'
+      + '<div class="kpi"><div class="k">累计通过</div><div class="v">' + pass + '</div><div class="f">驳回后可重新提交</div></div>'
+      + '</div>'
+      + '<div class="toolbar"><input type="text" id="q" placeholder="搜索申请编号 / 姓名 / 企业名称">'
+      + '<select id="f"><option>全部</option><option>待初审</option><option>待补件</option><option>待打款验证</option><option>已通过</option><option>已驳回</option></select>'
+      + '<div class="sp"></div><button class="btn">导出</button></div>'
+      + '<div class="card"><table class="grid"><thead><tr>'
+      + '<th>申请人 / 主体</th><th>类型</th><th>提交时间</th><th>状态</th><th>时限</th><th></th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<div class="pg-desc" style="margin-top:12px;font-size:11.5px">通过后自动生成开发者记录（DV-xxxx）并出现在「开发者管理」；驳回须选原因，可附备注与截图。</div>';
+  },
+  drawer: function (id) {
+    var a = DEV_APPS.filter(function (x) { return x.id === id; })[0];
+    if (!a) return { title: '—', sub: '', body: '' };
+    var isEnt = a.type === '企业';
+
+    var body = '<dl class="kv">'
+      + '<dt>申请编号</dt><dd>' + a.id + '</dd>'
+      + '<dt>创作者身份</dt><dd>' + a.type + '创作者</dd>'
+      + (isEnt
+          ? '<dt>企业名称</dt><dd>' + a.name + '</dd>'
+            + '<dt>统一社会信用代码</dt><dd>' + a.idno + '</dd>'
+            + '<dt>法定代表人</dt><dd>张**　3101**********1027</dd>'
+          : '<dt>姓名</dt><dd>' + a.name + '</dd>'
+            + '<dt>身份证号</dt><dd>' + a.idno + '</dd>')
+      + '<dt>联系人 / 电话</dt><dd>' + a.name + '　' + a.phone + '</dd>'
+      + '<dt>联系邮箱</dt><dd>' + a.email + '</dd>'
+      + '<dt>提交时间</dt><dd>' + a.time + '　' + a.sla + '</dd>'
+      + '<dt>当前状态</dt><dd>' + a.st + '</dd>'
+      + '</dl>'
+
+      + '<div class="sub-h">① 选择创作者身份</div>'
+      + '<table class="mini"><tr><th>选项</th><th>核验对象</th><th>结算账户</th></tr>'
+      + '<tr><td>' + a.type + '创作者</td><td>' + (isEnt ? '法定代表人' : '本人') + '</td>'
+      + '<td>' + (isEnt ? '对公账户' : '本人银行卡') + '</td></tr></table>'
+
+      + '<div class="sub-h">② 主体与法定代表人</div>'
+      + '<table class="mini"><tr><th style="width:34%">字段</th><th>值</th><th style="width:14%">校验</th></tr>'
+      + (isEnt
+          ? '<tr><td>企业名称</td><td>' + a.name + '</td><td><span class="st green">一致</span></td></tr>'
+            + '<tr><td>统一社会信用代码</td><td>' + a.idno + '</td><td><span class="st green">一致</span></td></tr>'
+            + '<tr><td>法定代表人姓名 / 身份证号</td><td>张** / 3101**********1027</td><td><span class="st green">一致</span></td></tr>'
+            + '<tr><td>营业执照</td><td>星野互娱_营业执照.jpg</td><td><span class="st green">已核验</span></td></tr>'
+            + '<tr><td>ICP 备案 / 许可证</td><td>京ICP备2026****号</td><td><span class="st green">主体一致</span></td></tr>'
+          : '<tr><td>姓名 / 身份证号</td><td>' + a.name + ' / ' + a.idno + '</td><td><span class="st green">一致</span></td></tr>'
+            + '<tr><td>身份证正反面</td><td>已上传 2 张</td><td><span class="st green">已核验</span></td></tr>')
+      + '</table>'
+
+      + '<div class="sub-h">③ 人脸识别认证</div>'
+      + '<table class="mini"><tr><th>核验对象</th><th>活体检测</th><th>比对结果</th></tr>'
+      + '<tr><td>' + (isEnt ? '法定代表人' : '本人') + '</td><td>采集 → 活体 → 比对（三步）</td>'
+      + '<td>' + (a.face === '通过' ? '<span class="st green">通过 · 与公安库一致</span>' : '<span class="st red">' + a.face + '</span>') + '</td></tr>'
+      + '</table>'
+      + '<div class="note" style="margin-top:6px">人脸采集数据比对完成后 <b>24 小时内销毁</b>，不留存原图；证件按监管要求加密留存。</div>'
+
+      + '<div class="sub-h">④ 结算账户</div>'
+      + '<table class="mini"><tr><th>账户类型</th><th>账户信息</th><th>打款验证</th></tr>'
+      + '<tr><td>' + (isEnt ? '对公账户' : '本人银行卡') + '</td><td>' + a.bank + '</td>'
+      + '<td>' + (a.pay === '已到账' ? '<span class="st green">已到账</span>' : '<span class="st amber">' + a.pay + '</span>') + '</td></tr>'
+      + '</table>'
+
+      + '<div class="sub-h">⑤ 合规承诺函</div>'
+      + '<table class="mini"><tr><th>范本</th><th>回传件</th><th>真实性勾选</th></tr>'
+      + '<tr><td>' + (isEnt ? '企业版承诺函.pdf' : '个人版承诺函.pdf') + '</td>'
+      + '<td>' + (a.sign || '—') + '</td>'
+      + '<td>' + (a.sign && a.sign.indexOf('已') === 0 ? '<span class="st green">已勾选</span>' : '<span class="st amber">未勾选</span>') + '</td></tr>'
+      + '</table>'
+
+      + matBlockDev(a)
+
+      + '<div class="sub-h">异常与边界</div>'
+      + '<table class="mini"><tr><th style="width:38%">场景</th><th>处理</th></tr>'
+      + '<tr><td>人脸核验不通过</td><td>允许重新采集；连续失败给「联系客服」入口</td></tr>'
+      + '<tr><td>证照与填写不一致</td><td>以证照为准，要求修正或重新上传</td></tr>'
+      + '<tr><td>账户名与主体不一致</td><td>提交时拦截，提示须与营业执照 / 实名信息一致</td></tr>'
+      + '<tr><td>同一主体重复认证</td><td>拦截，提示「该主体已认证，如需变更请提交主体变更工单」</td></tr>'
+      + '<tr><td>认证通过后变更主体</td><td>不可自行变更，需提交主体变更工单人工审核</td></tr>'
+      + '</table>';
+
+    var foot = a.st === '已通过' || a.st === '已驳回'
+      ? '<button class="btn" onclick="closeDrawer()">关闭</button>'
+      : '<button class="btn" onclick="devAsk(\'' + a.id + '\')">要求补件</button>'
+        + '<button class="btn danger" onclick="devReject(\'' + a.id + '\')">驳回</button>'
+        + '<button class="btn primary" onclick="devPass(\'' + a.id + '\')">通过</button>';
+
+    return { title: a.name + ' · ' + a.type + '认证', sub: a.id + ' · ' + a.st, body: body, foot: foot };
+  }
+};
+
+function devPass(id) {
+  var a = DEV_APPS.filter(function (x) { return x.id === id; })[0];
+  a.st = '已通过'; a.sla = '已完成';
+  closeDrawer(); render();
+  toast('已通过：' + a.name + ' 的开发者账号 DV-10' + (30 + Number(id.slice(-2)) % 60) + ' 已生成，可立即提审');
+}
+function devAsk(id) {
+  var a = DEV_APPS.filter(function (x) { return x.id === id; })[0];
+  a.st = '待补件';
+  closeDrawer(); render();
+  toast('已要求补件：' + a.name + '（短信 + 站内信已推送，补件后重新计时）');
+}
+function devReject(id) {
+  var a = DEV_APPS.filter(function (x) { return x.id === id; })[0];
+  openModal('驳回认证申请 · ' + a.name,
+    '<div class="row"><span style="flex:0 0 84px;color:#86909c">驳回原因</span>'
+    + '<select id="rjReason"><option>主体信息与证件不符</option><option>证件照片不清晰 / 过期</option>'
+    + '<option>人脸核验不一致</option><option>结算账户名与主体不一致</option><option>材料缺失</option><option>同一主体已认证其他账号</option></select></div>'
+    + '<div class="row"><span style="flex:0 0 84px;color:#86909c">补充说明</span>'
+    + '<input id="rjNote" placeholder="将原样推送给申请人，例如：营业执照已过有效期" style="flex:1;height:30px;border:1px solid #d6dae1;border-radius:6px;padding:0 9px"></div>'
+    + '<div style="color:#86909c;font-size:11.5px;margin-top:8px">驳回后申请人可修改资料重新提交；同一主体累计驳回 3 次将转人工复核。</div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    + '<button class="btn danger" onclick="doDevReject(\'' + id + '\')">确认驳回</button>');
+}
+function doDevReject(id) {
+  var a = DEV_APPS.filter(function (x) { return x.id === id; })[0];
+  a.st = '已驳回'; a.sla = '已驳回';
+  closeModal(); closeDrawer(); render();
+  toast('已驳回：' + a.name + '（原因与补充说明已推送）');
+}/* ================= 材料缩略图 ================= */
+var MAT_DB = {};
+function matReg(id, item) { MAT_DB[id] = item; return id; }
+function docBox(kind, lg) {
+  var M = {
+    id: { t: '中华人民共和国居民身份证', photo: true, rows: [['姓名', '张**'], ['性别', '男'], ['民族', '汉'], ['住址', '××省××市××区'], ['公民身份号码', '3101**********1027']] },
+    idback: { t: '居民身份证（国徽面）', seal: true, rows: [['签发机关', '××市公安局'], ['有效期限', '2020.01 — 2040.01']] },
+    license: { t: '营业执照（副本）', seal: true, rows: [['名称', '××互娱科技有限公司'], ['统一社会信用代码', '9111**********88XK'], ['法定代表人', '张**'], ['注册资本', '人民币 100 万元'], ['经营范围', '技术服务、软件开发……']] },
+    icp: { t: 'ICP 备案信息', rows: [['主办单位', '××互娱科技有限公司'], ['备案号', '京ICP备2026****号'], ['审核通过日期', '2026-03-11']] },
+    bank: { t: '银行账户信息', rows: [['开户银行', '招商银行××支行'], ['账户名', '张**'], ['账号', '**** **** **** 6612']] },
+    commit: { t: '创作者承诺函', rows: [['承诺人', '张**'], ['证件号', '3101**********1027'], ['签署日期', '2026-11-18']] },
+    receipt: { t: '小额打款凭证', rows: [['付款方', '××科技有限公司'], ['收款账户', '招商银行 · 6612'], ['金额', '¥0.37'], ['时间', '2026-11-18 09:12']] }
+  };
+  var m = M[kind] || M.commit;
+
+  if (!lg) {
+    var short = { id: '身份证 · 人像面', idback: '身份证 · 国徽面', license: '营业执照', icp: 'ICP 备案', bank: '银行账户', commit: '承诺函', receipt: '打款凭证' };
+    return '<div class="docbox">'
+      + '<div style="font-size:8.5px;color:#a9b0bb;text-align:center;padding-right:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (short[kind] || '材料') + '</div>'
+      + '<div class="bar" style="height:4px"></div>'
+      + '<div class="bar w80"></div><div class="bar w60"></div>'
+      + (m.photo ? '<div class="ph" style="position:absolute;right:9px;bottom:9px"></div>' : '')
+      + (m.seal ? '<div class="seal">公章</div>' : '')
+      + '<span class="ex">示例</span></div>';
+  }
+
+  var rows = m.rows.map(function (r) {
+    return '<div style="display:flex;gap:12px;font-size:12px;color:#4e5969;line-height:2">'
+      + '<span style="color:#a9b0bb;min-width:104px">' + r[0] + '</span><span>' + r[1] + '</span></div>';
+  }).join('');
+
+  return '<div class="docbox lg">'
+    + '<div style="text-align:center;font-size:15px;color:#1d2129;margin-bottom:10px">' + m.t + '</div>'
+    + (m.photo
+        ? '<div style="display:flex;gap:18px"><div class="ph"></div><div style="flex:1">' + rows + '</div></div>'
+        : rows)
+    + (m.seal ? '<div class="seal" style="width:74px;height:74px;font-size:12px;right:26px;bottom:26px">公章</div>' : '')
+    + '<div style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-16deg);font-size:30px;'
+    + 'color:rgba(31,108,236,.09);white-space:nowrap;pointer-events:none;letter-spacing:2px">扫描件 · 示例</div>'
+    + '</div>';
+}
+
+function matCard(item) {
+  var id = 'm' + Math.random().toString(36).slice(2, 8);
+  matReg(id, item);
+  var thumb = item.img
+    ? '<img src="' + item.img + '" alt="' + item.label + '" loading="lazy">'
+    : docBox(item.kind || 'doc', false);
+  return '<div class="mat" onclick="openMat(\'' + id + '\')">'
+    + '<div class="thumb">' + thumb + '</div>'
+    + '<div class="nm"><span>' + item.label + '</span><span class="stt">' + (item.st || '') + '</span></div></div>';
+}
+function matGrid(items) {
+  return '<div class="mat-grid">' + items.map(matCard).join('') + '</div>';
+}
+function openMat(id) {
+  var it = MAT_DB[id]; if (!it) return;
+  var box = document.getElementById('matbox');
+  var big = it.img ? '<img src="' + it.img + '" alt="' + it.label + '">' : docBox(it.kind || 'doc', true);
+  box.querySelector('.hd').innerHTML = '<b>' + it.label + '</b><span style="color:#86909c;font-size:11.5px">' + (it.st || '') + '</span>'
+    + '<span class="sp2" onclick="closeMat()">×</span>';
+  box.querySelector('.bd').innerHTML = big
+    + '<div class="tip">' + (it.img ? '' : '示例材料，实际展示为申请人上传的扫描件 / 截图；支持放大、旋转与逐页查看。') + '</div>';
+  box.classList.add('on');
+}
+function closeMat() { document.getElementById('matbox').classList.remove('on'); }
+
+function matBlockAudit() {
+  return matGrid([
+    { label: '游戏封面', img: '图集/割草无双.webp', st: '已提交' },
+    { label: '试玩截图 1', img: '图集/勇者加班中.webp', st: '已提交' },
+    { label: '试玩截图 2', img: '图集/匹配大师.webp', st: '已提交' },
+    { label: '防沉迷 · 实名注册截图', kind: 'doc', st: '待人工判断' },
+    { label: '防沉迷 · 时段时长截图', kind: 'doc', st: '待人工判断' },
+    { label: '营业执照', kind: 'license', st: '已核验' },
+    { label: '承诺书（盖章）', kind: 'commit', st: '已回传' },
+    { label: 'AI 生成溯源说明', kind: 'doc', st: '已提交' },
+    { label: '软著登记证', kind: 'license', st: '已核验' }
+  ]);
+}
+function matBlockDev(a) {
+  var isEnt = a.type === '企业';
+  var items = isEnt ? [
+    { label: '营业执照', kind: 'license', st: '已核验' },
+    { label: 'ICP 备案 / 许可证', kind: 'icp', st: a.items && a.items[1] ? (a.items[1][1] === 'ok' ? '已核验' : '不通过') : '已核验' },
+    { label: '法人身份证明', kind: 'id', st: '已核验' },
+    { label: '法人人脸核验', img: '头像/avatar-04.png', st: a.face },
+    { label: '对公账户信息', kind: 'bank', st: '已核验' },
+    { label: '盖章承诺函', kind: 'commit', st: a.sign }
+  ] : [
+    { label: '身份证人像面', kind: 'id', st: '已核验' },
+    { label: '身份证国徽面', kind: 'idback', st: '已核验' },
+    { label: '人脸采集照片', img: '头像/avatar-04.png', st: a.face },
+    { label: '本人银行卡', kind: 'bank', st: '已核验' },
+    { label: '小额打款凭证', kind: 'receipt', st: a.pay },
+    { label: '签字承诺函', kind: 'commit', st: a.sign }
+  ];
+  return '<div class="sub-h">材料原件（点击预览）</div>' + matGrid(items);
+}
+/* ================= 玩家端 · 违规提示演示（NN 客户端尺寸） ================= */
+var PV_SCENE = 'account';
+var PV_STARTED = false;
+var PV_TEXT = {
+  account: {
+    text: '系统检测到您在游戏中私聊 / 语音发言存在违规内容，包含辱骂、敏感信息、引流等违规行为，请文明交流。'
+      + '多次违规将限制私聊、语音功能，严重者会封禁账号，请遵守用户协议。',
+    primary: '知道了'
+  },
+  game: {
+    text: '系统检测到该游戏内存在违规内容，已暂停服务。整改完成前无法进入，完成后自动恢复，无需重新下载。',
+    primary: '返回游戏列表'
+  }
+};
+
+PAGES.playerBlock = {
+  title: '玩家端 · 违规提示',
+  desc: '按 NN 客户端尺寸演示：进来就是游戏画面，点「开始游戏」后由黑色遮罩盖住，中间弹违规提示。',
+  render: function () {
+    var t = PV_TEXT[PV_SCENE];
+    var mask = PV_STARTED
+      ? '<div class="pv-mask on" id="pvMask">'
+        + '<div class="pv-dialog" role="dialog" aria-modal="true">'
+        +   '<button class="pv-close" type="button" aria-label="关闭" onclick="pvClose()">×</button>'
+        +   '<div class="pv-badge">!</div>'
+        +   '<p class="pv-text">' + t.text + '</p>'
+        +   '<div class="pv-actions"><button class="pv-btn primary" type="button" onclick="pvClose()">' + t.primary + '</button></div>'
+        + '</div>'
+        + '</div>'
+      : '<div class="pv-startpanel">'
+        + '<div class="pv-sp-title">空洞信号</div>'
+        + '<div class="pv-sp-sub">Hollow Signal · 剧情解谜</div>'
+        + '<button class="pv-play" type="button" onclick="pvStart()">开始游戏</button>'
+        + '<div class="pv-sp-tip">已实名 · 16+ · 单人</div>'
+        + '</div>';
+    return '<div class="pv-scenes">'
+      +   '<button class="pv-scene' + (PV_SCENE === 'account' ? ' on' : '') + '" type="button" onclick="pvSetScene(\'account\')">账号发言违规</button>'
+      +   '<button class="pv-scene' + (PV_SCENE === 'game' ? ' on' : '') + '" type="button" onclick="pvSetScene(\'game\')">游戏内容违规</button>'
+      + '</div>'
+      + '<div class="pv-client">'
+      +   '<div class="pv-titlebar">'
+      +     '<span class="pv-win"></span><span class="pv-win"></span><span class="pv-win"></span>'
+      +     '<span class="pv-tname">NN 小游戏客户端</span>'
+      +     '<span class="pv-tctrl">—　□　×</span>'
+      +   '</div>'
+      +   '<div class="pv-game" style="background-image:url(\'图集/空洞信号.webp\')">'
+      +     '<div class="pv-hud"><span class="pv-back">← 返回</span><span class="pv-gname">空洞信号</span>'
+      +       '<span class="pv-hud-right">音量　全屏</span></div>'
+      +   '</div>'
+      +   mask
+      + '</div>'
+      + '<div class="pv-notes">'
+      +   '<div><h3>两个真实场景</h3>'
+      +     '<div><b>账号发言违规</b>：玩家自己的文字 / 语音违规 → 限制进入该游戏</div>'
+      +     '<div><b>游戏内容违规</b>：整款游戏被处置 → 整改前全员进不去</div></div>'
+      +   '<div><h3>文案只说三件事</h3>'
+      +     '<div>· <b>发生了什么</b>：说清哪类行为违规，不写命中词原文</div>'
+      +     '<div>· <b>会有什么后果</b>：多次违规限制功能，严重者封号</div>'
+      +     '<div>· <b>该怎么做</b>：提示文明交流、遵守用户协议</div></div>'
+      +   '<div><h3>不要出现</h3>'
+      +     '<div>· 「命中项」「处置等级」「证据编号」这类内部术语</div>'
+      +     '<div>· 审核员工号、举报人信息</div>'
+      +     '<div>· 「继续玩」「跳过」等绕过入口</div></div>'
+      + '</div>';
+  }
+};
+function pvSetScene(scene) {
+  PV_SCENE = scene;
+  PV_STARTED = true;
+  render();
+}
+function pvStart() {
+  PV_STARTED = true;
+  render();
+}
+function pvClose() {
+  PV_STARTED = false;
+  render();
+  toast(PV_SCENE === 'account' ? '已关闭提示（演示）' : '已返回游戏列表（演示）');
+}
+</script>
+</body>
+</html>
