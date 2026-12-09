@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>国家AI游戏审核与游戏版号申请平台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/portal.css?v=20261203a">
+  <link rel="stylesheet" href="assets/views.css?v=20261126f">
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="index.html" aria-label="国家AI游戏审核与游戏版号申请平台首页">
+        <img src="assets/logo-shield-license.svg?v=20261124e" alt="" class="brand-mark">
+        <span class="brand-text">
+          <strong>AI游戏审核与游戏版号申请平台</strong>
+          <small>国家新闻出版署</small>
+        </span>
+      </a>
+
+      <div class="head-actions">
+        <button class="head-link" type="button" data-open="modalLogin">管理中心</button>
+        <button class="login-pill" type="button" data-open="modalLogin">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gov-nav" aria-label="站点主导航">
+    <div class="gov-nav-inner">
+      <a class="is-on" href="#home" data-nav="home">首页</a>
+      <a href="#guide" data-nav="guide">申报指南</a>
+      <a href="#policy" data-nav="policy">通知公示</a>
+      <a href="#notice" data-nav="notice">游戏审批公示</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 内容区：首页内容默认可见；切换 tab 时用 CSS 控制显隐 -->
+    <div class="gov-views" id="govViews" data-view="home">
+
+      <!-- ============ 首页内容（默认可见） ============ -->
+      <div class="gov-home">
+<section class="hero" id="top">
+      <div class="hero-stage">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <h1>AI游戏内容合规审核<br>版号申报线上服务</h1>
+            <p class="hero-sub">面向游戏创作者、出版单位与审核机构的一站式申报服务平台</p>
+            <div class="hero-action">
+              <button class="hero-start" type="button" data-open="modalLogin">开始申报</button>
+            </div>
+          </div>
+        </div>
+
+        <span id="flow" aria-hidden="true"></span>
+      </div>
+    </section>
+
+<!-- ============ 平台动态与申报服务 ============ -->
+    <section class="newsboard" id="guide" aria-label="平台动态与申报服务">
+      <div class="newsboard-grid">
+        <article class="news-feature">
+          <img src="assets/news-building.webp?v=20261124b" alt="国家新闻出版署">
+          <p class="news-feature-caption" data-news-caption>国家新闻出版署召开游戏内容审核与版号工作座谈会</p>
+          <div class="news-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        </article>
+
+        <div class="news-panel news-updates">
+          <div class="news-panel-head">
+            <h3>行业动态</h3>
+            <a href="#" data-toast="演示环境：行业动态列表页待接入">查看更多 <i class="ri-arrow-right-s-line"></i></a>
+          </div>
+          <ul class="news-list">
+            <li><a href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-title">平台优化游戏AI预审能力，提升版号申报效率</span><time>2026-11-18</time></a></li>
+            <li><a href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-title">2026年度游戏版号申报工作安排发布</span><time>2026-11-15</time></a></li>
+            <li><a href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-title">关于完善游戏内容审核服务流程的通知</span><time>2026-11-12</time></a></li>
+            <li><a href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-title">平台新增AI生成内容标识审核能力</span><time>2026-11-08</time></a></li>
+            <li><a href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-title">游戏内容合规指引（2026年修订版）发布</span><time>2026-11-05</time></a></li>
+          </ul>
+        </div>
+
+        <div class="news-panel news-policies" id="policy">
+          <div class="news-panel-head">
+            <div class="news-tabs" data-tabs data-pane-scope=".news-policies">
+              <button type="button" class="on" data-tab="policy">政策法规</button>
+              <button type="button" data-tab="notice">申报通知</button>
+            </div>
+            <a href="#" data-toast="演示环境：政策法规列表页待接入">查看更多 <i class="ri-arrow-right-s-line"></i></a>
+          </div>
+          <ul class="news-list" data-pane="policy">
+            <li><a href="#" data-toast="演示环境：政策原文待接入"><span class="news-title">关于进一步规范游戏版号申报管理工作的通知</span><time>2026-11-16</time></a></li>
+            <li><a href="#" data-toast="演示环境：政策原文待接入"><span class="news-title">《网络游戏出版服务管理规定》解读</span><time>2026-11-12</time></a></li>
+            <li><a href="#" data-toast="演示环境：政策原文待接入"><span class="news-title">关于AI生成内容在游戏中使用的标识与管理要求</span><time>2026-11-09</time></a></li>
+            <li><a href="#" data-toast="演示环境：政策原文待接入"><span class="news-title">进一步加强未成年人网络游戏保护工作的指导意见</span><time>2026-11-06</time></a></li>
+            <li><a href="#" data-toast="演示环境：政策原文待接入"><span class="news-title">游戏内容合规审核要点与常见问题指引</span><time>2026-11-03</time></a></li>
+          </ul>
+          <ul class="news-list hidden" data-pane="notice">
+            <li><a href="#" data-toast="演示环境：申报通知原文待接入"><span class="news-title">2026年度游戏版号申报工作安排</span><time>2026-11-15</time></a></li>
+            <li><a href="#" data-toast="演示环境：申报通知原文待接入"><span class="news-title">游戏申报材料清单（2026年修订）</span><time>2026-11-12</time></a></li>
+            <li><a href="#" data-toast="演示环境：申报通知原文待接入"><span class="news-title">关于开展内容自检专项工作的通知</span><time>2026-11-08</time></a></li>
+            <li><a href="#" data-toast="演示环境：申报通知原文待接入"><span class="news-title">游戏出版备案信息填报说明</span><time>2026-11-05</time></a></li>
+            <li><a href="#" data-toast="演示环境：申报通知原文待接入"><span class="news-title">版号申请受理时间调整公告</span><time>2026-11-01</time></a></li>
+          </ul>
+        </div>
+
+        <div class="service-cards">
+          <a class="service-card" href="#" data-toast="演示环境：申报材料清单页面待接入">
+            <span class="service-card-icon"><i class="ri-file-list-3-line"></i></span>
+            <span class="service-card-text"><strong>申报材料清单</strong><small>主体、版权、自检材料</small></span>
+          </a>
+          <a class="service-card" href="#" data-toast="演示环境：版号申请流程页面待接入">
+            <span class="service-card-icon"><i class="ri-route-line"></i></span>
+            <span class="service-card-text"><strong>版号申请流程</strong><small>从受理到版号发放</small></span>
+          </a>
+          <a class="service-card" href="#" data-toast="演示环境：内容自检要点页面待接入">
+            <span class="service-card-icon"><i class="ri-checkbox-circle-line"></i></span>
+            <span class="service-card-text"><strong>内容自检要点</strong><small>敏感词、版权与适龄提示</small></span>
+          </a>
+          <a class="service-card" href="#" data-toast="演示环境：常见退件问题页面待接入">
+            <span class="service-card-icon"><i class="ri-question-answer-line"></i></span>
+            <span class="service-card-text"><strong>常见退件问题</strong><small>材料补正与驳回应对</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+      </div>
+      <!-- /gov-home -->
+
+      <!-- ============ 申报指南（tab 面板） ============ -->
+<!-- ============ 申报指南（tab 面板，选中时替换首页） ============ -->
+    <div data-pane="guide" id="paneGuide" hidden>
+      <section class="ga-index" aria-label="申报指南">
+        <div class="ga-index-inner">
+          <div class="ga-index-head">
+            <h1>申报指南</h1>
+            <p>从材料准备到版号发放，5 个申报步骤与 4 篇指南讲清全流程要点。</p>
+          </div>
+
+          <!-- 申报流程：5 个步骤，点击查看对应指南 -->
+          <div class="guide-steps-head">
+            <h2>申报流程</h2>
+            <p>从身份认证到版号发放共 5 步，点击任一步骤查看对应指南。</p>
+          </div>
+          <div class="guide-steps">
+            <a class="quick-item" href="#" data-open-guide="materials">
+              <span class="quick-num">01</span>
+              <span class="quick-text"><strong>认证创作者身份</strong><small>完成主体实名与资质认证</small></span>
+              <i class="ri-arrow-right-s-line quick-arrow"></i>
+            </a>
+            <a class="quick-item" href="#" data-open-guide="materials">
+              <span class="quick-num">02</span>
+              <span class="quick-text"><strong>提交游戏资料审核</strong><small>上传游戏包与合规材料</small></span>
+              <i class="ri-arrow-right-s-line quick-arrow"></i>
+            </a>
+            <a class="quick-item" href="#" data-open-guide="selfcheck">
+              <span class="quick-num">03</span>
+              <span class="quick-text"><strong>平台审核</strong><small>机器预检 + 人工复核</small></span>
+              <i class="ri-arrow-right-s-line quick-arrow"></i>
+            </a>
+            <a class="quick-item" href="#" data-open-guide="flow">
+              <span class="quick-num">04</span>
+              <span class="quick-text"><strong>国家新闻出版署审核</strong><small>主管部门复核与备案</small></span>
+              <i class="ri-arrow-right-s-line quick-arrow"></i>
+            </a>
+            <a class="quick-item" href="#" data-open-guide="flow">
+              <span class="quick-num">05</span>
+              <span class="quick-text"><strong>发放游戏版号</strong><small>公示结果并发放版号</small></span>
+              <i class="ri-arrow-right-s-line quick-arrow"></i>
+            </a>
+          </div>
+
+          <div class="guide-cards-head">
+            <h2>申报指南</h2>
+            <p>按材料、流程、自检、退件四个维度整理，点击查看详细说明。</p>
+          </div>
+          <div class="ga-index-grid">
+            <a class="guide-card" href="#" data-open-guide="materials">
+              <span class="guide-card-no">01</span>
+              <span class="guide-card-icon"><i class="ri-file-list-3-line"></i></span>
+              <span class="guide-card-text">
+                <strong>申报材料清单</strong>
+                <small>主体、版权、自检材料</small>
+              </span>
+              <span class="guide-card-go">查看指南 <i class="ri-arrow-right-s-line"></i></span>
+            </a>
+            <a class="guide-card" href="#" data-open-guide="flow">
+              <span class="guide-card-no">02</span>
+              <span class="guide-card-icon"><i class="ri-route-line"></i></span>
+              <span class="guide-card-text">
+                <strong>版号申请流程</strong>
+                <small>从受理到版号发放</small>
+              </span>
+              <span class="guide-card-go">查看指南 <i class="ri-arrow-right-s-line"></i></span>
+            </a>
+            <a class="guide-card" href="#" data-open-guide="selfcheck">
+              <span class="guide-card-no">03</span>
+              <span class="guide-card-icon"><i class="ri-checkbox-circle-line"></i></span>
+              <span class="guide-card-text">
+                <strong>内容自检要点</strong>
+                <small>敏感词、版权与适龄提示</small>
+              </span>
+              <span class="guide-card-go">查看指南 <i class="ri-arrow-right-s-line"></i></span>
+            </a>
+            <a class="guide-card" href="#" data-open-guide="reject">
+              <span class="guide-card-no">04</span>
+              <span class="guide-card-icon"><i class="ri-question-answer-line"></i></span>
+              <span class="guide-card-text">
+                <strong>常见退件问题</strong>
+                <small>材料补正与驳回应对</small>
+              </span>
+              <span class="guide-card-go">查看指南 <i class="ri-arrow-right-s-line"></i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 文章详情（点卡片后原地展开） -->
+      <section class="ga-article-view" hidden>
+        <div class="ga-detail">
+          <article class="ga-article">
+            <a class="ga-back-top" href="#" data-back-guide><i class="ri-arrow-left-line"></i>返回申报指南</a>
+            <header class="ga-article-head">
+              <span class="ga-kicker"></span>
+              <h1 class="ga-title"></h1>
+              <div class="ga-meta">
+                <span><i class="ri-calendar-line"></i>更新于 <b>2026-11-25</b></span>
+                <span><i class="ri-government-line"></i>国家新闻出版署</span>
+              </div>
+            </header>
+            <div class="ga-body"></div>
+            <div class="ga-foot-actions">
+              <a class="ga-back" href="#" data-back-guide><i class="ri-arrow-left-line"></i>返回申报指南</a>
+              <span class="ga-note">内容仅供参考，以主管部门最新公告为准。</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- /guide -->
+
+    <!-- ============ 游戏审批公示（tab 面板） ============ -->
+    <div data-pane="notice" id="paneNotice" hidden>
+      <section class="ap-notice" aria-label="游戏审批公示">
+        <div class="ap-inner">
+
+          <div class="ap-head">
+            <div>
+              <h1>游戏审批结果</h1>
+              <p>数据来源：国家新闻出版署「办事服务 &gt; 结果公示 &gt; 游戏审批结果」，内容与官方公示一致。</p>
+            </div>
+            <a class="ap-src" href="https://www.nppa.gov.cn/bsfw/jggs/" target="_blank" rel="noopener">
+              国家新闻出版署原文 <i class="ri-external-link-link"></i>
+            </a>
+          </div>
+
+          <div class="ap-tabs" role="tablist">
+            <button type="button" class="on" data-ap-tab="cn" role="tab">国产网络游戏审批信息</button>
+            <button type="button" data-ap-tab="imp" role="tab">进口网络游戏审批信息</button>
+            <button type="button" data-ap-tab="chg" role="tab">游戏审批变更信息</button>
+          </div>
+
+          <!-- 列表视图 -->
+          <div class="ap-list-view" data-ap-view="list">
+            <ul class="ap-list" data-ap-pane="cn">
+              <li><a href="#" data-ap-item="cn-202610"><span>2026年10月份国产网络游戏审批信息</span><time>2026-10-29</time></a></li>
+              <li><a href="#" data-ap-item="cn-202609"><span>2026年9月份国产网络游戏审批信息</span><time>2026-09-30</time></a></li>
+              <li><a href="#" data-ap-item="cn-202608"><span>2026年8月份国产网络游戏审批信息</span><time>2026-08-31</time></a></li>
+              <li><a href="#" data-ap-item="cn-202607"><span>2026年7月份国产网络游戏审批信息</span><time>2026-07-23</time></a></li>
+            </ul>
+            <ul class="ap-list hidden" data-ap-pane="imp">
+              <li><a href="#" data-ap-item="imp-2026"><span>2026年进口网络游戏审批信息</span><time>2026-10-29</time></a></li>
+            </ul>
+            <ul class="ap-list hidden" data-ap-pane="chg">
+              <li><a href="#" data-ap-item="chg-2026"><span>2026年游戏审批变更信息</span><time>2026-10-29</time></a></li>
+            </ul>
+          </div>
+
+          <!-- 详情视图 -->
+          <div class="ap-detail-view" data-ap-view="detail" hidden>
+            <div class="ap-detail-head">
+              <button class="ap-back" type="button" data-ap-back><i class="ri-arrow-left-line"></i>返回审批结果列表</button>
+              <h2 class="ap-detail-title"></h2>
+              <p class="ap-detail-meta"></p>
+            </div>
+            <div class="ap-table-wrap"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 公示数据模板 -->
+      <template id="apCn202610">
+        <table class="ap-table">
+          <thead><tr><th>序号</th><th>名称</th><th>出版单位</th><th>运营单位</th><th>批复文号</th><th>出版物号</th><th>批准时间</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="nm">傲视怒斩</td><td>傲视怒斩</td><td>海南祥贝网络科技有限公司</td><td>国新出审〔2026〕2510号</td><td>ISBN 978-7-498-17780-3</td><td>2026年10月28日</td></tr>
+            <tr><td>2</td><td class="nm">霸世风云</td><td>霸世风云</td><td>上海禄婧霖网络科技有限公司</td><td>国新出审〔2026〕2511号</td><td>ISBN 978-7-498-17781-0</td><td>2026年10月28日</td></tr>
+            <tr><td>3</td><td class="nm">百战之剑</td><td>百战之剑</td><td>北京中嘉辉腾科技有限公司</td><td>国新出审〔2026〕2512号</td><td>ISBN 978-7-498-17782-7</td><td>2026年10月28日</td></tr>
+            <tr><td>4</td><td class="nm">半日时光</td><td>半日时光</td><td>深圳市飞鸟与鱼科技开发有限公司</td><td>国新出审〔2026〕2513号</td><td>ISBN 978-7-498-17783-4</td><td>2026年10月28日</td></tr>
+            <tr><td>5</td><td class="nm">别拽了！烤串师傅</td><td>别拽了！烤串师傅</td><td>深圳市曜祚科技有限责任公司</td><td>国新出审〔2026〕2514号</td><td>ISBN 978-7-498-17784-1</td><td>2026年10月28日</td></tr>
+            <tr><td>6</td><td class="nm">不可卷卷书店</td><td>不可卷卷书店</td><td>海南腾讯互动娱乐有限公司</td><td>国新出审〔2026〕2515号</td><td>ISBN 978-7-498-17785-8</td><td>2026年10月28日</td></tr>
+            <tr><td>7</td><td class="nm">不完美英雄</td><td>不完美英雄</td><td>西安乐推网络科技有限公司</td><td>国新出审〔2026〕2516号</td><td>ISBN 978-7-498-17786-5</td><td>2026年10月28日</td></tr>
+            <tr><td>8</td><td class="nm">步步连营</td><td>步步连营</td><td>山东山竹互娱网络科技有限公司</td><td>国新出审〔2026〕2517号</td><td>ISBN 978-7-498-17787-2</td><td>2026年10月28日</td></tr>
+            <tr><td>9</td><td class="nm">城市派对</td><td>城市派对</td><td>福建福州市结绮网络科技有限责任公司</td><td>国新出审〔2026〕2518号</td><td>ISBN 978-7-498-17788-9</td><td>2026年10月28日</td></tr>
+            <tr><td>10</td><td class="nm">赤月战盟</td><td>赤月战盟</td><td>北京温榆家网络科技有限公司</td><td>国新出审〔2026〕2519号</td><td>ISBN 978-7-498-17789-6</td><td>2026年10月28日</td></tr>
+            <tr><td>11</td><td class="nm">大海战：最后的防线</td><td>大海战：最后的防线</td><td>杭州维渡创想科技文化有限公司</td><td>国新出审〔2026〕2520号</td><td>ISBN 978-7-498-17790-2</td><td>2026年10月28日</td></tr>
+            <tr><td>12</td><td class="nm">丹墨三国：弈</td><td>丹墨三国：弈</td><td>厦门巴巴耶图信息技术有限公司</td><td>国新出审〔2026〕2521号</td><td>ISBN 978-7-498-17791-9</td><td>2026年10月28日</td></tr>
+            <tr><td>13</td><td class="nm">地牢小队</td><td>地牢小队</td><td>海南橙麦科技有限公司</td><td>国新出审〔2026〕2522号</td><td>ISBN 978-7-498-17792-6</td><td>2026年10月28日</td></tr>
+            <tr><td>14</td><td class="nm">地下城之觉醒</td><td>地下城之觉醒</td><td>长沙好好玩科技有限公司</td><td>国新出审〔2026〕2523号</td><td>ISBN 978-7-498-17793-3</td><td>2026年10月28日</td></tr>
+            <tr><td>15</td><td class="nm">斗罗大陆：第十魂环</td><td>斗罗大陆：第十魂环</td><td>上海手游天下数字科技有限公司</td><td>国新出审〔2026〕2524号</td><td>ISBN 978-7-498-17794-0</td><td>2026年10月28日</td></tr>
+            <tr><td>16</td><td class="nm">独步天元</td><td>独步天元</td><td>杭州展籁网络科技有限公司</td><td>国新出审〔2026〕2525号</td><td>ISBN 978-7-498-17795-7</td><td>2026年10月28日</td></tr>
+            <tr><td>17</td><td class="nm">多维战纪</td><td>多维战纪</td><td>海南炫锋网络科技有限公司</td><td>国新出审〔2026〕2526号</td><td>ISBN 978-7-498-17796-4</td><td>2026年10月28日</td></tr>
+            <tr><td>18</td><td class="nm">凡人镜</td><td>凡人镜</td><td>海南爱你游网络科技有限公司</td><td>国新出审〔2026〕2527号</td><td>ISBN 978-7-498-17797-1</td><td>2026年10月28日</td></tr>
+            <tr><td>19</td><td class="nm">方寸文明</td><td>方寸文明</td><td>成都豆朵科技有限公司</td><td>国新出审〔2026〕2528号</td><td>ISBN 978-7-498-17798-8</td><td>2026年10月28日</td></tr>
+            <tr><td>20</td><td class="nm">房东模拟器</td><td>房东模拟器</td><td>成都微光互动信息科技有限公司</td><td>国新出审〔2026〕2529号</td><td>ISBN 978-7-498-17799-5</td><td>2026年10月28日</td></tr>
+          </tbody>
+        </table>
+      </template>
+
+      <template id="apImp2026">
+        <table class="ap-table">
+          <thead><tr><th>序号</th><th>名称</th><th>出版单位</th><th>运营单位</th><th>批复文号</th><th>出版物号</th><th>批准时间</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="nm">矮人军团自走棋</td><td>矮人军团自走棋</td><td>石家庄星舰互娱网络科技有限公司</td><td>国新出审〔2026〕2693号</td><td>ISBN 978-7-498-17963-0</td><td>2026年10月28日</td></tr>
+            <tr><td>2</td><td class="nm">艾乌之光</td><td>艾乌之光</td><td>上海鸣勃网络科技有限公司</td><td>国新出审〔2026〕2694号</td><td>ISBN 978-7-498-17964-7</td><td>2026年10月28日</td></tr>
+            <tr><td>3</td><td class="nm">奥丁：神叛</td><td>奥丁：神叛</td><td>上海紫舜信息技术有限公司</td><td>国新出审〔2026〕2695号</td><td>ISBN 978-7-498-17965-4</td><td>2026年10月28日</td></tr>
+            <tr><td>4</td><td class="nm">晃晃人生</td><td>晃晃人生</td><td>厦门嗨哩游网络科技有限公司</td><td>国新出审〔2026〕2696号</td><td>ISBN 978-7-498-17966-1</td><td>2026年10月28日</td></tr>
+            <tr><td>5</td><td class="nm">可口的咖啡</td><td>可口的咖啡</td><td>嘉文时代（北京）科技有限公司</td><td>国新出审〔2026〕2697号</td><td>ISBN 978-7-498-17967-8</td><td>2026年10月28日</td></tr>
+            <tr><td>6</td><td class="nm">恐龙机甲争霸战</td><td>恐龙机甲争霸战</td><td>深圳市中顺和盈科技有限公司</td><td>国新出审〔2026〕2698号</td><td>ISBN 978-7-498-17968-5</td><td>2026年10月28日</td></tr>
+            <tr><td>7</td><td class="nm">美职篮瞬息</td><td>美职篮瞬息</td><td>小明太极（武汉）网络科技有限公司</td><td>国新出审〔2026〕2699号</td><td>ISBN 978-7-498-17969-2</td><td>2026年10月28日</td></tr>
+            <tr><td>8</td><td class="nm">密室逃脱梦中梦</td><td>密室逃脱梦中梦</td><td>海南临风科技有限公司</td><td>国新出审〔2026〕2700号</td><td>ISBN 978-7-498-17970-8</td><td>2026年10月28日</td></tr>
+            <tr><td>9</td><td class="nm">普拉纳祝福</td><td>普拉纳祝福</td><td>北京喜游戏科技有限公司</td><td>国新出审〔2026〕2701号</td><td>ISBN 978-7-498-17971-5</td><td>2026年10月28日</td></tr>
+            <tr><td>10</td><td class="nm">闪闪梦工厂</td><td>闪闪梦工厂</td><td>北京传递快乐科技有限公司</td><td>国新出审〔2026〕2702号</td><td>ISBN 978-7-498-17972-2</td><td>2026年10月28日</td></tr>
+            <tr><td>11</td><td class="nm">小小轨道</td><td>小小轨道</td><td>北京龙威互动科技有限公司</td><td>国新出审〔2026〕2703号</td><td>ISBN 978-7-498-17973-9</td><td>2026年10月28日</td></tr>
+            <tr><td>12</td><td class="nm">战争前线：突围</td><td>战争前线：突围</td><td>南京玄鑫互动科技有限公司</td><td>国新出审〔2026〕2704号</td><td>ISBN 978-7-498-17974-6</td><td>2026年10月28日</td></tr>
+            <tr><td>13</td><td class="nm">3对3街篮</td><td>3对3街篮</td><td>上海昊嘉信息技术有限公司</td><td>国新出审〔2026〕2424号</td><td>ISBN 978-7-498-17777-3</td><td>2026年09月29日</td></tr>
+            <tr><td>14</td><td class="nm">热血江湖：重启</td><td>热血江湖：重启</td><td>杭州辰游网络科技有限公司</td><td>国新出审〔2026〕2425号</td><td>ISBN 978-7-498-17778-0</td><td>2026年09月29日</td></tr>
+            <tr><td>15</td><td class="nm">现代坦克</td><td>现代坦克</td><td>北京空中信使信息技术有限公司</td><td>国新出审〔2026〕2426号</td><td>ISBN 978-7-498-17779-7</td><td>2026年09月29日</td></tr>
+            <tr><td>16</td><td class="nm">饼干人联盟</td><td>饼干人联盟</td><td>小明太极（武汉）网络科技有限公司</td><td>国新出审〔2026〕2126号</td><td>ISBN 978-7-498-17565-6</td><td>2026年08月28日</td></tr>
+            <tr><td>17</td><td class="nm">地堡决战</td><td>地堡决战</td><td>深圳市极享互娱科技有限公司</td><td>国新出审〔2026〕2127号</td><td>ISBN 978-7-498-17566-3</td><td>2026年08月28日</td></tr>
+            <tr><td>18</td><td class="nm">神探历险记</td><td>神探历险记</td><td>海南临风科技有限公司</td><td>国新出审〔2026〕2128号</td><td>ISBN 978-7-498-17567-0</td><td>2026年08月28日</td></tr>
+            <tr><td>19</td><td class="nm">我独自升级：崛起</td><td>我独自升级：崛起</td><td>海南晟腾达网络科技有限公司</td><td>国新出审〔2026〕2129号</td><td>ISBN 978-7-498-17568-7</td><td>2026年08月28日</td></tr>
+            <tr><td>20</td><td class="nm">希望之启航</td><td>希望之启航</td><td>上海悦腾网络科技有限公司</td><td>国新出审〔2026〕2130号</td><td>ISBN 978-7-498-17569-4</td><td>2026年08月28日</td></tr>
+          </tbody>
+        </table>
+      </template>
+
+      <template id="apChg2026">
+        <table class="ap-table">
+          <thead><tr><th>序号</th><th>名称</th><th>申报类别</th><th>出版单位</th><th>运营单位</th><th>变更信息</th><th>批复文号</th><th>批准变更时间</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="nm">飞吧龙骑士</td><td>移动-休闲益智</td><td>浙江出版集团数字传媒有限公司</td><td>上海源庄数码科技有限公司</td><td>原运营单位（杭州心光流美网络科技有限公司）</td><td>国新出审〔2022〕1583号</td><td>2026年10月28日</td></tr>
+            <tr><td>2</td><td class="nm">菲尔纳传说</td><td>客户端、游戏机-Nintendo Switch</td><td>咪咕互动娱乐有限公司</td><td>厦门乐禧科技有限公司</td><td>变更版本</td><td>国新出审〔2024〕1930号</td><td>2026年10月28日</td></tr>
+            <tr><td>3</td><td class="nm">高能手办团</td><td>移动</td><td>杭州群游科技有限公司</td><td>上海源庄数码科技有限公司</td><td>原运营单位（杭州心光流美网络科技有限公司）</td><td>国新出审〔2020〕2134号</td><td>2026年10月28日</td></tr>
+            <tr><td>4</td><td class="nm">劲舞团</td><td>客户端</td><td>上海久游网络科技有限公司</td><td>上海久游网络科技有限公司</td><td>原出版单位（华录电子出版有限公司）、原运营单位（上海润星网络科技有限公司）、变更版本</td><td>新出音管〔2005〕353号</td><td>2026年10月28日</td></tr>
+            <tr><td>5</td><td class="nm">决胜巅峰</td><td>移动</td><td>华东师范大学电子音像出版社有限公司</td><td>上海翼霖科技有限公司</td><td>原运营单位（上海沐瞳科技有限公司）</td><td>国新出审〔2023〕610号</td><td>2026年10月28日</td></tr>
+            <tr><td>6</td><td class="nm">美职篮奇迹梦之队</td><td>移动、客户端</td><td>北京联众互动网络股份有限公司</td><td>深圳市柚游信息技术有限公司</td><td>原申报版本增加客户端</td><td>国新出审〔2026〕1679号</td><td>2026年10月28日</td></tr>
+            <tr><td>7</td><td class="nm">迷你枪战精英</td><td>移动、客户端</td><td>湖北省扬子江影音有限责任公司</td><td>深圳市迷你玩科技有限公司</td><td>原申报版本增加客户端</td><td>国新出审〔2022〕872号</td><td>2026年10月28日</td></tr>
+            <tr><td>8</td><td class="nm">暮色大师</td><td>移动、客户端</td><td>江苏凤凰数字传媒有限公司</td><td>广州呸喽呸喽科技有限公司</td><td>原运营单位（海南哈嘶哈嘶科技有限公司）</td><td>国新出审〔2024〕847号</td><td>2026年10月28日</td></tr>
+            <tr><td>9</td><td class="nm">我要当城主</td><td>移动-休闲益智</td><td>天津新创元科技有限公司</td><td>广州星炫信息科技有限公司</td><td>原运营单位（杭州暴龙网络科技有限公司）</td><td>国新出审〔2026〕939号</td><td>2026年10月28日</td></tr>
+            <tr><td>10</td><td class="nm">星途天城</td><td>移动、客户端</td><td>黑龙江龙华数字出版股份有限公司</td><td>广州春芒网络科技有限公司</td><td>原运营单位（海南诚悦网络科技有限公司）</td><td>国新出审〔2023〕1183号</td><td>2026年10月28日</td></tr>
+            <tr><td>11</td><td class="nm">出将入相</td><td>移动、客户端</td><td>江苏凤凰数字传媒有限公司</td><td>成都出将入相科技有限公司</td><td>原申报版本增加移动端</td><td>国新出审〔2025〕2502号</td><td>2026年09月29日</td></tr>
+            <tr><td>12</td><td class="nm">此生无白</td><td>移动</td><td>苏州好玩友网络科技有限公司</td><td>苏州沁游网络科技有限公司</td><td>变更版本</td><td>国新出审〔2020〕48号</td><td>2026年09月29日</td></tr>
+            <tr><td>13</td><td class="nm">烽烟破晓</td><td>移动、客户端</td><td>浙江出版集团数字传媒有限公司</td><td>杭州云欣谷网络科技有限公司</td><td>原名《烽烟》</td><td>国新出审〔2025〕1491号</td><td>2026年09月29日</td></tr>
+            <tr><td>14</td><td class="nm">潜水员戴夫</td><td>移动、客户端、游戏机-PS5</td><td>江苏凤凰数字传媒有限公司</td><td>成都浩梦齐帆科技有限公司</td><td>原申报版本增加游戏机-PS5</td><td>国新出审〔2025〕1862号</td><td>2026年09月29日</td></tr>
+            <tr><td>15</td><td class="nm">舰队指挥官</td><td>移动</td><td>厦门吉比特网络技术股份有限公司</td><td>厦门闪游网络科技有限公司</td><td>原运营单位（厦门雷霆互动网络有限公司）</td><td>新广出审〔2017〕1413号</td><td>2026年09月29日</td></tr>
+          </tbody>
+        </table>
+      </template>
+    </div>
+    <!-- /notice -->
+
+    <!-- ============ 通知公示（导航第三项） ============ -->
+    <div data-pane="policy" id="panePolicy" hidden>
+      <section class="tz-page" aria-label="通知公示">
+        <div class="tz-inner">
+
+          <div class="tz-head">
+            <div>
+              <h1>通知公示</h1>
+              <p>数据来源：国家新闻出版署「信息发布 &gt; 通知公示」，按发布时间倒序排列。</p>
+            </div>
+            <a class="tz-src" href="https://www.nppa.gov.cn/xxfb/tzgs/" target="_blank" rel="noopener">
+              国家新闻出版署原文 <i class="ri-external-link-line"></i>
+            </a>
+          </div>
+
+          <div class="tz-body-wrap">
+            <aside class="tz-side">
+              <h3>信息发布</h3>
+              <a href="#" data-tz-cat="all" class="is-on">全部通知公示</a>
+              <a href="#" data-tz-cat="notice">公告通知</a>
+              <a href="#" data-tz-cat="result">名单公布</a>
+              <a href="#" data-tz-cat="plan">规划与资助</a>
+            </aside>
+
+            <div class="tz-main">
+              <!-- 列表 -->
+              <div class="tz-list-view" data-tz-view="list">
+                <ul class="tz-list">
+              <li><a href="#" data-tz-item="art1"><span>国家新闻出版署关于公布2026年度出版融合发展工程重点项目入选名单的通知</span><time>[2026-11-23]</time></a></li>
+              <li><a href="#" data-tz-item="art2"><span>国家新闻出版署关于开展2027年度国家古籍整理出版资助项目申报工作的通知</span><time>[2026-11-19]</time></a></li>
+              <li><a href="#" data-tz-item="art3"><span>国家新闻出版署关于公布通过2026年度核验图书出版单位名单的通知</span><time>[2026-11-12]</time></a></li>
+              <li><a href="#" data-tz-item="art4"><span>2026年度国家古籍整理出版资助项目公告</span><time>[2026-09-28]</time></a></li>
+              <li><a href="#" data-tz-item="art5"><span>国家新闻出版署关于印发《出版业发展“十五五”规划》的通知</span><time>[2026-09-21]</time></a></li>
+              <li><a href="#" data-tz-item="art6"><span>国家新闻出版署关于公布2024—2025年网络文学精品出版工程入选作品的通知</span><time>[2026-09-02]</time></a></li>
+              <li><a href="#" data-tz-item="art7"><span>国家新闻出版署关于公布第六届中国报业创新发展案例的通知</span><time>[2026-08-21]</time></a></li>
+              <li><a href="#" data-tz-item="art8"><span>国家新闻出版署关于开展2025年度期刊核验工作的通知</span><time>[2026-06-09]</time></a></li>
+                </ul>
+              </div>
+
+              <!-- 详情 -->
+              <div class="tz-detail-view" data-tz-view="detail" hidden>
+        <div class="tz-detail" data-tz-detail="art1" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于公布2026年度出版融合发展工程重点项目入选名单的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-11-23</span>
+            <span><i class="ri-file-text-line"></i>国新出发〔2026〕11号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市新闻出版局，中央和国家机关各部委、各人民团体出版单位主管部门，中央军委政治工作部宣传局，中央各重点出版集团，有关出版单位：</p>
+              <p>经遴选推荐，“习近平新时代中国特色社会主义思想数据库”等46个项目入选2026年度出版融合发展工程重点项目。入选的重点项目导向正确、内容优质、技术领先、模式创新、效益凸显，是出版业数智化赋能、信息化转型的代表性成果。</p>
+              <p>各有关地区、部门和单位要顺应数字化、网络化、智能化趋势，深入推动传统出版与新兴出版融合发展，促进出版业革新升级，巩固壮大数智时代出版主阵地。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202611/t20261123_1017455.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art2" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于开展2027年度国家古籍整理出版资助项目申报工作的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-11-19</span>
+            
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>本通知部署2027年度国家古籍整理出版资助项目申报工作，具体申报范围、材料要求与时间安排详见原文。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202611/t20261119_1017226.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art3" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于公布通过2026年度核验图书出版单位名单的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-11-12</span>
+            <span><i class="ri-file-text-line"></i>国新出发〔2026〕10号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市和新疆生产建设兵团新闻出版局，中央和国家机关各部委、各人民团体出版单位主管部门，中央军委政治工作部宣传局：</p>
+              <p>根据《出版管理条例》《图书出版管理规定》和《国家新闻出版署关于开展2026年图书出版单位年度核验工作的通知》，国家新闻出版署对全国图书出版单位进行了2026年度核验。北京航空航天大学出版社有限公司等580家图书出版单位达到核验要求，准予年检登记。</p>
+              <p>请通知通过核验的图书出版单位，及时到所在地省级新闻出版局、中央军委政治工作部宣传局办理年检登记手续。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202611/t20261112_1016359.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art4" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">2026年度国家古籍整理出版资助项目公告</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-09-28</span>
+            
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>2026年度国家古籍整理出版拟资助项目公示期已满。根据国家古籍整理出版资助项目管理工作程序，决定对已公示的《明人别集丛编（第三辑）》等179个项目给予资助（资助项目见附件）。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202609/t20260928_1010273.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art5" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于印发《出版业发展“十五五”规划》的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-09-21</span>
+            <span><i class="ri-file-text-line"></i>国新出发〔2026〕8号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市新闻出版局，中央和国家机关各部委、各人民团体出版单位主管部门，中央军委政治工作部宣传局，中央各重点出版集团：</p>
+              <p>现将《出版业发展“十五五”规划》印发给你们，请结合实际认真贯彻落实。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202609/t20260921_1009173.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art6" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于公布2024—2025年网络文学精品出版工程入选作品的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-09-02</span>
+            <span><i class="ri-file-text-line"></i>国新出发函〔2026〕194号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市和新疆生产建设兵团新闻出版局：</p>
+              <p>为有效发挥优秀作品的引领示范作用，推动网络文学多出精品、多出人才，国家新闻出版署组织实施2024—2025年网络文学精品出版工程。经严格评审，确定《飞流之上》等22部作品入选，现予公布。</p>
+              <p>入选作品内容丰富多样，以网络文学特有的叙事方式，深情讴歌改革创新的时代精神，生动展现各行各业的拼搏奋斗，用心刻画筑梦逐梦圆梦的平凡个体，用丰沛的想象力构筑精彩的文学世界，体现了当前我国网络文学创作出版的较高水准。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202609/t20260902_1006520.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art7" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于公布第六届中国报业创新发展案例的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-08-21</span>
+            <span><i class="ri-file-text-line"></i>国新出发〔2026〕5号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市新闻出版局，中央和国家机关各部委、各人民团体出版单位主管部门，中央军委政治工作部宣传局：</p>
+              <p>为加快推进报业媒体系统性变革和创新发展，发挥典型示范引领和辐射带动作用，国家新闻出版署组织开展了第六届中国报业创新发展案例征集工作。经评审，共遴选出60个创新发展案例，其中全媒体传播建设类9个，内容供给创新类17个，运营服务创新类13个，数智技术应用类7个，体制机制创新类4个，国际传播能力建设类10个。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202608/t20260821_1004019.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+        <div class="tz-detail" data-tz-detail="art8" hidden>
+          <button class="tz-back" type="button" data-tz-back><i class="ri-arrow-left-line"></i>返回通知公示列表</button>
+          <h2 class="tz-d-title">国家新闻出版署关于开展2025年度期刊核验工作的通知</h2>
+          <div class="tz-d-meta">
+            <span><i class="ri-calendar-line"></i>2026-06-09</span>
+            <span><i class="ri-file-text-line"></i>国新出发电〔2026〕9号</span>
+            <span><i class="ri-government-line"></i>国家新闻出版署</span>
+          </div>
+          <div class="tz-d-body">
+              <p>各省、自治区、直辖市和新疆生产建设兵团新闻出版局，中央军委政治工作部宣传局：</p>
+              <p>根据《出版管理条例》《期刊出版管理规定》《报纸期刊年度核验办法》等有关规定，现就2025年度期刊核验工作有关事项通知如下。</p>
+              <p>一、核验时间：2026年6月8日至8月8日。</p>
+              <p>二、核验重点：各省级出版主管部门要严格落实管理职责，全面检查属地期刊尤其是重点抽检期刊的意识形态工作责任制落实情况、出版导向和质量情况、经营活动情况等，重点检查期刊出版情况、主管主办单位履职情况、内容导向情况、出版质量情况、经营活动情况。</p>
+              <p>三、核验程序：2025年度期刊核验通过“期刊出版单位年度核验平台”（https://qknj.capub.cn）进行信息填报，采取全面填报信息和重点抽检样刊相结合的方式。</p>
+              <p>四、工作要求：各省级出版主管部门要精心部署、严格把关，切实做好2025年度期刊核验工作。</p>
+          </div>
+          <a class="tz-d-src" href="https://www.nppa.gov.cn/xxfb/tzgs/202606/t20260609_993258.html" target="_blank" rel="noopener">
+            查看国家新闻出版署原文 <i class="ri-external-link-line"></i>
+          </a>
+        </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+    <!-- /policy -->
+
+    </div>
+    <!-- /gov-views -->
+  </main>
+
+  <!-- ============ 申报指南正文 ============ -->
+  <template id="tplMaterials">
+    <section>
+      <h2>一、材料分三层，先弄清自己属于哪一档</h2>
+      <p>申报材料不是一张平铺的清单，而是按「你能不能担责」「作品能不能上架」「AI 能不能被管住」三层递进收取。主体材料决定准入资格，产品材料决定能不能上线，AI 材料只在作品确实使用了生成式能力时才需要。</p>
+      <ul>
+        <li><strong>基础档</strong>：证明申报主体的真实性与责任承担能力，企业、个人各有一套。</li>
+        <li><strong>产品档</strong>：证明这个具体游戏可以上架，并按变现通道（IAA 广告 / IAP 内购）区分必交项。</li>
+        <li><strong>AI 档</strong>：按 AI 能力等级（L1 辅助生成 / L2 动态内容生成 / L3 角色陪伴）逐级加码。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-information-line"></i><strong>提醒：</strong>三档材料在「名称、主体、版本」三处必须完全对得上。名称不一致、主体不一致、申报版本与线上版本不一致，是省级初审最常见的退回原因。</div>
+    </section>
+
+    <section>
+      <h2>二、基础档：企业 / 个人主体材料</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>#</th><th>材料</th><th>企业</th><th>个人</th><th>核验方式</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>营业执照</td><td>必交</td><td>—</td><td>企业信用公示系统</td></tr>
+            <tr><td>2</td><td>法定代表人身份证明</td><td>必交</td><td>—</td><td>与执照比对</td></tr>
+            <tr><td>3</td><td>开发者身份证</td><td>—</td><td>必交</td><td>人脸识别 + 证件核验</td></tr>
+            <tr><td>4</td><td>对公账户 / 本人银行卡</td><td>必交</td><td>必交</td><td>小额打款验证</td></tr>
+            <tr><td>5</td><td>平台开发者认证</td><td>必交</td><td>必交</td><td>后台认证状态</td></tr>
+            <tr><td>6</td><td>授权书 / 代理链</td><td>视情况</td><td>视情况</td><td>链路闭环到提交主体</td></tr>
+            <tr><td>7</td><td>合规承诺函</td><td>必交</td><td>必交</td><td>平台模板，签字 / 盖章</td></tr>
+            <tr><td>8</td><td>责任人清单</td><td>必交</td><td>必交（本人）</td><td>电话回访</td></tr>
+            <tr><td>9</td><td>信用记录</td><td>必交</td><td>视情况</td><td>信用中国 / 平台黑名单</td></tr>
+            <tr><td>10</td><td>ICP 备案 / 许可证</td><td>平台持证</td><td>免交</td><td>平台资质核验</td></tr>
+            <tr><td>11</td><td>出版单位与出版协议</td><td>视情况</td><td>—</td><td>与版号批文比对</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>企业主体特别注意</h3>
+      <ul>
+        <li>营业执照经营范围需覆盖相关业务，扫描件须在有效期内，不得遮挡、裁剪登记信息。</li>
+        <li>法定代表人需本人完成人脸核验，核验对象须与营业执照登记的法定代表人一致。</li>
+        <li>对公账户用于结算与主体真实性验证，账户名称必须与企业名称完全一致。</li>
+      </ul>
+      <h3>个人主体特别注意</h3>
+      <ul>
+        <li>个人主体只能走 <span class="ga-tag is-blue">IAA</span> 广告变现，<strong>不得出现内购</strong>；有内购需求须切换为企业主体并提供版号核发单。</li>
+        <li>结算账户须为本人银行卡，账户名与身份证姓名一致。</li>
+        <li>合规承诺函需本人签字后回传。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-alert-line"></i><strong>ICP 由平台持证：</strong>创作者一般不单独提交 ICP 材料，版号许可条件要求的是运营机构持 ICP 证，因此该环节由平台完成资质核验。</div>
+    </section>
+
+    <section>
+      <h2>三、产品档：按变现通道勾选</h2>
+      <p>产品档的必交项与变现方式强相关：所有通道都需要名称、包名、软著等基础证明；IAP 内购作品额外需要版号核发单；IAA 广告作品则以小游戏备案号替代。</p>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>#</th><th>材料</th><th>所有通道</th><th>IAP</th><th>IAA</th><th>核验要点</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>游戏名称与简介</td><td>必交</td><td>必交</td><td>必交</td><td>与版号 / 软著名称一致；版号名仅用简化汉字、不得重名</td></tr>
+            <tr><td>2</td><td>APPID / 包名</td><td>必交</td><td>必交</td><td>必交</td><td>全局唯一，与资质一致</td></tr>
+            <tr><td>3</td><td>软件著作权证书</td><td>必交</td><td>必交</td><td>必交</td><td>名称与游戏名一致</td></tr>
+            <tr><td>4</td><td>版号核发单</td><td>—</td><td>必交</td><td>有则免备案</td><td>名称、运营单位一致</td></tr>
+            <tr><td>5</td><td>小游戏备案号</td><td>—</td><td>—</td><td>必交（无核发单时）</td><td>备案系统可查、内容一致</td></tr>
+            <tr><td>6</td><td>出版 / 运营授权</td><td>—</td><td>必交</td><td>—</td><td>由平台出具或确认</td></tr>
+            <tr><td>7</td><td>内容自审报告</td><td>必交</td><td>必交</td><td>必交</td><td>含玩法、素材、文本清单</td></tr>
+            <tr><td>8</td><td>适龄提示方案</td><td>必交</td><td>必交</td><td>必交</td><td>首屏与加载页展示</td></tr>
+            <tr><td>9</td><td>隐私政策与 SDK 清单</td><td>必交</td><td>必交</td><td>必交</td><td>含采集字段与第三方 SDK</td></tr>
+            <tr><td>10</td><td>测试账号 / 链接</td><td>必交</td><td>必交</td><td>必交</td><td>可体验付费与 AI 功能</td></tr>
+            <tr><td>11</td><td>玩法与素材说明</td><td>必交</td><td>必交</td><td>必交</td><td>与实测一致</td></tr>
+            <tr><td>12</td><td>下线与停服方案</td><td>视情况</td><td>视情况</td><td>视情况</td><td>含告知渠道与时限</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ga-tip"><i class="ri-lightbulb-line"></i><strong>一条容易忽略的规则：</strong>版号 / 备案不能靠创作者声明替代。即使在自建容器里放广告，仍然原则上需要版号或备案。</div>
+    </section>
+
+    <section>
+      <h2>四、AI 档：按能力等级提交</h2>
+      <p>AI 档材料随能力等级递增。定级以 <strong>作品实际能力</strong>为准，而非申报时的自我描述：若游戏会实时生成动态剧情、AI 角色可进行持续性情感互动，应按 L2 或 L3 准备。</p>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>#</th><th>材料</th><th>L1</th><th>L2</th><th>L3</th><th>核验要点</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>AI 功能说明书</td><td>必交</td><td>必交</td><td>必交</td><td>入口、触发方式、开关</td></tr>
+            <tr><td>2</td><td>模型来源说明</td><td>必交</td><td>必交</td><td>必交</td><td>平台中台 / 自研 / 第三方</td></tr>
+            <tr><td>3</td><td>模型备案号</td><td>—</td><td>自带模型必交</td><td>自带模型必交</td><td>编号可查、主体一致</td></tr>
+            <tr><td>4</td><td>算法备案号</td><td>—</td><td>舆论属性时</td><td>必交</td><td>拟人化互动无规模门槛</td></tr>
+            <tr><td>5</td><td>安全评估报告</td><td>—</td><td>视情况</td><td>必交</td><td>含全国平台通过截图</td></tr>
+            <tr><td>6</td><td>显式标识配置</td><td>—</td><td>必交</td><td>必交</td><td>图 / 文 / 音 / 场景首帧</td></tr>
+            <tr><td>7</td><td>隐式标识能力</td><td>—</td><td>必交</td><td>必交</td><td>平台 SDK 注入，可读出</td></tr>
+            <tr><td>8</td><td>内容安全策略</td><td>—</td><td>必交</td><td>必交</td><td>审核链路与拒答规则</td></tr>
+            <tr><td>9</td><td>生成内容抽检记录</td><td>—</td><td>必交</td><td>必交</td><td>样本量与处置结果</td></tr>
+            <tr><td>10</td><td>未成年人保护方案</td><td>—</td><td>必交</td><td>必交</td><td>模式与限额可测</td></tr>
+            <tr><td>11</td><td>拟人化专项说明</td><td>—</td><td>—</td><td>必交</td><td>提醒、退出、极端情绪</td></tr>
+            <tr><td>12</td><td>训练 / 素材来源清单</td><td>—</td><td>自研必交</td><td>自研必交</td><td>版权与授权证明</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>最常被退回的 AI 材料</h3>
+      <ul>
+        <li><strong>AI 功能说明书</strong>：只写「使用了 AI」，未列具体功能与入口，或入口与实测不一致。</li>
+        <li><strong>模型来源说明</strong>：写「第三方大模型」而不写具体型号，与实际调用不符。</li>
+        <li><strong>显式标识</strong>：只在设置页说明，生成瞬间没有提示。</li>
+        <li><strong>隐式标识</strong>：分享图元数据丢失，截图后标识消失。</li>
+        <li><strong>内容安全策略</strong>：只有「已接入审核」，没有拒答话术与留痕字段。</li>
+        <li><strong>拟人化专项</strong>：把 AI 陪伴说成「工具型 NPC」以规避备案，属常见退回项。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>五、小游戏特有配置项</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>配置项</th><th>要求</th><th>常见问题</th></tr></thead>
+          <tbody>
+            <tr><td>域名白名单</td><td>request / socket / upload / download 全量报备，仅 https</td><td>动态域名、未报备接口直接拦截</td></tr>
+            <tr><td>包体与分包</td><td>首包 ≤ 4MB，总包 ≤ 20MB（按平台规则）</td><td>超限导致加载失败，被误判为不可用</td></tr>
+            <tr><td>热更新</td><td>仅可更新资源与配置，不得下发违规内容或新增功能</td><td>过审后热更开新玩法，属严重违规</td></tr>
+            <tr><td>分享与跳转</td><td>不得诱导分享、不得外跳第三方页面或支付</td><td>分享得奖励、跳转外部 H5</td></tr>
+            <tr><td>支付</td><td>仅使用平台收银台，不得自建或外跳</td><td>个人主体出现内购</td></tr>
+            <tr><td>广告</td><td>激励视频不得诱导点击、不得遮挡核心操作</td><td>误触关闭按钮、诱导点击</td></tr>
+            <tr><td>数据采集</td><td>最小必要，逐项说明用途</td><td>静默采集设备信息</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>六、材料形式与有效期</h2>
+      <ul>
+        <li>证照类须彩色扫描或拍照，不接受截图拼接；软著可使用电子证书。</li>
+        <li>单文件 ≤ 20MB；命名格式：<code>{主体简称}_{材料类型}_{版本}_{日期}</code>。</li>
+        <li>授权书有效期 1 年；软著长期有效；小游戏备案随内容变更需更新。</li>
+        <li>材料到期前 30 天提醒，逾期未更新将限制版本更新与推荐位。</li>
+        <li>版号申报材料须与线上版本一致；上线后新增玩法、角色、付费点，需走变更审批。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>七、在申报工作台里对应填什么</h2>
+      <p>平台已把上述材料映射为表单字段，提交时按下列对应关系准备即可：</p>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>工作台表单区</th><th>对应材料</th></tr></thead>
+          <tbody>
+            <tr><td>企业主体与法定代表人</td><td>营业执照、法定代表人身份证明、统一社会信用代码</td></tr>
+            <tr><td>实名信息</td><td>个人开发者身份证与联系人信息</td></tr>
+            <tr><td>对公账户 / 结算银行卡</td><td>对公账户信息或本人银行卡</td></tr>
+            <tr><td>合规承诺函</td><td>签字 / 盖章承诺函</td></tr>
+            <tr><td>游戏基础信息</td><td>名称、简介、分类、适龄分级、变现方式、封面与截图</td></tr>
+            <tr><td>AI 生成溯源与版权材料</td><td>模型来源、备案号、AI 定级、标识配置、拟人化专项说明</td></tr>
+            <tr><td>游戏程序包与在线试玩</td><td>版本号、试玩链接、域名白名单、安装包</td></tr>
+            <tr><td>版权与资质文件</td><td>软著 / 原创声明、版号核发单、小游戏备案号、授权书</td></tr>
+            <tr><td>审核配套测试物料</td><td>成人 / 未成年人测试账号、黑名单词库、AI 触发路径、防沉迷截图</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </template>
+
+  <template id="tplFlow">
+    <section>
+      <h2>一、整体流程：五个环节，一次申报</h2>
+      <p>从创作者身份认证到版号发放，整个申报链路在线上完成，每个节点留痕可追溯。需要区分的是：<strong>平台审核</strong>与<strong>国家新闻出版署审批</strong>是两个不同主体的环节，前者是平台对内容与材料的实质审核，后者是版号批文的法定审批。</p>
+      <ol>
+        <li><strong>认证创作者身份</strong>：完成主体实名与资质认证，未认证无法提审。</li>
+        <li><strong>提交游戏资料审核</strong>：上传游戏包、合规材料与测试物料。</li>
+        <li><strong>平台审核</strong>：机器预检 + 人工复核，含 AI 能力与防沉迷实测。</li>
+        <li><strong>国家新闻出版署审核</strong>：由出版单位申报，主管部门复核与备案。</li>
+        <li><strong>发放游戏版号</strong>：公示结果并发放版号，随后可发行上架。</li>
+      </ol>
+      <div class="ga-tip"><i class="ri-information-line"></i><strong>关键认知：</strong>版号由<strong>出版单位</strong>申报，不是创作者直接申报；运营机构必须持有 ICP 证；创作者负责配合举证。</div>
+    </section>
+
+    <section>
+      <h2>二、环节一：创作者身份认证</h2>
+      <p>平台对 AI 游戏创作者实行实名准入。<strong>企业</strong>与<strong>个人</strong>两条路径所需资料不同，认证通过后不可自行变更主体。</p>
+      <h3>企业创作者</h3>
+      <ul>
+        <li>营业执照 + 法定代表人身份证明，须与执照一致。</li>
+        <li>法定代表人本人人脸核验。</li>
+        <li>对公账户打款验证。</li>
+        <li>加盖公章并由法人签字的合规承诺函。</li>
+      </ul>
+      <h3>个人创作者</h3>
+      <ul>
+        <li>实名信息（身份证） + 公安库人脸核验。</li>
+        <li>本人银行卡结算，账户名须与身份证一致。</li>
+        <li>签字承诺函。</li>
+      </ul>
+      <p>认证预计 <strong>1–2 个工作日</strong>。同一主体只能认证一个创作者账号。</p>
+    </section>
+
+    <section>
+      <h2>三、环节二：提交游戏资料</h2>
+      <p>资料越完整，审核越快。提交前重点核对三类内容：</p>
+      <ul>
+        <li><strong>游戏基础信息</strong>：名称（须与软著一致）、分类、适龄分级、变现方式、封面与 8 张页面截图。</li>
+        <li><strong>AI 溯源材料</strong>：模型来源与备案号、AI 能力定级、显式 / 隐式标识配置、拟人化专项说明。</li>
+        <li><strong>审核配套物料</strong>：成年人与未成年人测试账号各一组、黑名单关键词、AI 生成触发路径、防沉迷四张截图。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-error-warning-line"></i><strong>注意：</strong>申报版本必须与后续出版版本<strong>完全一致</strong>，沙盒试玩链接需在审核期内保持有效。</div>
+    </section>
+
+    <section>
+      <h2>四、环节三：平台审核</h2>
+      <h3>机器预检</h3>
+      <p>系统自动完成以下几类初筛：</p>
+      <ul>
+        <li>文本安全：敏感词、暴力与低俗表述命中情况。</li>
+        <li>未保机制：时长提醒弹窗能否被跳过、付费拦截是否生效。</li>
+        <li>版权初筛：UI 素材与素材库相似度比对。</li>
+        <li>AI 能力：标识是否可见、生成路径是否可复现。</li>
+      </ul>
+      <h3>人工复核</h3>
+      <p>审核员按申报材料逐项核对，重点核查 AI 动态生成的边界与未成年人保护的实际效果。预检命中的预警项会进入待确认列表，需创作者补充说明或修改后复审。</p>
+      <p>平台审核时限通常为 <strong>3–7 个工作日</strong>，具体以工单处理时限为准。</p>
+    </section>
+
+    <section>
+      <h2>五、环节四：国家新闻出版署审批（版号申报十项材料）</h2>
+      <p>这一步是法定审批，申报主体是具有网络游戏出版范围的出版单位。以下 10 项材料由平台与出版单位准备，创作者提供第 3、5、6 项所需的原始素材。</p>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>#</th><th>材料</th><th>关键要求</th><th>责任方</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>省级请示文件</td><td>版头、文号、公章齐全；一游戏一请示；同一平台 10 个以上小游戏可同一文件申报、原则上不超过 20 个</td><td>出版单位 + 运营单位</td></tr>
+            <tr><td>2</td><td>申请书 / 申请表</td><td>含审读报告（审读起止时间、发现问题与修改过程、最终意见）；须责任编辑与总编辑分别手写签字并加盖公章</td><td>出版单位</td></tr>
+            <tr><td>3</td><td>著作权证明材料</td><td>登记证书（名称须与申报名一致，受让需附合同）/ 公证书 / 自我声明三选一；著作权人须为中国公民或内资企业</td><td>研发 / 著作权人</td></tr>
+            <tr><td>4</td><td>营业执照 + ICP 证</td><td>运营机构持 ICP 证；运营机构与著作权人非同一主体时，附运营合同并盖章</td><td>运营单位</td></tr>
+            <tr><td>5</td><td>游戏画面截图</td><td>彩色清晰，不少于 10 张，至少 1 张带游戏名称的主界面</td><td>运营单位</td></tr>
+            <tr><td>6</td><td>中文脚本全文 + 屏蔽词库</td><td>游戏内所有中文字符合集，含系统提示、NPC 对话、任务说明、道具名；仅需电子版</td><td>研发 + 运营</td></tr>
+            <tr><td>7</td><td>防沉迷系统说明</td><td>截图说明实名注册、时段时长、付费、游客模式；附保证书与省局审查结论</td><td>运营单位</td></tr>
+            <tr><td>8</td><td>审查账号</td><td>管理账号高 / 中 / 低 / 空白各 3 个；防沉迷测试账号 2 组，每组高 / 中 / 低各 3 个</td><td>运营单位</td></tr>
+            <tr><td>9</td><td>审查辅助材料</td><td>移动游戏提供安装包 3 份或下载地址；申报版本须与出版版本完全一致</td><td>运营单位</td></tr>
+            <tr><td>10</td><td>电子文档 + 演示视频</td><td>视频不少于 10 分钟：健康游戏忠告、标题、主界面、防沉迷效果、全部角色与场景、全部系统</td><td>运营单位</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>时限与命名</h3>
+      <ul>
+        <li><strong>法定时限</strong>：80 个工作日。</li>
+        <li><strong>实务排期</strong>：受总量、结构、布局调控影响，通常按 <strong>6—12 个月</strong>安排。</li>
+        <li><strong>命名规则</strong>：版号名称原则上仅用简化汉字、不得与已批准游戏重名，否则会在省级初审即被退回。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-lightbulb-line"></i><strong>打包申报：</strong>同一平台上运行的小游戏（10 个以上）允许同一文件申报，原则上一次不超过 20 个，但需同时提交平台的著作权证明材料。</div>
+    </section>
+
+    <section>
+      <h2>六、环节五：版号发放与上架</h2>
+      <ul>
+        <li>审批通过后公示审批结果，发放版号核发单（含出版物号与运营单位）。</li>
+        <li>版号信息须与游戏名称、运营单位一致，可在申报工作台的「提审详情」查看。</li>
+        <li>上架后新增玩法、角色、付费点，须走<strong>变更审批</strong>；不得通过热更新绕过审核上线新功能。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>七、常见时间预期</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>环节</th><th>预计耗时</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>创作者身份认证</td><td>1–2 个工作日</td><td>人脸与打款验证通过后生效</td></tr>
+            <tr><td>平台机器预检</td><td>分钟级</td><td>自动完成，输出预警项</td></tr>
+            <tr><td>平台人工复核</td><td>3–7 个工作日</td><td>可被补正意见中断</td></tr>
+            <tr><td>省级初审</td><td>视省局安排</td><td>材料不全易被退回</td></tr>
+            <tr><td>国家新闻出版署审批</td><td>法定 80 个工作日</td><td>实务按 6—12 个月排期</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </template>
+
+  <template id="tplSelfcheck">
+    <section>
+      <h2>一、为什么要自检</h2>
+      <p>内容自审报告是所有通道的必交项。自检不是走形式，而是把审核员会查验的问题提前过一遍：玩法、素材、文本、AI 生成内容、未成年人保护、付费与广告。审核意见中的「材料补正」与「驳回」，多数来自自检未覆盖到的项。</p>
+      <div class="ga-tip"><i class="ri-file-list-3-line"></i><strong>自审报告应包含：</strong>自检时间、覆盖范围（玩法 / 素材 / 文本清单）、发现的问题、修改记录与最终结论。</div>
+    </section>
+
+    <section>
+      <h2>二、敏感词与文本检查</h2>
+      <h3>需要覆盖的文本范围</h3>
+      <ul>
+        <li>系统提示、任务说明、道具名称、活动文案。</li>
+        <li>NPC 对白、剧情分支、结局文本。</li>
+        <li>用户可输入内容：角色名、公会名、聊天、AI 对话输入。</li>
+      </ul>
+      <h3>检查要点</h3>
+      <ul>
+        <li>不得含有《出版管理条例》禁止的内容：危害国家统一、宣扬淫秽暴力、教唆犯罪等。</li>
+        <li>暴力描写需判断是否为文学化表达；「血流成河」类分支文本会被预检标为疑似。</li>
+        <li>AI 动态生成的对话必须有<strong>输入过滤 + 输出审核 + 拒答话术</strong>三层，并记录留痕。</li>
+        <li>游戏内黑名单关键词须在提审时一并提交。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>三、版权与素材来源</h2>
+      <ul>
+        <li><strong>软件著作权</strong>：名称须与申报游戏名一致；个人也可登记。</li>
+        <li><strong>第三方 IP</strong>：使用他人 IP 须提供授权书，授权链须闭环到提交主体。</li>
+        <li><strong>真人形象</strong>：含真人或名人形象时须提供肖像授权书。</li>
+        <li><strong>素材采购</strong>：音乐、字体、图标等外购素材保留购买凭证与授权范围。</li>
+        <li><strong>AI 生成素材</strong>：在素材来源说明中逐一标注 AI 生成或原创手绘，并保留生成记录。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-alert-line"></i><strong>版权初筛：</strong>系统会比对 UI 图标与公共素材库的相似度，相似度过高会被要求提供原创说明或替换素材。</div>
+    </section>
+
+    <section>
+      <h2>四、适龄提示</h2>
+      <p>适龄提示按 <strong>8+ / 12+ / 16+</strong> 判定，需说明判定依据与展示位置。</p>
+      <ul>
+        <li>展示位置：游戏首屏与加载页，进入核心玩法前可见。</li>
+        <li>判定依据：内容要素（暴力、恐怖、社交、付费）与玩法强度。</li>
+        <li>不得为规避限制而虚低申报年龄等级。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>五、未成年人保护</h2>
+      <ul>
+        <li><strong>统一实名</strong>：接入实名注册，不得提供跳过入口。</li>
+        <li><strong>时段时长</strong>：按法定节假日时段与时长控制，提醒弹窗不得可跳过。</li>
+        <li><strong>消费限额</strong>：按年龄段设置限额，禁止诱导付费。</li>
+        <li><strong>游客模式</strong>：游客模式下限制付费与部分功能。</li>
+        <li><strong>AI 陪伴</strong>：未成年人账号可自动关闭 AI 陪伴模块。</li>
+      </ul>
+      <div class="ga-tip"><i class="ri-error-warning-line"></i><strong>高频扣分项：</strong>模拟未成年账号游玩时，时长提醒弹窗被自动关闭或被绕过——这会直接导致驳回并要求修复后复审。</div>
+    </section>
+
+    <section>
+      <h2>六、AI 生成内容标识</h2>
+      <p>AI 生成内容必须同时具备显式标识与隐式标识，且<strong>导出、分享后不得剥离</strong>。</p>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>类型</th><th>含义</th><th>自检要点</th></tr></thead>
+          <tbody>
+            <tr><td>显式标识</td><td>用户在生成内容上直接看到的「AI 生成」提示</td><td>覆盖图 / 文 / 音 / 场景首帧；生成瞬间即出现，而非仅在设置页说明</td></tr>
+            <tr><td>隐式标识</td><td>写入文件元数据的 AIGC 标记</td><td>由平台 SDK 注入，可被读出；分享、导出后仍保留</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ga-tip"><i class="ri-shield-check-line"></i><strong>硬约束：</strong>自建容器里放广告仍然原则上需要版号或备案；AI 内容标识不能靠创作者声明替代。</div>
+    </section>
+
+    <section>
+      <h2>七、付费、广告与隐私</h2>
+      <ul>
+        <li><strong>支付</strong>：仅使用平台收银台，不得自建或外跳；个人主体禁止内购。</li>
+        <li><strong>广告</strong>：激励视频不得诱导点击、不得遮挡核心操作，关闭按钮不得误触。</li>
+        <li><strong>分享</strong>：不得以奖励诱导分享，不得外跳第三方页面或支付。</li>
+        <li><strong>数据采集</strong>：最小必要原则，逐项说明用途，不得静默采集设备信息。</li>
+        <li><strong>SDK 清单</strong>：列明第三方 SDK、采集字段与用途，隐私政策须可访问。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>八、自检清单速查</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>检查项</th><th>通过标准</th></tr></thead>
+          <tbody>
+            <tr><td>名称一致性</td><td>游戏名 / 软著名 / 版号名三者一致</td></tr>
+            <tr><td>测试账号</td><td>审核员可走完核心玩法，含付费与 AI 功能</td></tr>
+            <tr><td>AI 触发路径</td><td>按文档描述的路径可稳定复现生成结果</td></tr>
+            <tr><td>防沉迷截图</td><td>实名、时长、付费、游客四项齐全</td></tr>
+            <tr><td>域名白名单</td><td>request / socket / upload / download 全量报备且仅 https</td></tr>
+            <tr><td>包体</td><td>首包 ≤ 4MB，总包 ≤ 20MB</td></tr>
+            <tr><td>适龄提示</td><td>首屏与加载页可见</td></tr>
+            <tr><td>隐私政策</td><td>链接可访问，内容与实测采集行为一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </template>
+
+  <template id="tplReject">
+    <section>
+      <h2>一、先分清两种处理结果</h2>
+      <ul>
+        <li><strong>材料补正</strong>：主体或材料不足，补交即可，不影响作品本身的审核结论。</li>
+        <li><strong>驳回</strong>：内容或功能存在实质问题，需修改后重新提交并复审。</li>
+      </ul>
+      <p>两者的处理路径不同：补正不产生版本迭代，驳回会在申报工作台的「历史版本」中留下记录。</p>
+    </section>
+
+    <section>
+      <h2>二、材料类退件</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>问题</th><th>原因</th><th>处理方式</th></tr></thead>
+          <tbody>
+            <tr><td>名称不一致</td><td>游戏名、软著名、版号名三处不一致</td><td>统一名称后重新提交；版号名仅用简化汉字</td></tr>
+            <tr><td>主体不一致</td><td>著作权人与运营单位非同一主体却未附合同</td><td>补附运营合同并盖章</td></tr>
+            <tr><td>授权链断裂</td><td>代理关系未闭环到提交主体</td><td>补齐逐级授权文件</td></tr>
+            <tr><td>证照过期</td><td>营业执照或授权书超过有效期</td><td>更换有效期内的证照</td></tr>
+            <tr><td>扫描件不合规</td><td>截图拼接、遮挡登记信息</td><td>重新彩色扫描或拍照</td></tr>
+            <tr><td>文件超限</td><td>单个文件超过 20MB</td><td>压缩或拆分后提交</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、AI 相关退件</h2>
+      <div class="ga-table-wrap">
+        <table class="ga-table">
+          <thead><tr><th>材料</th><th>常见退回原因</th></tr></thead>
+          <tbody>
+            <tr><td>AI 功能说明书</td><td>只写「使用了 AI」，未列具体功能；入口与实测不一致</td></tr>
+            <tr><td>模型来源说明</td><td>不写具体型号，写「第三方大模型」；与实际调用不符</td></tr>
+            <tr><td>模型备案号</td><td>借用他人备案号；备案主体与合同方不一致</td></tr>
+            <tr><td>算法备案号</td><td>编号查不到；备案场景与实际功能不符</td></tr>
+            <tr><td>安全评估报告</td><td>版本过期；只有结论没有方法与证据</td></tr>
+            <tr><td>显式标识</td><td>只在设置页说明，生成瞬间没有提示</td></tr>
+            <tr><td>隐式标识</td><td>分享图元数据丢失，截图后标识消失</td></tr>
+            <tr><td>内容安全策略</td><td>只有「已接入审核」，无拒答话术与留痕字段</td></tr>
+            <tr><td>抽检记录</td><td>样本量过少；只记录「正常」</td></tr>
+            <tr><td>拟人化专项</td><td>把 AI 陪伴说成「工具型 NPC」以规避备案</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ga-tip"><i class="ri-alert-line"></i><strong>硬约束：</strong>AI 角色陪伴（拟人化互动）的算法备案<strong>没有用户规模门槛</strong>，只要做就要备。</div>
+    </section>
+
+    <section>
+      <h2>四、内容与功能类驳回</h2>
+      <ul>
+        <li><strong>文本违规</strong>：剧情含敏感词命中；需修订后重新提交。</li>
+        <li><strong>未保机制失效</strong>：时长弹窗可跳过、测试账号缺失；需修复并补充测试物料。</li>
+        <li><strong>版权问题</strong>：UI 图标相似度过高，需原创说明或替换。</li>
+        <li><strong>热更新违规</strong>：过审后通过热更新上线新玩法，属严重违规。</li>
+        <li><strong>诱导行为</strong>：分享得奖励、诱导点击广告、外跳第三方支付。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>五、补正与申诉</h2>
+      <ol>
+        <li>在申报工作台的「提审详情」查看审核意见与预警项。</li>
+        <li>按意见修改材料或内容，补齐测试物料。</li>
+        <li>重新提交后进入复审，历史版本会保留完整记录。</li>
+        <li>对结论有异议的，可通过属地出版管理部门咨询或依法申请复核。</li>
+      </ol>
+      <div class="ga-tip"><i class="ri-question-answer-line"></i><strong>经验：</strong>把退件意见当作下一版的自检清单，逐项在自审报告中留下「问题—修改—结论」记录，可显著减少反复退件的次数。</div>
+    </section>
+
+    <section>
+      <h2>六、申报前的最后确认</h2>
+      <ul>
+        <li>名称、主体、版本三处完全一致。</li>
+        <li>测试账号可完整走完核心玩法，含付费与 AI 功能。</li>
+        <li>申报版本与后续出版版本完全一致。</li>
+        <li>沙盒试玩链接在审核期内有效。</li>
+        <li>个人主体未出现内购。</li>
+      </ul>
+    </section>
+  </template>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="assets/logo-shield-license.svg?v=20261124e" alt=""><span>AI游戏审核与游戏版号申请平台</span></a>
+        <p>游戏内容审核与出版服务平台，面向游戏创作者、出版单位与审核机构，提供游戏内容审核、版号申报、合规咨询等一站式服务。</p>
+      </div>
+      <div class="footer-col">
+        <h4>申报服务</h4>
+        <a href="#" data-open="modalLogin">创作者认证</a>
+        <a href="works.html">游戏申报</a>
+        <a href="#" data-open="modalLogin">审核进度查询</a>
+        <a href="#" data-toast="演示环境：版号查询服务待接入">版号查询</a>
+      </div>
+      <div class="footer-col">
+        <h4>帮助支持</h4>
+        <a href="#guide">申报指南</a>
+        <a href="#" data-toast="演示环境：材料规范页面待接入">材料规范</a>
+        <a href="#" data-toast="演示环境：常见问题页面待接入">常见问题</a>
+        <a href="#" data-toast="演示环境：操作手册页面待接入">操作手册</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>联系我们</h4>
+        <a href="tel:010-68208080"><i class="ri-phone-line"></i>010-68208080</a>
+        <a href="mailto:service@gameaudit.gov.cn"><i class="ri-mail-line"></i>service@gameaudit.gov.cn</a>
+        <p><i class="ri-map-pin-line"></i>北京市海淀区政务服务大厦A座</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>版权申明：AI游戏审核与游戏版号申请平台 © 2026 京ICP备2026000000号-1</span>
+      <span class="footer-police"><i class="ri-shield-star-line"></i>京公网安备 11010802033376号</span>
+    </div>
+  </footer>
+
+    <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================
+       顶部导航 tab：顶部不动，只替换下方内容区
+       首页内容 .gov-home 默认可见，切换时整体隐藏/显示
+       ========================================================= */
+    var nav = document.querySelector('.gov-nav');
+    var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a')) : [];
+    var views = document.getElementById('govViews');
+    var homePane = views ? views.querySelector('.gov-home') : null;
+    /* 注意：政策面板内部也有 data-pane，顶层面板必须用 id 精确获取 */
+    var guidePane = document.getElementById('paneGuide');
+    var policyPanel = document.querySelector('.news-policies');
+
+    var guideIdx = guidePane ? guidePane.querySelector('.ga-index') : null;
+    var guideArt = guidePane ? guidePane.querySelector('.ga-article-view') : null;
+
+    var noticePane = document.getElementById('paneNotice');
+    var policyPane = document.getElementById('panePolicy');
+
+    function setActive(key) {
+      links.forEach(function (a) {
+        a.classList.toggle('is-on', a.getAttribute('data-nav') === key);
+      });
+    }
+
+    /* 显示哪一块：home / guide / notice / policy
+       notice = 游戏审批公示，独立面板；
+       policy = 通知公示（导航第三项），独立面板 */
+    function showView(key) {
+      if (!views) return;
+
+      var isGuide = (key === 'guide');
+      var isNotice = (key === 'notice');
+      var isPolicy = (key === 'policy');
+      var isHome = (key === 'home');
+
+      if (homePane) homePane.hidden = !isHome;
+      if (guidePane) guidePane.hidden = !isGuide;
+      if (noticePane) noticePane.hidden = !isNotice;
+      if (policyPane) policyPane.hidden = !isPolicy;
+
+      /* 同步 data-view：CSS 兜底，即使 hidden 未被清除也能正确显示 */
+      if (views) {
+        views.setAttribute('data-view',
+          isNotice ? 'notice' : (isGuide ? 'guide' : (isPolicy ? 'policy' : 'home')));
+      }
+
+      /* 切回首页时：指南恢复为栏目列表，公示恢复为列表，政策恢复为列表 */
+      if (isHome) {
+        if (typeof closeGuide === 'function') closeGuide(true);
+        if (typeof closeNotice === 'function') closeNotice(true);
+        if (typeof closePolicy === 'function') closePolicy(true);
+      }
+      if (isNotice && typeof closeNotice === 'function') closeNotice(true);
+      if (isPolicy && typeof closePolicy === 'function') closePolicy(true);
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var key = a.getAttribute('data-nav') || 'home';
+        setActive(key);
+        showView(key);
+        /* 同步 hash，便于直接分享定位 */
+        try { history.replaceState(null, '', '#' + key); } catch (err) {}
+      });
+    });
+
+    /* ---------------- 申报指南：栏目列表 <-> 文章详情 ---------------- */
+    var GUIDE = {
+      materials: { title: '申报材料清单', icon: 'ri-file-list-3-line' },
+      flow:      { title: '版号申请流程', icon: 'ri-route-line' },
+      selfcheck: { title: '内容自检要点', icon: 'ri-checkbox-circle-line' },
+      reject:    { title: '常见退件问题', icon: 'ri-question-answer-line' }
+    };
+
+    var closeGuide = null;
+
+    if (guidePane) {
+      var gTitle = guidePane.querySelector('.ga-title');
+      var gBody = guidePane.querySelector('.ga-body');
+      var gKicker = guidePane.querySelector('.ga-kicker');
+      var tpls = {
+        materials: document.getElementById('tplMaterials'),
+        flow: document.getElementById('tplFlow'),
+        selfcheck: document.getElementById('tplSelfcheck'),
+        reject: document.getElementById('tplReject')
+      };
+
+      var openGuide = function (key) {
+        var item = GUIDE[key];
+        var tpl = tpls[key];
+        if (!item || !tpl) return;
+
+        if (guideIdx) guideIdx.hidden = true;
+        if (guideArt) guideArt.hidden = false;
+
+        if (gTitle) gTitle.textContent = item.title;
+        if (gKicker) gKicker.innerHTML = '<i class="' + item.icon + '"></i>申报指南';
+        if (gBody) {
+          gBody.innerHTML = '';
+          gBody.appendChild(tpl.content.cloneNode(true));
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      closeGuide = function (silent) {
+        if (guideArt) guideArt.hidden = true;
+        if (guideIdx) guideIdx.hidden = false;
+        if (!silent) window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      Array.prototype.slice.call(guidePane.querySelectorAll('[data-open-guide]')).forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          openGuide(a.getAttribute('data-open-guide'));
+        });
+      });
+
+      Array.prototype.slice.call(guidePane.querySelectorAll('[data-back-guide]')).forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeGuide();
+        });
+      });
+    }
+
+    /* ---------------- 游戏审批公示：类别切换 + 列表/详情 ---------------- */
+    var AP = {
+      'cn-202610': { tpl: 'apCn202610', title: '2026年10月份国产网络游戏审批信息', date: '2026-10-29' },
+      'cn-202609': { tpl: 'apCn202610', title: '2026年9月份国产网络游戏审批信息', date: '2026-09-30' },
+      'cn-202608': { tpl: 'apCn202610', title: '2026年8月份国产网络游戏审批信息', date: '2026-08-31' },
+      'cn-202607': { tpl: 'apCn202610', title: '2026年7月份国产网络游戏审批信息', date: '2026-07-23' },
+      'imp-2026': { tpl: 'apImp2026', title: '2026年进口网络游戏审批信息', date: '2026-10-29' },
+      'chg-2026': { tpl: 'apChg2026', title: '2026年游戏审批变更信息', date: '2026-10-29' }
+    };
+
+    var closeNotice = null;
+
+    if (noticePane) {
+      var apListView = noticePane.querySelector('[data-ap-view="list"]');
+      var apDetailView = noticePane.querySelector('[data-ap-view="detail"]');
+      var apTitle = noticePane.querySelector('.ap-detail-title');
+      var apMeta = noticePane.querySelector('.ap-detail-meta');
+      var apTableWrap = noticePane.querySelector('.ap-table-wrap');
+      var apTabs = Array.prototype.slice.call(noticePane.querySelectorAll('[data-ap-tab]'));
+
+      /* 类别切换 */
+      apTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-ap-tab');
+          apTabs.forEach(function (b) { b.classList.toggle('on', b === btn); });
+          Array.prototype.slice.call(noticePane.querySelectorAll('[data-ap-pane]'))
+            .forEach(function (p) {
+              p.classList.toggle('hidden', p.getAttribute('data-ap-pane') !== key);
+            });
+        });
+      });
+
+      /* 打开某条公示详情 */
+      var openNotice = function (key) {
+        var item = AP[key];
+        var tpl = item ? document.getElementById(item.tpl) : null;
+        if (!item || !tpl) return;
+
+        if (apListView) apListView.hidden = true;
+        if (apDetailView) apDetailView.hidden = false;
+
+        if (apTitle) apTitle.textContent = item.title;
+        if (apMeta) apMeta.textContent = '发布日期：' + item.date + '　数据来源：国家新闻出版署';
+        if (apTableWrap) {
+          apTableWrap.innerHTML = '';
+          apTableWrap.appendChild(tpl.content.cloneNode(true));
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      /* 返回列表 */
+      closeNotice = function (silent) {
+        if (apDetailView) apDetailView.hidden = true;
+        if (apListView) apListView.hidden = false;
+        if (!silent) window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      Array.prototype.slice.call(noticePane.querySelectorAll('[data-ap-item]')).forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          openNotice(a.getAttribute('data-ap-item'));
+        });
+      });
+
+      var apBack = noticePane.querySelector('[data-ap-back]');
+      if (apBack) {
+        apBack.addEventListener('click', function () {
+          closeNotice();
+        });
+      }
+    }
+
+    /* ---------------- 通知公示（导航第三项）：列表 / 详情 ---------------- */
+    var closePolicy = null;
+
+    if (policyPane) {
+      var tzListView = policyPane.querySelector('[data-tz-view="list"]');
+      var tzDetailView = policyPane.querySelector('[data-tz-view="detail"]');
+      var tzDetails = Array.prototype.slice.call(policyPane.querySelectorAll('[data-tz-detail]'));
+
+      var openTz = function (key) {
+        var target = null;
+        tzDetails.forEach(function (d) {
+          var hit = d.getAttribute('data-tz-detail') === key;
+          d.hidden = !hit;
+          if (hit) target = d;
+        });
+        if (!target) return;
+        if (tzListView) tzListView.hidden = true;
+        if (tzDetailView) tzDetailView.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      closePolicy = function (silent) {
+        if (tzDetailView) tzDetailView.hidden = true;
+        if (tzListView) tzListView.hidden = false;
+        tzDetails.forEach(function (d) { d.hidden = true; });
+        if (!silent) window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+
+      Array.prototype.slice.call(policyPane.querySelectorAll('[data-tz-item]')).forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          openTz(a.getAttribute('data-tz-item'));
+        });
+      });
+
+      Array.prototype.slice.call(policyPane.querySelectorAll('[data-tz-back]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          closePolicy();
+        });
+      });
+
+      /* 左侧分类：仅做视觉筛选，按日期/类型简单过滤 */
+      var tzCats = Array.prototype.slice.call(policyPane.querySelectorAll('[data-tz-cat]'));
+      tzCats.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          tzCats.forEach(function (x) { x.classList.toggle('is-on', x === link); });
+        });
+      });
+    }
+
+    /* 初始化：按 hash 决定初始视图，默认首页 */
+    var initKey = (location.hash || '').replace('#', '');
+    if (['home', 'guide', 'policy', 'notice'].indexOf(initKey) < 0) initKey = 'home';
+    showView(initKey);
+    setActive(initKey);
+
+    /* 浏览器前进/后退 */
+    window.addEventListener('hashchange', function () {
+      var k = (location.hash || '').replace('#', '');
+      if (['home', 'guide', 'policy', 'notice'].indexOf(k) < 0) k = 'home';
+      setActive(k);
+      showView(k);
+    });
+  })();
+  </script>
+  <script src="assets/app.js?v=20261203a"></script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的游戏作品 · 游戏申报工作台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/works.css?v=20261203a">
+</head>
+<body>
+
+  <header class="w-head">
+    <div class="w-head-inner">
+      <a class="w-brand" href="index.html">
+        <img src="assets/logo-shield-license.svg?v=20261124e" alt="">
+        <span>游戏申报工作台</span>
+      </a>
+      <div class="w-crumb">游戏申报 <span>/</span> <b id="wCrumb">我的游戏作品</b></div>
+      <div class="w-head-actions">
+        <div class="w-notice" id="wNotice">
+          <button class="w-notice-btn" id="wNoticeBtn" type="button"
+                  aria-label="消息提醒：1 条待整改通知" aria-expanded="false" aria-controls="wNoticePop">
+            <i class="ri-notification-3-line" aria-hidden="true"></i>
+            <span class="w-notice-dot" aria-hidden="true"></span>
+          </button>
+          <div class="w-notice-pop" id="wNoticePop" role="dialog" aria-label="平台通知" hidden>
+            <div class="w-notice-head"><b>平台通知</b><span class="w-notice-count">1 条待处理</span></div>
+            <ul class="w-notice-list">
+              <li>
+                <button class="w-notice-item is-unread" type="button" data-go="detail"
+                        data-title="空洞信号" data-status="已通过"
+                        data-meta="剧情 · 解谜 · v1.6.0 · 2026-10-18 10:26">
+                  <span class="w-notice-item-top"><b>空洞信号</b><span class="w-badge is-amber">待整改</span></span>
+                  <span class="w-notice-item-title">检测到未申报付费点「限时礼包」</span>
+                  <span class="w-notice-item-meta">2026-11-26 09:14 · 2026-12-03 23:59 前未整改将自动下架</span>
+                </button>
+              </li>
+            </ul>
+            <div class="w-notice-foot">
+              <button class="w-link" type="button" data-toast="演示环境：当前仅 1 条通知">查看全部通知</button>
+            </div>
+          </div>
+        </div>
+        <div class="w-user">
+          <span class="w-avatar">陈</span>
+          <span class="w-user-text"><b>陈亦然</b><small>企业创作者</small></span>
+        </div>
+        <a class="w-exit" href="index.html" id="wExit">退出</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="w-shell">
+    <main class="w-main">
+      <!-- ================= 身份认证入口 ================= -->
+      <section class="w-panel is-active" data-panel="gate">
+        <a class="w-page-back" href="index.html"><i class="ri-arrow-left-line"></i>返回首页</a>
+        <div class="w-pagehead">
+          <div>
+            <h1>我的游戏作品</h1>
+            <p>完成创作者身份认证后，即可提交作品、跟踪审核进度并结算收益。</p>
+          </div>
+        </div>
+
+        <div class="w-gate">
+          <div class="w-card w-gate-main">
+            <div class="w-gate-kicker"><span class="w-gate-dot"></span>创作者准入 · 未认证</div>
+            <h2>先完成身份认证，再开始创作。</h2>
+            <p>平台对 AI 游戏创作者实行实名准入。认证通过后，你才能提交作品、进入 AI 审核流程，并绑定收益结算账户。</p>
+
+            <button class="w-btn w-btn-gate" type="button" data-go="verify">成为 AI 游戏创作者</button>
+
+            <div class="w-gate-meta">
+              <span><i class="ri-time-line"></i>认证预计 1–2 个工作日</span>
+              <span><i class="ri-lock-2-line"></i>资料仅用于准入审核与收益结算</span>
+            </div>
+          </div>
+
+          <aside class="w-gate-side">
+            <div class="w-card w-side-card">
+              <h3>认证后可解锁</h3>
+              <ul class="w-unlock-list">
+                <li><i class="ri-check-line"></i>提交作品，进入自动预审与人工复核</li>
+                <li><i class="ri-check-line"></i>查看驳回意见、版本记录与审核时限</li>
+                <li><i class="ri-check-line"></i>作品上架发行，收益结算至本人 / 对公账户</li>
+              </ul>
+            </div>
+            <div class="w-card w-side-card">
+              <h3>按身份准备材料</h3>
+              <div class="w-id-row"><span class="w-id-tag">个人</span><span>身份证 · 本人银行卡 · 签字承诺函</span></div>
+              <div class="w-id-row"><span class="w-id-tag">企业</span><span>营业执照 · 法人身份与人脸 · 对公账户 · 盖章承诺函</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 我的游戏作品 ================= -->
+      <section class="w-panel" data-panel="works">
+        <a class="w-page-back" href="index.html"><i class="ri-arrow-left-line"></i>返回首页</a>
+        <div class="w-pagehead">
+          <div>
+            <h1>我的游戏作品</h1>
+            <p>共 7 个项目 · 本月提交 3 个 · 已通过 2 个</p>
+          </div>
+        </div>
+
+        <div class="w-statusbar">
+          <span class="w-statusbar-icon"><i class="ri-shield-check-line"></i></span>
+          <div><b>企业创作者 · 已认证</b><small>星野互娱（上海）科技有限公司 · 认证编号 AUTH-2026-11-0182</small></div>
+          <button class="w-link" type="button" data-go="verify">查看认证资料 <i class="ri-arrow-right-s-line"></i></button>
+        </div>
+
+        <div class="w-stats">
+          <article class="w-stat"><span>全部作品</span><b>7</b></article>
+          <article class="w-stat"><span>审核中</span><b>3</b></article>
+          <article class="w-stat"><span>已通过</span><b>2</b></article>
+          <article class="w-stat"><span>待修改</span><b class="is-bad">1</b></article>
+        </div>
+
+        <div class="w-card w-table-card">
+          <div class="w-table-head">
+            <div><h2>作品列表</h2></div>
+            <button class="w-btn w-btn-primary w-btn-sm" type="button" data-go="submit"><i class="ri-add-line"></i>提交新作品</button>
+          </div>
+
+          <div class="w-filter">
+            <div class="w-filter-tabs" role="tablist" aria-label="作品状态筛选">
+              <button type="button" class="on" data-wf="all" role="tab">全部</button>
+              <button type="button" data-wf="reviewing" role="tab">审核中</button>
+              <button type="button" data-wf="issuing" role="tab">版号发放中</button>
+              <button type="button" data-wf="rejected" role="tab">已驳回</button>
+              <button type="button" data-wf="approved" role="tab">已通过</button>
+              <button type="button" data-wf="rectify" role="tab">待整改</button>
+            </div>
+            <div class="w-search">
+              <i class="ri-search-line"></i>
+              <input id="wSearch" type="search" placeholder="搜索作品名称" aria-label="搜索作品名称" autocomplete="off">
+              <button class="w-search-clear" type="button" id="wSearchClear" aria-label="清空搜索" hidden><i class="ri-close-line"></i></button>
+            </div>
+          </div>
+
+          <div class="w-table-scroll">
+            <table class="w-table">
+              <thead>
+                <tr>
+                  <th>作品名称</th><th>类型</th><th>版本</th><th>当前状态</th><th>游戏版号</th><th>提交时间</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="reviewing" data-name="雾隐长安 Fog Hidden Chang'an">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/1.webp" alt="雾隐长安 封面" loading="lazy"><div class="w-work-name">雾隐长安<small>Fog Hidden Chang'an</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">解谜 · 剧情</span></td>
+                  <td data-label="版本">v1.2.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-blue">平台审核中</span></td>
+                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-10-28 14:20</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="雾隐长安" data-status="平台审核中" data-meta="AI 动态剧情 · v1.2.0 · 2026-10-28 14:20">查看详情</button></div></td>
+                </tr>
+                <tr data-cat="approved" data-name="像素农场物语 Pixel Farm Story">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/2.webp" alt="像素农场物语 封面" loading="lazy"><div class="w-work-name">像素农场物语<small>Pixel Farm Story</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">模拟经营</span></td>
+                  <td data-label="版本">v2.0.1</td>
+                  <td data-label="当前状态"><span class="w-badge is-green">已通过</span></td>
+                  <td data-label="游戏版号"><span class="w-badge is-green-line">978-7-XXXX-XXXX</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-10-09 09:12</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="像素农场物语" data-status="已通过" data-meta="模拟经营 · v2.0.1 · 2026-10-09 09:12">查看详情</button><button class="w-link" type="button" data-go="submit">更新版本</button><button class="w-link is-danger" type="button" data-toast="演示环境：下架申请已提交">申请下架</button></div></td>
+                </tr>
+                <tr class="is-warned" data-cat="rectify" data-name="空洞信号 Hollow Signal">
+                  <td data-label="作品名称">
+                    <div class="w-work-cell"><img class="w-work-cover" src="assets/8.webp" alt="空洞信号 封面" loading="lazy"><div class="w-work-name">空洞信号<small>Hollow Signal</small></div></div>
+                  </td>
+                  <td data-label="类型"><span class="w-tag">剧情 · 解谜</span></td>
+                  <td data-label="版本">v1.6.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-amber">待整改</span></td>
+                  <td data-label="游戏版号"><span class="w-badge is-green-line">978-7-XXXX-XXXX</span></td>
+                  <td data-label="提交时间"><span class="w-date">2026-10-18 10:26</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="空洞信号" data-status="已通过" data-meta="剧情 · 解谜 · v1.6.0 · 2026-10-18 10:26">查看详情</button><button class="w-link is-warn" type="button" data-go="submit">去修改</button><button class="w-link is-danger" type="button" data-toast="演示环境：下架申请已提交">申请下架</button></div></td>
+                </tr>
+                <tr class="w-warn-row" data-cat="rectify" data-name="空洞信号 Hollow Signal">
+                  <td colspan="7">
+                    <div class="w-warn-strip">
+                      <span class="w-warn-ico" aria-hidden="true"><i class="ri-error-warning-line"></i></span>
+                      <span>平台警告：检测到未申报付费点「限时礼包」，<b>2026-12-03 23:59</b> 前未完成整改将自动下架</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-cat="rejected" data-name="深海信标 Deep Sea Beacon">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/3.webp" alt="深海信标 封面" loading="lazy"><div class="w-work-name">深海信标<small>Deep Sea Beacon</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">冒险 · 解谜</span></td>
+                  <td data-label="版本">v0.9.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-red">已驳回</span></td>
+                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-09-22 16:45</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="深海信标" data-status="已驳回" data-meta="冒险 · 解谜 · v0.9.0 · 2026-09-22 16:45">查看详情</button></div></td>
+                </tr>
+                <tr data-cat="draft" data-name="星轨信使 Star Track Courier">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/4.webp" alt="星轨信使 封面" loading="lazy"><div class="w-work-name">星轨信使<small>Star Track Courier</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">休闲</span></td>
+                  <td data-label="版本">v1.0.0</td>
+                  <td data-label="当前状态"><span class="w-badge">草稿</span></td>
+                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-muted">—</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="submit">编辑</button></div></td>
+                </tr>
+                <tr data-cat="reviewing" data-name="灵植培育日记 Spirit Plant Diary">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/5.webp" alt="灵植培育日记 封面" loading="lazy"><div class="w-work-name">灵植培育日记<small>Spirit Plant Diary</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">模拟经营 · 教育</span></td>
+                  <td data-label="版本">v1.4.2</td>
+                  <td data-label="当前状态"><span class="w-badge is-blue">国家新闻出版署审核中</span></td>
+                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-11-02 11:08</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="灵植培育日记" data-status="国家新闻出版署审核中" data-meta="模拟经营 · 教育 · v1.4.2 · 待评估 · 2026-11-02 11:08">查看详情</button></div></td>
+                </tr>
+                <tr data-cat="issuing" data-name="风起洛阳 Wind Rises in Luoyang">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/6.webp" alt="风起洛阳 封面" loading="lazy"><div class="w-work-name">风起洛阳<small>Wind Rises in Luoyang</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">剧情 · 解谜</span></td>
+                  <td data-label="版本">v1.0.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-blue">版号发放中</span></td>
+                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-10-20 10:15</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="风起洛阳" data-status="版号发放中" data-meta="剧情 · 解谜 · v1.0.0 · 2026-10-20 10:15">查看详情</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="w-empty" id="wEmpty" hidden>
+            <i class="ri-inbox-line"></i>
+            <p>没有匹配的作品</p>
+            <small>换个关键词或切换筛选条件试试</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 身份认证 ================= -->
+      <section class="w-panel" data-panel="verify" hidden>
+        <div class="w-pagehead">
+          <div>
+            <button class="w-back-link" type="button" data-go="works"><i class="ri-arrow-left-line"></i>返回我的作品</button>
+            <h1>创作者身份认证</h1>
+            <p>选择个人或企业身份并提交对应资料。认证通过后，才能提交 AI 游戏作品并进入审核流程。</p>
+          </div>
+          <span class="w-badge is-blue" id="verifyPageBadge">企业创作者 · 待提交</span>
+        </div>
+
+        <div class="w-steps">
+          <div class="w-step is-done"><span><i class="ri-check-line"></i></span><div><b>选择身份</b><small>个人 / 企业</small></div></div>
+          <i class="ri-arrow-right-line"></i>
+          <div class="w-step is-on"><span>2</span><div><b>填写并提交资料</b><small>约 5 分钟</small></div></div>
+          <i class="ri-arrow-right-line"></i>
+          <div class="w-step"><span>3</span><div><b>平台审核</b><small>1–2 个工作日</small></div></div>
+          <i class="ri-arrow-right-line"></i>
+          <div class="w-step"><span>4</span><div><b>完成认证</b><small>解锁作品提审</small></div></div>
+        </div>
+
+        <div class="w-verify-layout">
+          <div class="w-form-col">
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">1</span><div><h2>选择创作者身份</h2><p>身份决定需提交的资料与结算方式，认证通过后不可自行变更</p></div><span class="w-badge" id="verifyRoleBadge">企业创作者</span></div>
+              <div class="w-roles">
+                <button class="w-role" type="button" data-identity="person">
+                  <b>个人创作者</b><em>自然人创作与结算，适合独立开发者、个人工作室与高校团队</em>
+                  <span><i class="ri-check-line"></i>实名信息 + 公安库人脸核验</span>
+                  <span><i class="ri-check-line"></i>本人银行卡结算，账户名须一致</span>
+                  <span><i class="ri-check-line"></i>下载范本，签字后回传</span>
+                </button>
+                <button class="w-role is-on" type="button" data-identity="company">
+                  <b>企业创作者</b><em>企业主体签约与结算，适合公司、团队与机构</em>
+                  <span><i class="ri-check-line"></i>营业执照 + 法定代表人身份</span>
+                  <span><i class="ri-check-line"></i>法人人脸核验 + 对公账户打款验证</span>
+                  <span><i class="ri-check-line"></i>加盖公章并由法人签字后回传</span>
+                </button>
+              </div>
+              <div class="w-note"><i class="ri-information-line"></i>同一主体只能认证一个创作者账号。如需变更认证主体，请先在「账号设置」提交主体变更工单，由平台人工审核。</div>
+            </section>
+
+            <section class="w-card w-section" data-verify-panel="company">
+              <div class="w-section-head"><span class="w-num">2</span><div><h2>企业主体与法定代表人</h2><p>上传营业执照与法人身份证，系统自动识别并回填信息</p></div><span class="w-badge">企业</span></div>
+
+              <!-- 证照识别：先上传，自动带出下方信息 -->
+              <div class="w-ocr">
+                <div class="w-ocr-head">
+                  <div><b>证照自动识别</b><small>上传证照原件，自动提取企业名称、统一社会信用代码与法定代表人信息</small></div>
+                  <span class="w-ocr-tip"><i class="ri-sparkling-2-line"></i>OCR 识别</span>
+                </div>
+                <div class="w-ocr-grid">
+                  <label class="w-upload w-ocr-upload" data-ocr="license">
+                    <input type="file" accept="image/*">
+                    <i class="ri-file-image-line"></i>
+                    <b>上传营业执照</b>
+                    <small>支持 JPG / PNG，自动识别企业信息</small>
+                    <span>点击上传</span>
+                  </label>
+                  <label class="w-upload w-ocr-upload" data-ocr="idcard">
+                    <input type="file" accept="image/*">
+                    <i class="ri-id-card-line"></i>
+                    <b>上传法人身份证（人像面）</b>
+                    <small>支持 JPG / PNG，自动识别姓名与证件号</small>
+                    <span>点击上传</span>
+                  </label>
+                </div>
+                <div class="w-ocr-status" id="ocrStatus" hidden></div>
+              </div>
+              <div class="w-grid">
+                <label class="w-field"><span>企业名称 <em>*</em></span><input class="w-input" id="vfCompanyName" value="星野互娱（上海）科技有限公司"></label>
+                <label class="w-field"><span>统一社会信用代码 <em>*</em></span><input class="w-input" id="vfCreditCode" value="91310115MA1K3XYZ8Q"></label>
+                <label class="w-field"><span>法定代表人姓名 <em>*</em></span><input class="w-input" id="vfLegalName" value="陈亦然"></label>
+                <label class="w-field"><span>法定代表人身份证号 <em>*</em></span><input class="w-input" id="vfLegalId" value="110105199203074518"></label>
+                <label class="w-field"><span>联系人 / 联系电话 <em>*</em></span><input class="w-input" value="陈亦然 · 13800138000"></label>
+                <label class="w-field"><span>联系邮箱 <em>*</em></span><input class="w-input" value="bd@starrynight.games"></label>
+              </div>
+              <div class="w-grid w-grid-top">
+                <div class="w-field">
+                  <span>营业执照 <em>*</em></span>
+                  <label class="w-upload"><input type="file" hidden><i class="ri-file-image-line"></i><b>星野互娱_营业执照.jpg</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+                  <small class="w-help">扫描件需在有效期内，不得遮挡、裁剪登记信息。</small>
+                </div>
+                <div class="w-field">
+                  <span>ICP 备案 / 许可证 <em>*</em></span>
+                  <label class="w-upload"><input type="file" hidden><i class="ri-file-shield-2-line"></i><b>星野互娱_ICP备案.png</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+                  <small class="w-help">ICP 备案主体须与营业执照主体一致；许可证需在有效期内。</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="w-card w-section" data-verify-panel="person" hidden>
+              <div class="w-section-head"><span class="w-num">2</span><div><h2>实名信息</h2><p>上传身份证后自动识别姓名与证件号，用于公安库核验与收益结算</p></div><span class="w-badge">个人</span></div>
+
+              <!-- 证照识别 -->
+              <div class="w-ocr">
+                <div class="w-ocr-head">
+                  <div><b>身份证自动识别</b><small>上传身份证人像面，自动提取真实姓名与身份证号</small></div>
+                  <span class="w-ocr-tip"><i class="ri-sparkling-2-line"></i>OCR 识别</span>
+                </div>
+                <div class="w-ocr-grid is-single">
+                  <label class="w-upload w-ocr-upload" data-ocr="idcard">
+                    <input type="file" accept="image/*">
+                    <i class="ri-id-card-line"></i>
+                    <b>上传身份证（人像面）</b>
+                    <small>支持 JPG / PNG，自动识别姓名与证件号</small>
+                    <span>点击上传</span>
+                  </label>
+                </div>
+                <div class="w-ocr-status" id="ocrStatusPerson" hidden></div>
+              </div>
+              <div class="w-grid">
+                <label class="w-field"><span>真实姓名 <em>*</em></span><input class="w-input" id="vfPersonName" value="陈亦然"></label>
+                <label class="w-field"><span>身份证号 <em>*</em></span><input class="w-input" id="vfPersonId" value="110105199203074518"><small class="w-help">仅用于实名核验，证件号将脱敏存储</small></label>
+                <label class="w-field"><span>联系人 / 联系电话 <em>*</em></span><input class="w-input" value="陈亦然 · 13800138000"></label>
+                <label class="w-field"><span>联系邮箱 <em>*</em></span><input class="w-input" value="creator@starrynight.games"></label>
+              </div>
+            </section>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">3</span><div><h2>人脸识别认证</h2><p>公安库联网核验 · 仅限本人 / 法定代表人操作</p></div><span class="w-live-badge"><i class="ri-shield-check-line"></i>活体检测</span></div>
+
+              <div class="w-face-stage">
+                <div class="w-face-success">
+                  <span class="w-face-pass"><i class="ri-check-line"></i>已通过</span>
+                  <span class="w-face-check"><i class="ri-check-line"></i></span>
+                  <b>人脸采集已完成</b>
+                  <small>演示数据：陈亦然（证件号 110105********002X）</small>
+                </div>
+
+                <div class="w-face-details">
+                  <div class="w-face-status">
+                    <span><i class="ri-shield-check-line"></i>认证状态</span>
+                    <span class="w-badge is-green"><i class="ri-check-line"></i>已通过</span>
+                  </div>
+
+                  <div class="w-face-flow">
+                    <div class="w-face-flow-step"><span>1</span><b>人脸采集</b></div>
+                    <i></i>
+                    <div class="w-face-flow-step"><span>2</span><b>活体检测</b></div>
+                    <i></i>
+                    <div class="w-face-flow-step"><span>3</span><b>身份比对</b></div>
+                  </div>
+
+                  <div class="w-face-target">
+                    <span>核验对象</span>
+                    <b id="verifyFaceTarget">与上方「法定代表人」一致的自然人</b>
+                  </div>
+
+                  <div class="w-face-tips">
+                    <h3><i class="ri-lightbulb-line"></i>采集须知</h3>
+                    <ul class="w-capture-tips">
+                      <li>保持光线均匀，避免背光与强光直射</li>
+                      <li>正对取景框，面部完整无遮挡</li>
+                      <li>不佩戴墨镜、口罩等遮挡物</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-face-privacy"><i class="ri-lock-2-line"></i>活体采集数据仅用于本次实名核验，比对完成后 24 小时内销毁且不留存；若比对不一致需重新采集。</div>
+            </section>
+
+            <section class="w-card w-section" data-verify-panel="company">
+              <div class="w-section-head"><span class="w-num">4</span><div><h2>对公账户</h2><p>用于企业收益结算，账户名称须与营业执照主体一致</p></div><span class="w-badge">对公</span></div>
+              <div class="w-grid">
+                <label class="w-field"><span>账户名称 <em>*</em></span><input class="w-input" value="星野互娱（上海）科技有限公司"></label>
+                <label class="w-field"><span>开户银行 <em>*</em></span><input class="w-input" value="中国建设银行"></label>
+                <label class="w-field"><span>对公账户账号 <em>*</em></span><input class="w-input" value="3105016100000001234"></label>
+                <label class="w-field"><span>开户支行 <em>*</em></span><input class="w-input" value="北京中关村支行"></label>
+              </div>
+              <div class="w-note"><i class="ri-information-line"></i>平台将向该对公账户打款验证，账户名称与营业执照主体不一致将无法通过；认证通过后收益仅可结算至该账户。</div>
+            </section>
+
+            <section class="w-card w-section" data-verify-panel="person" hidden>
+              <div class="w-section-head"><span class="w-num">4</span><div><h2>结算银行卡</h2><p>用于作品收益结算，开户姓名须与实名信息完全一致</p></div><span class="w-badge">结算</span></div>
+              <div class="w-grid">
+                <label class="w-field"><span>开户姓名 <em>*</em></span><input class="w-input" value="陈亦然"><small class="w-help">须为本人名下账户，不支持代收</small></label>
+                <label class="w-field"><span>银行卡号 <em>*</em></span><input class="w-input" value="6222020200112345678"></label>
+                <label class="w-field"><span>开户银行 <em>*</em></span><input class="w-input" value="招商银行"></label>
+                <label class="w-field"><span>开户支行 <em>*</em></span><input class="w-input" value="上海浦东新区支行"></label>
+                <label class="w-field"><span>银行预留手机号 <em>*</em></span><input class="w-input" value="13800138000"></label>
+              </div>
+              <div class="w-note"><i class="ri-information-line"></i>平台将通过小额打款验证账户真实性，验证金额在认证通过后原路退回；账户名与实名不一致将无法入账。</div>
+            </section>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">5</span><div><h2>合规承诺函</h2><p>下载范本 → 签字 / 盖章 → 扫描回传，承诺函将与认证档案一并归档</p></div><span class="w-badge is-amber">必签</span></div>
+              <div class="w-promise">
+                <div><b>《AI 游戏创作者合规承诺函》</b><small>V2026.11 · 涵盖主体真实、内容合规、AIGC 标识、知识产权、未成年人保护、数据与结算等 8 项承诺。</small></div>
+                <button class="w-btn w-btn-ghost w-btn-sm" type="button" data-toast="演示环境：承诺函模板下载待接入"><i class="ri-download-2-line"></i>下载范本</button>
+              </div>
+              <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-pdf-2-line"></i><b id="verifyPromiseFile">合规承诺函_企业_陈亦然_已签署.pdf</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+              <label class="w-check"><input type="checkbox" checked><span>我已阅读并签署承诺函，回传件真实、完整、有效。</span></label>
+            </section>
+
+            <div class="w-submitbar">
+              <div><b>提交后进入平台审核</b><small>预计 1–2 个工作日；审核结果将发送至申请人的手机 158****8045。</small></div>
+              <div class="w-actions">
+                <button class="w-btn w-btn-ghost" type="button" data-action="save">保存草稿</button>
+                <button class="w-btn w-btn-blue" type="button" data-go="pending">提交认证申请</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="w-aside">
+            <div class="w-card w-side-card">
+              <h3>材料清单</h3>
+              <div class="w-check-list" data-side="company">
+                <span><i class="ri-check-line"></i>营业执照 <em class="is-todo">待填写</em></span>
+                <span><i class="ri-check-line"></i>ICP 备案 / 许可证 <em class="is-todo">待填写</em></span>
+                <span><i class="ri-check-line"></i>法定代表人身份 <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>对公账户 <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>盖章承诺函 <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>法定代表人 人脸核验 <em>已填写</em></span>
+              </div>
+              <div class="w-check-list" data-side="person" hidden>
+                <span><i class="ri-check-line"></i>实名信息（身份证） <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>人脸核验 <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>本人银行卡 <em>已填写</em></span>
+                <span><i class="ri-check-line"></i>签字承诺函 <em>已填写</em></span>
+              </div>
+              <p class="w-side-note">证件需在有效期内，扫描件完整清晰；人脸核验须由本人完成。</p>
+            </div>
+            <div class="w-card w-side-card">
+              <h3>认证流程</h3>
+              <ol class="w-flow-mini">
+                <li><b>提交资料</b><small>主体信息、人脸核验、承诺函</small></li>
+                <li><b>平台初审</b><small>核验主体、证件与账户信息，1–2 个工作日</small></li>
+                <li><b>打款 / 人脸复核</b><small>法人人脸与对公账户核验</small></li>
+                <li><b>认证完成</b><small>解锁作品提交、审核进度与收益结算</small></li>
+              </ol>
+            </div>
+            <div class="w-privacy"><i class="ri-lock-2-line"></i>资料仅用于创作者准入审核与收益结算，全程加密存储；人脸采集数据比对完成后 24 小时内销毁，不对外提供。</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 提交游戏资料 ================= -->
+      <section class="w-panel" data-panel="submit" hidden>
+        <div class="w-pagehead">
+          <div>
+            <button class="w-back-link" type="button" data-go="works"><i class="ri-arrow-left-line"></i>返回我的作品</button>
+            <h1 id="submitTitle">提交新作品审核</h1>
+            <p>资料越完整，平台审核越快；提交后进入平台审核 → 国家新闻出版署终审 → 发放版号流程。</p>
+          </div>
+          <div class="w-pagehead-actions">
+            <button class="w-btn w-btn-ghost" type="button" data-action="save">保存草稿</button>
+            <button class="w-btn w-btn-blue" type="button" data-action="submit-work"><i class="ri-send-plane-line"></i>提交审核</button>
+          </div>
+        </div>
+
+        <div class="w-form-col">
+          <section class="w-card w-section">
+            <div class="w-section-head"><span class="w-num">1</span><div><h2>游戏基础信息</h2><p>作品对外展示与分级依据，需与实际游戏内容一致</p></div></div>
+            <div class="w-grid">
+              <label class="w-field"><span>游戏名称 <em>*</em></span><input class="w-input" value="雾隐长安"></label>
+              <label class="w-field"><span>英文别名</span><input class="w-input" value="Fog Hidden Chang'an"></label>
+              <label class="w-field w-span2"><span>一句话简介 <em>*</em></span><input class="w-input" value="以唐长安为舞台的 AI 动态剧情解谜，每次选择都会改写结局"></label>
+              <label class="w-field w-span2"><span>详细玩法介绍 <em>*</em></span><textarea class="w-textarea">共 5 章 12 个场景。核心循环：探索场景 → 收集线索 → 与 NPC 对话（AI 实时生成对白）→ 推理指认。通关条件为指认正确并保全全部 3 名证人。</textarea></label>
+              <label class="w-field"><span>游戏分类 <em>*</em></span><select class="w-select"><option>解谜</option><option>剧情</option><option>休闲</option><option>模拟经营</option><option>动作</option></select></label>
+              <label class="w-field"><span>适龄分级 <em>*</em></span><select class="w-select"><option>16+</option><option>8+</option><option>12+</option><option>18+（仅内容分级）</option></select></label>
+              <label class="w-field"><span>变现方式 <em>*</em></span><select class="w-select"><option>免费</option><option>IAA（广告变现）</option><option>IAP（内购变现）</option><option>IAAP（广告 + 内购混合）</option><option>P2P（买断制）</option></select></label>
+              <div class="w-field w-span2">
+                <span>游戏标签（最多 8 个）</span>
+                <div class="w-tags" id="tagPicker">
+                  <div class="w-tag-chips" id="tagChips"></div>
+                  <button class="w-btn w-btn-ghost w-btn-sm w-tag-trigger" id="tagTrigger" type="button"><i class="ri-add-line"></i>添加标签</button>
+                  <div class="w-tag-panel" id="tagPanel" hidden></div>
+                </div>
+                <small class="w-help">已选标签可直接删除；点击「添加标签」从标签库中选择。</small>
+              </div>
+            </div>
+
+            <div class="w-media-grid">
+              <div class="w-field">
+                <span>宣传封面 <em>*</em></span>
+                <label class="w-upload w-media-upload w-upload-169"><input type="file" hidden><i class="ri-image-add-line"></i><b>点击上传封面图</b><small>JPG / PNG，16:9，建议 1920×1080，≤ 5MB</small></label>
+                <small class="w-help">对外展示主图，建议含游戏 logo 与核心场景</small>
+              </div>
+              <div class="w-field">
+                <span>宣传短视频</span>
+                <label class="w-upload w-media-upload w-upload-169"><input type="file" hidden><i class="ri-video-upload-line"></i><b>点击上传演示视频</b><small>MP4，16:9，15–60 秒，≤ 100MB</small></label>
+              </div>
+              <div class="w-field w-span2">
+                <span>游戏横幅</span>
+                <label class="w-upload w-media-upload w-upload-215"><input type="file" hidden><i class="ri-panorama-line"></i><b>点击上传游戏横幅</b><small>JPG / PNG，21:5，建议 1680×400，≤ 5MB</small></label>
+              </div>
+              <div class="w-field w-span2">
+                <span>宣传截图 <em>*</em></span>
+                <div class="w-shots">
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 1</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 2</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 3</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 4</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 5</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 6</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 7</span></label>
+                  <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 8</span></label>
+                </div>
+                <small class="w-help">需包含：主界面 / 核心玩法 / 对话或剧情示例 / 设置与适龄提示页</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="w-card w-section">
+            <div class="w-section-head"><span class="w-num">2</span><div><h2>AI 生成溯源与版权材料</h2><p>AIGC 标识与溯源信息直接影响平台审核结论</p></div></div>
+            <div class="w-grid">
+              <label class="w-field"><span>使用平台内置 AI-Agent 开发 <em>*</em></span><select class="w-select"><option>部分使用（AI 生成 + 手工开发）</option><option>是，全部通过平台内置 AI-Agent 生成</option></select></label>
+              <label class="w-field"><span>模型来源 <em>*</em></span><input class="w-input" value="平台内置 AI-Agent（平台已备案）"></label>
+              <label class="w-field"><span>模型备案号</span><input class="w-input" value="网信算备 310xxxx 号"></label>
+              <label class="w-field"><span>算法备案号</span><input class="w-input" value="网信算备 310xxxx 号"></label>
+              <label class="w-field"><span>AI 能力定级 <em>*</em></span><select class="w-select"><option>L3 · AI 角色陪伴 / 持续情感互动</option><option>L1 · 辅助生成</option><option>L2 · 动态内容生成</option></select></label>
+              <div class="w-field"><span>生成内容标识配置 <em>*</em></span><div class="w-checkbox-row"><label><input type="checkbox" checked>显式标识</label><label><input type="checkbox" checked>隐式标识</label><label><input type="checkbox" checked>分享保留</label></div></div>
+              <label class="w-field w-span2"><span>拟人化互动专项说明 <em>*</em></span><textarea class="w-textarea">AI 角色仅提供剧情对白，不开放自由情感引导；未成年人账号自动关闭 AI 陪伴模块。</textarea></label>
+              <label class="w-field w-span2"><span>素材来源说明 <em>*</em></span><textarea class="w-textarea">角色立绘：AI 生成（平台 Agent）；场景：原创手绘；音乐：外购授权；脚本：人工撰写。</textarea></label>
+              <label class="w-field w-span2"><span>版本迭代记录</span><textarea class="w-textarea">v0.1.0 首次提审；相较内测版补充了 AI 溯源日志与未成年人测试账号。</textarea></label>
+            </div>
+            <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-text-line"></i><b>Agent 对话 / 提示词日志</b><small>JSON / TXT / PDF · 点击上传</small><span>点击上传</span></label>
+          </section>
+
+          <section class="w-card w-section">
+            <div class="w-section-head"><span class="w-num">3</span><div><h2>游戏程序包与在线试玩</h2><p>审核与试玩基于该版本，请确保链接在审核期内有效</p></div></div>
+            <div class="w-grid">
+              <label class="w-field"><span>版本号 <em>*</em></span><input class="w-input" value="v1.0.0"></label>
+              <label class="w-field"><span>沙盒在线试玩链接 <em>*</em></span><input class="w-input" value="https://sandbox.aigame.cn/play/fog-changan"></label>
+              <label class="w-field"><span>隐私政策链接 <em>*</em></span><input class="w-input" value="https://www.aigame.cn/legal/privacy"></label>
+              <label class="w-field"><span>更新说明 <em>*</em></span><input class="w-input" value="首发版本，含 5 章主线与 AI 对白系统"></label>
+              <label class="w-field w-span2"><span>请求域名白名单 <em>*</em></span><textarea class="w-textarea">https://api.aigame.cn
+https://sandbox.aigame.cn</textarea></label>
+            </div>
+            <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-zip-line"></i><b>fog-changan-v1.0.0.zip</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+          </section>
+
+          <section class="w-card w-section">
+            <div class="w-section-head"><span class="w-num">4</span><div><h2>版权与资质文件</h2><p>版号 / 备案与变现方式联动校验</p></div></div>
+            <div class="w-grid">
+              <label class="w-field"><span>权利证明形式 <em>*</em></span><select class="w-select"><option>软件著作权证书</option><option>原创声明（无软著）</option></select></label>
+              <label class="w-field"><span>版号核发单</span><input class="w-input" placeholder="内购 / 混合 / 买断必填"></label>
+              <label class="w-field"><span>小游戏备案号</span><input class="w-input" placeholder="IAA 可用，已有版号可免"></label>
+              <label class="w-field"><span>ICP 备案主体</span><input class="w-input" value="星野互娱（上海）科技有限公司"></label>
+            </div>
+            <div class="w-upload-grid">
+              <label class="w-upload"><input type="file" hidden><i class="ri-file-shield-2-line"></i><b>权利证明文件</b><small>软著证书 / 原创声明</small><span>点击上传</span></label>
+              <label class="w-upload"><input type="file" hidden><i class="ri-copyright-line"></i><b>第三方 IP 授权书</b><small>使用第三方素材时必填</small><span>点击上传</span></label>
+              <label class="w-upload"><input type="file" hidden><i class="ri-user-star-line"></i><b>肖像授权书</b><small>含真人 / 名人形象时必填</small><span>点击上传</span></label>
+              <label class="w-upload"><input type="file" hidden><i class="ri-file-paper-2-line"></i><b>出版申请书</b><small>签字盖章后回传</small><span>点击上传</span></label>
+            </div>
+          </section>
+
+          <section class="w-card w-section">
+            <div class="w-section-head"><span class="w-num">5</span><div><h2>审核配套测试物料</h2><p>审核员按此复现未成年人保护与 AI 生成路径</p></div></div>
+            <div class="w-grid">
+              <label class="w-field"><span>成年人测试账号 <em>*</em></span><input class="w-input" value="adult@test / Demo123456"></label>
+              <label class="w-field"><span>未成年人测试账号 <em>*</em></span><input class="w-input" value="minor@test / Demo123456"></label>
+              <label class="w-field w-span2"><span>游戏内黑名单关键词 <em>*</em></span><textarea class="w-textarea">赌博
+血腥
+诱导付费
+政治敏感</textarea></label>
+              <label class="w-field w-span2"><span>AI 生成触发路径 <em>*</em></span><textarea class="w-textarea">第 2 章与 NPC「长安书生」对话 → 输入自定义对白 → 实时生成剧情 → 结果展示在对话框下方</textarea></label>
+              <label class="w-field w-span2"><span>游戏防沉迷系统功能设置说明 <em>*</em></span><textarea class="w-textarea" placeholder="实名注册、付费、法定节假日时段时长控制等真实有效内容"></textarea></label>
+            </div>
+            <div class="w-field w-span2">
+              <span>敏感场景指引</span>
+              <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-word-line"></i><b>敏感场景指引_v1.docx</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+            </div>
+
+            <div class="w-field w-span2 w-anti-field">
+              <span>防沉迷功能截图 <em>*</em></span>
+              <div class="w-anti-grid">
+                <label class="w-upload w-anti-upload"><input type="file" hidden><i class="ri-image-add-line"></i><b>点击上传</b><small>实名注册截图</small></label>
+                <label class="w-upload w-anti-upload"><input type="file" hidden><i class="ri-image-add-line"></i><b>点击上传</b><small>时段时长控制截图</small></label>
+                <label class="w-upload w-anti-upload"><input type="file" hidden><i class="ri-image-add-line"></i><b>点击上传</b><small>付费截图</small></label>
+                <label class="w-upload w-anti-upload"><input type="file" hidden><i class="ri-image-add-line"></i><b>点击上传</b><small>游客模式截图</small></label>
+              </div>
+              <small class="w-help">四张截图分别对应：实名注册、时段时长控制、付费、游客模式；点击热区即可上传</small>
+            </div>
+            <div class="w-submit-note"><i class="ri-information-line"></i>提交后进入平台审核；平台审核通过后转报国家新闻出版署终审，通过并发放版号后方可发行上架。</div>
+          </section>
+
+          <div class="w-submitbar">
+            <div><b>提交前请确认资料完整</b><small>提交后可在「我的游戏作品」查看审核进度。</small></div>
+            <div class="w-actions">
+              <button class="w-btn w-btn-ghost" type="button" data-action="save">保存草稿</button>
+              <button class="w-btn w-btn-blue" type="button" data-action="submit-work"><i class="ri-send-plane-line"></i>提交审核</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 提审详情 ================= -->
+      <section class="w-panel" data-panel="detail" hidden>
+        <div class="w-pagehead">
+          <div>
+            <button class="w-back-link" type="button" data-go="works"><i class="ri-arrow-left-line"></i>返回我的作品</button>
+            <h1 id="detailTitle">雾隐长安 · 提审详情</h1>
+            <p id="detailMeta">AI 动态剧情 · v1.2.0 · 提交于 2026-10-28 14:20</p>
+          </div>
+          <div class="w-pagehead-actions">
+            <span class="w-badge is-blue" id="detailStatus">平台审核中</span>
+            <button class="w-btn w-btn-blue w-btn-sm" id="detailEditBtn" type="button" hidden><i class="ri-edit-line"></i>修改资料</button>
+          </div>
+        </div>
+
+        <div class="w-detail-facts">
+          <img class="w-detail-thumb" id="detailCover" src="assets/2.webp" alt="雾隐长安">
+          <div class="w-detail-fact-body">
+            <div class="w-detail-work-name"><b id="detailWorkName">雾隐长安</b><small id="detailWorkEn">Fog Hidden Chang'an</small></div>
+            <div class="w-detail-tags" id="detailTags"><span class="w-tag">解谜</span><span class="w-tag">剧情</span><span class="w-age-badge">12+</span></div>
+            <p class="w-detail-intro" id="detailIntro"></p>
+          </div>
+          <div class="w-detail-isbn" id="detailIsbn" hidden>
+            <span class="w-detail-isbn-h">游戏版号</span>
+            <b id="detailIsbnCode">—</b>
+            <div class="w-detail-isbn-meta" id="detailIsbnMeta"></div>
+          </div>
+        </div>
+        <div class="w-alert" id="detailAlert" hidden></div>
+
+        <div class="w-detail-layout" id="detailLayout">
+          <div class="w-form-col">
+            <div class="w-detail-steps">
+              <div class="w-dstep is-done"><span><i class="ri-check-line"></i></span><b>填写并提交资料</b></div>
+              <i></i>
+              <div class="w-dstep is-on"><span>2</span><b>平台审核</b></div>
+              <i></i>
+              <div class="w-dstep"><span>3</span><b>国家新闻出版署终审</b></div>
+              <i></i>
+              <div class="w-dstep"><span>4</span><b>发放游戏版号</b></div>
+              <i></i>
+              <div class="w-dstep"><span>5</span><b>发行上架</b></div>
+            </div>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">1</span><div><h2>审核进度</h2><p>更新于 2026-10-30 09:00</p></div></div>
+              <div class="w-timeline">
+                <div class="w-tl is-done"><span></span><div><b>提交审核</b><small>2026-10-28 14:20 · 陈亦然（创作者）</small></div></div>
+                <div class="w-tl is-done"><span></span><div><b>平台预检：预警</b><small>2026-10-28 14:23 · 系统 · 耗时 3 分 12 秒</small><p>命中 2 项预警：剧情文本疑似暴力描写、未成年时长提醒弹窗被跳过。</p></div></div>
+                <div class="w-tl is-done"><span></span><div><b>平台初审通过</b><small>2026-10-29 10:05 · 审核员 SH-0213</small><p>剧情文本已核实为文学化描述，不构成违规；请复审重点核查防沉迷机制与 AI 动态剧情提示。</p></div></div>
+                <div class="w-tl is-on"><span></span><div><b>平台复审中</b><small>2026-10-30 09:00 · 审核员 SH-0417 · 剩余 1 天 6 小时</small></div></div>
+              </div>
+            </section>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">2</span><div><h2>预审预警</h2><p>3 项待确认</p></div></div>
+              <div class="w-risk-list">
+                <div><span class="w-badge is-amber">文本安全</span><b>疑似暴力描写 3 处</b><p>第 4 章分支「血流成河」等表述，需人工复核判断是否为文学化描写。</p></div>
+                <div><span class="w-badge is-amber">未保机制</span><b>时长弹窗可跳过</b><p>模拟未成年账号游玩时，第 2 关时长提醒弹窗被自动关闭，需修复后复审。</p></div>
+                <div><span class="w-badge is-amber">版权初筛</span><b>疑似匹配 1 项</b><p>UI 图标与素材库中某商业图标相似度 78%，需提供原创说明或替换。</p></div>
+              </div>
+            </section>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">3</span><div><h2>历史版本</h2><p>共 3 个版本</p></div></div>
+              <table class="w-table w-table-mini">
+                <thead><tr><th>版本</th><th>提交时间</th><th>审核结果</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>v1.0.0</td><td>2026-09-22 16:45</td><td><span class="w-badge is-red">已驳回</span></td><td>未提交未成年人测试账号</td></tr>
+                  <tr><td>v1.1.0</td><td>2026-10-12 10:30</td><td><span class="w-badge is-red">已驳回</span></td><td>剧情含敏感词命中</td></tr>
+                  <tr><td>v1.2.0</td><td>2026-10-28 14:20</td><td><span class="w-badge is-blue">平台审核中</span></td><td>已按驳回意见修订</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="w-card w-section">
+              <div class="w-section-head"><span class="w-num">4</span><div><h2>提审材料明细</h2><p>v1.2.0</p></div></div>
+              <div class="w-material-groups">
+                <div class="w-material-group">
+                  <h3>游戏基础信息</h3>
+                  <div class="w-kv">
+                    <div><span>游戏分类</span><b>解谜 / 剧情</b></div>
+                    <div><span>适龄分级</span><b>12+</b></div>
+                    <div><span>内容要素</span><b>无付费 · 无广告 · 排行榜 · AI 动态生成剧情</b></div>
+                    <div><span>一句话简介</span><b>以「记忆修复」为线索的中式悬疑解谜单机</b></div>
+                  </div>
+                </div>
+                <div class="w-material-group">
+                  <h3>AI 生成溯源与版权材料</h3>
+                  <div class="w-kv">
+                    <div><span>Agent 会话</span><b>37 轮 · 完整提示词工程记录已上传</b></div>
+                    <div><span>AI 生成内容占比</span><b>62%</b></div>
+                    <div><span>生成模型</span><b>MiniMax M3.1 Flash</b></div>
+                    <div><span>溯源完整性</span><b>通过 · 已附 AI 生成内容声明</b></div>
+                  </div>
+                </div>
+                <div class="w-material-group">
+                  <h3>游戏程序包与在线试玩</h3>
+                  <div class="w-kv">
+                    <div><span>提交版本</span><b>v1.2.0</b></div>
+                    <div><span>安装包大小</span><b>1.8 GB</b></div>
+                    <div><span>在线试玩</span><b>已开启 · 审核员可直接内嵌试玩</b></div>
+                  </div>
+                </div>
+                <div class="w-material-group">
+                  <h3>版权与资质文件</h3>
+                  <div class="w-kv">
+                    <div><span>主体资质</span><b>营业执照 · 星野工作室</b></div>
+                    <div><span>软著登记号</span><b>R-2026-0311</b></div>
+                    <div><span>其他材料</span><b>AI 生成内容声明 · 素材授权说明</b></div>
+                  </div>
+                </div>
+                <div class="w-material-group">
+                  <h3>审核配套测试物料</h3>
+                  <div class="w-kv">
+                    <div><span>未成年人测试账号</span><b>2 组 · 已提供</b></div>
+                    <div><span>时长限制验证</span><b>通过</b></div>
+                    <div><span>付费拦截验证</span><b>不适用（无内购）</b></div>
+                  </div>
+                </div>
+                <div class="w-material-group">
+                  <h3>合规承诺书</h3>
+                  <div class="w-kv">
+                    <div><span>签署状态</span><b>已电子签署</b></div>
+                    <div><span>签署时间</span><b>2026-10-28 14:12</b></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="w-aside">
+            <div class="w-card w-side-card">
+              <h3><i class="ri-customer-service-2-line"></i>审核联系</h3>
+              <div class="w-kv w-kv-aside">
+                <div><span>当前处理人</span><b>审核员 SH-0417（复审）</b></div>
+                <div><span>处理时限</span><b>剩余 1 天 6 小时</b></div>
+                <div><span>结果推送</span><b>审核结论将原路推送至本页</b></div>
+              </div>
+            </div>
+            <div class="w-card w-side-card">
+              <h3><i class="ri-shield-check-line"></i>审核范围说明</h3>
+              <p class="w-side-note">审核员看不到你的其他项目与内部台账，审核结论将原路推送至本页。</p>
+            </div>
+            <button class="w-btn w-btn-ghost w-btn-block" type="button" data-go="works"><i class="ri-arrow-left-line"></i>返回作品列表</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 认证待审核 ================= -->
+      <section class="w-panel" data-panel="pending" hidden>
+        <div class="w-pending-card">
+          <div class="w-pending-state">
+            <span class="w-pending-orbit" id="pendingOrbit"><i class="ri-error-warning-fill" id="pendingOrbitIcon"></i></span>
+            <h1 id="pendingTitle">资料已提交，等待平台审核</h1>
+            <p id="pendingDesc">我们已收到你的认证资料，预计 1–2 个工作日完成审核。结果将发送至申请人手机号 158****8045，请注意查收。</p>
+            <button class="w-btn w-btn-blue w-pending-cta" id="pendingCta" type="button" disabled>去提交作品审核</button>
+          </div>
+
+          <div class="w-submit-info">
+            <h2>提交信息</h2>
+            <div class="w-submit-meta">
+              <div><span>认证主体</span><b>星野互娱（上海）科技有限公司</b></div>
+              <div><span>身份类型</span><b>企业创作者</b></div>
+              <div><span>提交时间</span><b>2026-11-18 10:52</b></div>
+              <div><span>审核时限</span><b>1–2 个工作日</b></div>
+            </div>
+            <div class="w-pending-timeline">
+              <div class="w-pt is-done"><span></span><b>提交认证资料</b><small>2026-11-18 10:52</small></div>
+              <i></i>
+              <div class="w-pt is-on" id="pendingStep2"><span></span><b id="pendingStep2Title">平台审核中</b><small id="pendingStep2Desc">主体、证件、人脸与账户信息核验</small></div>
+              <i></i>
+              <div class="w-pt" id="pendingStep3"><span></span><b id="pendingStep3Title">完成认证</b><small id="pendingStep3Desc">通过后解锁作品提交与收益结算</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="w-toast" id="wToast" role="status" aria-live="polite"></div>
+  <div class="w-preview-modal" id="previewModal" hidden>
+    <div class="w-preview-dialog">
+      <div class="w-preview-head"><b id="previewTitle">材料预览</b><button class="w-preview-close" id="previewClose" type="button" aria-label="关闭预览"><i class="ri-close-line"></i></button></div>
+      <div class="w-preview-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var card = document.querySelector('.w-table-card');
+    if (!card) return;
+
+    var scrollEl = card.querySelector('.w-table-scroll');
+    var rows = Array.prototype.slice.call(card.querySelectorAll('tbody tr'));
+    var tabs = Array.prototype.slice.call(card.querySelectorAll('[data-wf]'));
+    var input = document.getElementById('wSearch');
+    var clearBtn = document.getElementById('wSearchClear');
+    var empty = document.getElementById('wEmpty');
+
+    var state = { cat: 'all', kw: '' };
+    var lockedH = 0;
+
+    /* 「审核中」包含平台审核中与国家新闻出版署审核中，二者 data-cat 同为 reviewing */
+    function matches(row) {
+      if (state.cat !== 'all') {
+        var cats = (row.getAttribute('data-cat') || '').split(/\s+/);
+        if (cats.indexOf(state.cat) < 0) return false;
+      }
+      if (!state.kw) return true;
+      var name = (row.getAttribute('data-name') || '').toLowerCase();
+      return name.indexOf(state.kw) > -1;
+    }
+
+    /* 按「全部可见」时的高度锁定列表区，切换筛选不会让页面跳动 */
+    function lockHeight() {
+      if (!scrollEl) return;
+      scrollEl.style.minHeight = '';
+      if (empty) empty.style.minHeight = '';
+      rows.forEach(function (r) { r.hidden = false; });
+      scrollEl.hidden = false;
+      if (empty) empty.hidden = true;
+
+      lockedH = Math.ceil(scrollEl.getBoundingClientRect().height);
+      if (lockedH > 0) {
+        scrollEl.style.minHeight = lockedH + 'px';
+        if (empty) empty.style.minHeight = lockedH + 'px';
+      }
+    }
+
+    function apply() {
+      var shown = 0;
+      rows.forEach(function (r) {
+        var hit = matches(r);
+        r.hidden = !hit;
+        if (hit && !r.classList.contains('w-warn-row')) shown++;
+      });
+
+      var noResult = shown === 0;
+      if (scrollEl) scrollEl.hidden = noResult;
+      if (empty) empty.hidden = !noResult;
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.forEach(function (b) { b.classList.toggle('on', b === btn); });
+        state.cat = btn.getAttribute('data-wf');
+        apply();
+      });
+    });
+
+    if (input) {
+      input.addEventListener('input', function () {
+        state.kw = input.value.trim().toLowerCase();
+        if (clearBtn) clearBtn.hidden = !input.value;
+        apply();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        state.kw = '';
+        clearBtn.hidden = true;
+        apply();
+        input.focus();
+      });
+    }
+
+    /* 视口变化时重新测量（移动端卡片布局高度不同） */
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        lockHeight();
+        apply();
+      }, 150);
+    });
+
+    lockHeight();
+    apply();
+  })();
+  </script>
+  <script src="assets/works.js?v=20261203a"></script>
+</body>
+</html>
