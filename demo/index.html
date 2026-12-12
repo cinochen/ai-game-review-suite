@@ -339,16 +339,6 @@ table.grid .sub{display:block;font-size:11px;color:#a9b0bb;margin-top:2px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{padding:40px;text-align:center;color:#a9b0bb;font-size:12.5px}
 
-/* ===== 后台：五步进度条 ===== */
-.a-steps{display:flex;align-items:center;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
-.a-step{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#86909c}
-.a-step span{width:20px;height:20px;border-radius:50%;background:#f2f3f5;color:#a9b0bb;
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:0 0 auto}
-.a-step.is-done span{background:#e8f6ee;color:#0d8b4d}
-.a-step.is-on span{background:#1f6ce3;color:#fff}
-.a-step.is-on b{color:#1d2129}
-.a-step b{font-weight:500}
-.a-steps > i{flex:0 0 14px;height:1px;background:#e5e8ee}
 /* ================= 排版规范（统一字号层级） ================= */
 .doc{font-size:13px;line-height:1.9;color:#3d4552}
 .doc h1.cover-t{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.4px;color:#14181f;margin:0 0 8px}
@@ -701,6 +691,76 @@ function navPaint() {
 var PAGES = {};
 
 /* ---------- 开发者管理 ---------- */
+/* ---------- 开发者列表 · 详情抽屉 ----------
+ * 原实现从 AUDIT（审核工单数组）里按开发者 ID 查，必然查不到 → 点详情报错。
+ * 这里改为基于 DEV 数据渲染，三段：基本信息 / 上传的游戏 / 分成明细。
+ */
+PAGES.devDrawer = function (id) {
+  var d = DEV.filter(function (x) { return x.id === id; })[0];
+  if (!d) return { title: '—', sub: '', body: '<div class="empty">未找到该开发者</div>' };
+
+  var games = GAME.filter(function (g) { return g.dev === d.id; });
+  var shares = (typeof SHARE !== 'undefined' ? SHARE : []).filter(function (s) { return s.dev === d.id; });
+
+  /* ① 基本信息 */
+  var body = '<dl class="kv">'
+    + '<dt>开发者编号</dt><dd>' + d.id + '</dd>'
+    + '<dt>类型</dt><dd>' + d.type + '</dd>'
+    + '<dt>实名 / 资质</dt><dd>' + (d.real === '已核验'
+        ? '<span class="st green">已核验</span>'
+        : '<span class="st amber">' + d.real + '</span>') + '</dd>'
+    + '<dt>入驻时间</dt><dd>' + (d.since || '—') + '</dd>'
+    + '<dt>联系方式</dt><dd>' + (d.contact || '—') + '</dd>'
+    + '<dt>分成比例</dt><dd>' + d.rate + '　<span style="color:#a9b0bb">可按游戏单独覆盖</span></dd>'
+    + '<dt>累计分成</dt><dd><b>' + money(d.total) + '</b>　待结 ' + money(d.pending) + '</dd>'
+    + '<dt>当前状态</dt><dd>' + st(d.status) + '</dd>'
+    + '</dl>';
+
+  if (d.real !== '已核验') {
+    body += '<div class="note" style="margin-top:4px">资质未核验：可提审、可上架，但<b>不可提现</b>；'
+      + '分成照常累计，打款时拦截。</div>';
+  }
+
+  /* ② 上传的游戏 */
+  body += '<div class="sub-h">上传的游戏（' + games.length + '）</div>';
+  if (games.length) {
+    body += '<table class="mini"><tr><th>游戏</th><th>状态</th><th>累计流水</th></tr>'
+      + games.map(function (g) {
+          return '<tr><td><b>' + g.name + '</b><span class="sub" style="display:block;'
+            + 'font-size:11px;color:#a9b0bb">' + g.id + ' · ' + g.cat + '</span></td>'
+            + '<td>' + st(g.status) + '</td><td class="num">' + money(g.gmv) + '</td></tr>';
+        }).join('')
+      + '</table>'
+      + '<div style="font-size:11px;color:#a9b0bb;margin-top:6px">点行可跳到「AI 游戏列表」并按该开发者筛选</div>';
+  } else {
+    body += '<div class="empty" style="padding:18px">暂无上传作品</div>';
+  }
+
+  /* ③ 分成明细（按月） */
+  body += '<div class="sub-h">分成明细（按月）</div>';
+  if (shares.length) {
+    body += '<table class="mini"><tr><th>账期</th><th>流水</th><th>分成</th><th>状态</th></tr>'
+      + shares.map(function (s) {
+          return '<tr><td>' + s.month + '</td><td class="num">' + money(s.gmv) + '</td>'
+            + '<td class="num"><b>' + money(s.amount) + '</b></td>'
+            + '<td>' + st(s.status) + '</td></tr>';
+        }).join('')
+      + '</table>';
+  } else {
+    body += '<div class="empty" style="padding:18px">暂无结算记录</div>';
+  }
+
+  body += '<div class="note" style="margin-top:12px">分成比例本页只读，只能在「分账配置」里改，'
+    + '且需审批、只对生效日之后的订单生效。</div>';
+
+  var foot = '<button class="btn" onclick="closeDrawer()">关闭</button>'
+    + '<button class="btn' + (d.status === '限制' ? '' : ' danger') + '"'
+    + ' onclick="toggleDevLimit(\'' + d.id + '\')">'
+    + (d.status === '限制' ? '解除限制' : '限制该开发者') + '</button>';
+
+  return { title: d.name, sub: d.id + ' · ' + d.type, body: body, foot: foot };
+};
+
 PAGES.dev = {
   title:'开发者管理',
   desc:'注册即成为开发者，无需审核。这里负责查得到人、查得到他的作品与状态、查得到分成；资质不完整的标记为「可提审、不可提现」。',
@@ -730,55 +790,7 @@ PAGES.dev = {
     +'<div class="sp"></div><button class="btn">导出</button><button class="btn primary">新建开发者</button></div>'
     +'<div class="card">'+table(['开发者','实名/资质','在架 / 全部','累计分成','状态','操作'],rows)+'</div>';
   },
-  drawer:function(id){
-    var a=AUDIT.filter(function(x){return x.id===id})[0];
-    var step = a.status === '待审核' ? 2 : 5;
-    var NAMES=['填写并提交资料','平台审核','国家新闻出版署终审','发放游戏版号','发行上架'];
-    var steps=NAMES.map(function(nm,k){
-      var idx=k+1, cls=idx<step?'is-done':idx===step?'is-on':'';
-      return '<div class="a-step '+cls+'"><span>'+(idx<step?'✓':idx)+'</span><b>'+nm+'</b></div>';
-    }).join('<i></i>');
-
-    var body='<dl class="kv">'
-      +'<dt>工单号</dt><dd>'+a.id+'</dd>'
-      +'<dt>游戏 / 版本</dt><dd>'+a.game+' · '+a.ver+'</dd>'
-      +'<dt>提交方</dt><dd>'+devName(a.dev)+'</dd>'
-      +'<dt>风险等级</dt><dd>'+(a.level==='中风险'?'<span class="st amber">中风险</span>':'<span class="st green">低风险</span>')+'</dd>'
-      +'<dt>当前状态</dt><dd>'+st(a.status)+' · SLA '+a.sla+'</dd>'
-      +'<dt>审核时限</dt><dd>3 个工作日（'+a.sla+'）</dd>'
-      +'</dl>'
-
-      +'<div class="sub-h">五步进度（对应状态机 4.5）</div>'
-      +'<div class="a-steps">'+steps+'</div>'
-
-      +'<div class="sub-h">AI 预检（5 项）</div>'
-      +'<table class="mini"><tr><th style="width:40%">检查项</th><th>结论与依据</th></tr>'
-      +'<tr><td>内容安全（文本 / 图像）</td><td><span class="st amber">命中 2 处待人工判断</span> · 片段 #3-12、#7-04</td></tr>'
-      +'<tr><td>付费点与申报一致性</td><td><span class="st green">一致</span> · 3 个内购点位均已申报</td></tr>'
-      +'<tr><td>外链与跳转</td><td><span class="st green">未发现</span></td></tr>'
-      +'<tr><td>AI 生成内容标识</td><td><span class="st green">已标识</span> · 显式 + 隐式</td></tr>'
-      +'<tr><td>未成年人机制</td><td><span class="st amber">时长弹窗可被跳过</span> · 需整改</td></tr>'
-      +'</table>'
-
-
-      +'<div class="sub-h">审核时间线</div>'
-      +'<div class="tl">'
-      +'<div class="it"><div class="t">2026-10-28 14:20 · 创作者</div><div class="c"><b>提交审核</b> · 陈亦然（创作者）</div></div>'
-      +'<div class="it"><div class="t">2026-10-28 14:23 · 系统</div><div class="c"><b>平台预检完成</b> · 耗时 3 分 12 秒 · 命中 2 项预警（文本安全 / 未保机制）</div></div>'
-      +'<div class="it"><div class="t">2026-10-29 10:05 · 审核员 SH-0213</div><div class="c"><b>平台初审通过</b> · 转复审，重点核对付费点位与时长弹窗</div></div>'
-      +'<div class="it"><div class="t">2026-10-30 09:00 · 审核员 SH-0417</div><div class="c"><b>平台复审中</b> · 处理时限剩余 1 天 6 小时</div></div>'
-      +'</div>'
-
-
-      +'<div class="note" style="margin-top:12px">字段与创作者端 <b>tob.html</b> 逐项一致；材料为提审时快照，后台不可修改，结论与驳回意见双向同步。沙盒试玩与圈画批注本期原型未覆盖。</div>';
-
-    var foot=a.status === '待审核'
-? '<button class="btn danger" onclick="rejectAudit(\''+a.id+'\')">驳回</button>'
-        +'<button class="btn primary" onclick="passAudit(\''+a.id+'\')">审核通过</button>'
-      : '<button class="btn" onclick="closeDrawer()">关闭</button>';
-
-    return {title:a.game+' · 审核详情',sub:a.id+' · '+a.status,body:body,foot:foot};
-  }
+  drawer:function(id){ return PAGES.devDrawer(id); }
 };
 
 /* ---------- 游戏审核 ---------- */
@@ -1015,16 +1027,10 @@ PAGES.audit = {
       + '<select id="f"><option>全部</option><option>待审核</option><option>已通过</option><option>已驳回</option></select>'
       + '</div>'
       + '<div class="card audit-tbl">' + table(['游戏 / 工单', '提交方', '状态', '提交时间', '操作'], rows) + '</div>'
-      + '<div class="pg-desc" style="margin-top:12px;color:#86909c;font-size:11.5px">点击任意工单进入审核详情：五步进度、AI 预检、审批信息、时间线、材料明细与历史版本。沙盒试玩与圈画批注本期未覆盖。</div>';
+      + '<div class="pg-desc" style="margin-top:12px;color:#86909c;font-size:11.5px">点击任意工单进入审核详情：AI 预检、审批信息、时间线、材料明细与历史版本。沙盒试玩与圈画批注本期未覆盖。</div>';
   },
   drawer: function (id) {
     var a = AUDIT.filter(function (x) { return x.id === id; })[0];
-    var step = a.status === '待审核' ? 2 : 5;
-    var NAMES = ['填写并提交资料', '平台审核', '国家新闻出版署终审', '发放游戏版号', '发行上架'];
-    var steps = NAMES.map(function (nm, k) {
-      var idx = k + 1, cls = idx < step ? 'is-done' : idx === step ? 'is-on' : '';
-      return '<div class="a-step ' + cls + '"><span>' + (idx < step ? '✓' : idx) + '</span><b>' + nm + '</b></div>';
-    }).join('<i></i>');
 
     var body = '<dl class="kv">'
       + '<dt>工单号</dt><dd>' + a.id + '</dd>'
@@ -1035,8 +1041,6 @@ PAGES.audit = {
       + '<dt>审核时限</dt><dd>3 个工作日（' + a.sla + '）</dd>'
       + '</dl>'
 
-      + '<div class="sub-h">五步进度（对应状态机 4.5）</div>'
-      + '<div class="a-steps">' + steps + '</div>'
 
       + '<div class="sub-h">AI 预检（5 项）</div>'
       + '<table class="mini"><tr><th style="width:40%">检查项</th><th>结论与依据</th></tr>'
