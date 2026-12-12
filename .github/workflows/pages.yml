@@ -1,5 +1,8 @@
 name: Deploy site to GitHub Pages
 
+# 站点只有一个，因此由 main 统一发布：
+#   /            → 申报平台（本分支内容）
+#   /ops-demo/   → 后台 Demo（从 ops-demo 分支拉取，互不覆盖）
 on:
   push:
     branches: [main]
@@ -21,17 +24,34 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout (main)
         uses: actions/checkout@v4
+
+      # 后台 Demo 单独放在 ops-demo 分支；这里只取内容，不改变 main 的任何文件
+      - name: Checkout ops-demo branch
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: ops-demo
+          path: _opsdemo
 
       - name: Prepare site folder
         run: |
           mkdir -p _site
           cp index.html _site/
           cp .nojekyll _site/
-          cp README.md _site/
+          cp README.md _site/ || true
           if [ -d docs ]; then mkdir -p _site/docs && cp -r docs/. _site/docs/; fi
           if [ -d src ]; then mkdir -p _site/src && cp -r src/. _site/src/; fi
+          # 把后台 Demo 挂到 /ops-demo/ 子路径
+          if [ -f _opsdemo/index.html ]; then
+            mkdir -p _site/ops-demo
+            cp -r _opsdemo/. _site/ops-demo/
+            rm -rf _site/ops-demo/.git _site/ops-demo/.github
+            echo "ops-demo 已并入 /ops-demo/"
+          else
+            echo "::warning::ops-demo 分支未取到，跳过"
+          fi
           find _site -type f | head -20
           du -sh _site
 

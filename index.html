@@ -45,9 +45,7 @@ main{flex:1;padding:38px 0 56px}
 .tag.ops{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
 .tag.prd{background:#EAF2FD;color:#1D4ED8;border:1px solid #BFDBFE}
 .tag.demo{background:#ECFDF3;color:#067647;border:1px solid #A9E5C4}
-/* 三卡片：前两张并排，第三张整宽 */
-.grid .card:nth-child(3){grid-column:1 / -1}
-.grid .card:nth-child(3) .sub{max-width:760px}
+/* 四张卡片：2×2 排布 */
 .card h2{font-size:18.5px;color:#1F3864;line-height:1.45;margin-bottom:8px}
 .card .sub{font-size:13px;color:#667085;line-height:1.75;margin-bottom:16px;flex:1}
 .facts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
@@ -87,7 +85,7 @@ footer{border-top:1px solid #E4E9F2;padding:18px 32px;font-size:12px;color:#98A2
     <h1>AI 游戏审核平台 · 文档中心</h1>
     <p>本仓库集中存放 AI 游戏审核平台的各类需求文档与可交互原型，按产品线分目录管理。每个入口对应一份单文件 HTML，双击即可离线打开。</p>
     <div class="meta">
-      <span class="chip">3 份内容</span>
+      <span class="chip">4 份内容</span>
       <span class="chip">按目录分区</span>
       <span class="chip">单文件 / 可交互</span>
     </div>
@@ -143,6 +141,22 @@ footer{border-top:1px solid #E4E9F2;padding:18px 32px;font-size:12px;color:#98A2
       <span class="go">打开原型 <i>→</i></span>
     </a>
 
+    <a class="card" href="ops-demo/demo/index.html">
+      <span class="tag demo">后台 Demo · 原型</span>
+      <h2>华游AI游戏监管服务平台 · 后台 Demo</h2>
+      <div class="sub">
+        面向平台运营与审核人员的四个后台模块：开发者审核（含打款验证、多位置驳回）、
+        开发者列表（限制 / 解除）、AI 游戏审核（五步进度、AI 预检、5 大块提审材料）、
+        AI 游戏列表（封面、上下架）。两级分类导航，可收起。
+      </div>
+      <div class="facts">
+        <span class="fact">4 个模块</span>
+        <span class="fact">真实可交互</span>
+        <span class="fact">独立分支 ops-demo</span>
+      </div>
+      <span class="go">打开 Demo <i>→</i></span>
+    </a>
+
   </div>
 
   <div class="notes">
@@ -154,6 +168,7 @@ footer{border-top:1px solid #E4E9F2;padding:18px 32px;font-size:12px;color:#98A2
         <li><code>docs/filing/</code> — 申报页需求文档（PRD）</li>
         <li><code>docs/filing-demo/</code> — 申报页可交互原型（多文件，含 assets 素材）</li>
         <li>后续新增文档时，在 <code>docs/</code> 下按产品线建目录，并在本页加一张卡片即可</li>
+        <li><code>ops-demo/</code> — 后台 Demo（内容来自 <code>ops-demo</code> 分支）</li>
         <li><code>src/</code> — 源文件留存（不含素材，仅供追溯）</li>
       </ul>
     </div>
