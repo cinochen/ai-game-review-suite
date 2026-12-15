@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏爱好者交流创新平台 · 华游AI游戏监管服务平台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/guide.css?v=20261203a">
+</head>
+<body>
+
+  <!-- ============ 顶部服务条 ============ -->
+  <div class="top-utility">
+    <div class="container top-utility__inner">
+      <span class="top-utility__brand">游戏版号申请 · 公共服务入口</span>
+      <div class="top-utility__links">
+        <a href="#rules">帮助中心</a>
+        <span></span>
+        <a href="#rules">联系我们</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 站点头部 ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="华游AI游戏监管服务平台首页">
+        <img class="site-brand__mark" src="assets/logo-shield-license.svg?v=20261124e" alt="">
+        <span class="site-brand__text">
+          <strong>华游AI游戏监管服务平台</strong>
+          <small>游戏版号申请 · 内容合规审核</small>
+        </span>
+      </a>
+
+      <div class="site-header__actions">
+        <button class="header-login" type="button" data-open="modalLogin">
+          <i class="ri-login-box-line"></i><span>登录工作台</span>
+        </button>
+        <button class="hnav-toggle" id="hnavToggle" type="button" aria-label="打开菜单">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hnav-drawer container" id="hnavDrawer">
+    <a href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-gamepad-line"></i>游戏</a>
+    <a href="index.html"><i class="ri-shield-check-line"></i>AI游戏创作审核中心</a>
+    <a href="#" data-open="modalLogin"><i class="ri-login-box-line"></i>登录工作台</a>
+  </div>
+
+  <!-- ============ Hero 首屏 ============ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-track">
+        <div class="hero-bg-unit"></div>
+        <div class="hero-bg-unit"></div>
+        <div class="hero-bg-unit"></div>
+        <div class="hero-bg-unit"></div>
+      </div>
+    </div>
+    <div class="hero-mask" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <h1 class="hero-title">
+        <span class="grad">游戏爱好者</span>交流创新平台
+      </h1>
+
+      <p class="hero-sub">创作者通过内置 AI-Agent 创作并提交游戏，政企审核端自动预审 + 人工复核，全流程留痕可追溯；终审通过后自动同步至 C 端发行平台。</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-open="modalLogin"><i class="ri-login-box-line"></i>登录工作台</button>
+      </div>
+
+      <div class="hero-note">
+        <span><i class="ri-checkbox-circle-line"></i>AI 内容强制标识</span>
+        <span><i class="ri-shield-check-line"></i>先审后发</span>
+        <span><i class="ri-links-line"></i>全链路存证</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 服务流程 ============ -->
+  <section class="flow-section" id="flow">
+    <div class="container">
+      <div class="flow-head">
+        <span class="flow-bar" aria-hidden="true"></span>
+        <div>
+          <h2 class="flow-title">服务流程</h2>
+          <p class="flow-desc">从创作者认证到版号发放，全流程在线办理、节点可追溯。</p>
+        </div>
+        <span class="flow-meta">5 STEPS · ONLINE</span>
+      </div>
+
+      <div class="flow-grid">
+        <article class="flow-card">
+          <span class="flow-icon"><i class="ri-shield-check-line"></i></span>
+          <div class="flow-body">
+            <strong><em>1.</em>认证创作者身份</strong>
+            <span>完成主体实名与资质认证</span>
+          </div>
+          <i class="ri-arrow-right-s-line flow-arrow" aria-hidden="true"></i>
+        </article>
+
+        <article class="flow-card">
+          <span class="flow-icon"><i class="ri-upload-cloud-2-line"></i></span>
+          <div class="flow-body">
+            <strong><em>2.</em>提交游戏资料审核</strong>
+            <span>上传游戏包与合规材料</span>
+          </div>
+          <i class="ri-arrow-right-s-line flow-arrow" aria-hidden="true"></i>
+        </article>
+
+        <article class="flow-card">
+          <span class="flow-icon"><i class="ri-file-search-line"></i></span>
+          <div class="flow-body">
+            <strong><em>3.</em>平台审核</strong>
+            <span>机器预检 + 人工复核</span>
+          </div>
+          <i class="ri-arrow-right-s-line flow-arrow" aria-hidden="true"></i>
+        </article>
+
+        <article class="flow-card">
+          <span class="flow-icon"><i class="ri-building-2-line"></i></span>
+          <div class="flow-body">
+            <strong><em>4.</em>国家新闻出版署审核</strong>
+            <span>主管部门复核与备案</span>
+          </div>
+          <i class="ri-arrow-right-s-line flow-arrow" aria-hidden="true"></i>
+        </article>
+
+        <article class="flow-card">
+          <span class="flow-icon"><i class="ri-award-line"></i></span>
+          <div class="flow-body">
+            <strong><em>5.</em>发放游戏版号</strong>
+            <span>公示结果并发放版号</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 游戏申报指南 ============ -->
+  <section class="guide-section" id="guide">
+    <div class="container">
+      <div class="guide-head">
+        <span class="guide-bar" aria-hidden="true"></span>
+        <div>
+          <h2 class="guide-title">游戏申报指南</h2>
+          <p class="guide-desc">游戏政策新闻与行业动态，信息来源于国家新闻出版署。</p>
+        </div>
+      </div>
+
+      <div class="guide-links">
+        <a class="guide-link" href="#" data-toast="演示环境：申报材料清单页面待接入">
+          <i class="ri-file-list-3-line" aria-hidden="true"></i>
+          <span><b>申报材料清单</b><small>主体、版权、自检材料</small></span>
+          <i class="ri-arrow-right-s-line arrow" aria-hidden="true"></i>
+        </a>
+        <a class="guide-link" href="#" data-toast="演示环境：版号申请流程页面待接入">
+          <i class="ri-route-line" aria-hidden="true"></i>
+          <span><b>版号申请流程</b><small>从受理到版号发放</small></span>
+          <i class="ri-arrow-right-s-line arrow" aria-hidden="true"></i>
+        </a>
+        <a class="guide-link" href="#" data-toast="演示环境：内容自检要点页面待接入">
+          <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
+          <span><b>内容自检要点</b><small>敏感词、版权与适龄提示</small></span>
+          <i class="ri-arrow-right-s-line arrow" aria-hidden="true"></i>
+        </a>
+        <a class="guide-link" href="#" data-toast="演示环境：常见退件问题页面待接入">
+          <i class="ri-question-answer-line" aria-hidden="true"></i>
+          <span><b>常见退件问题</b><small>材料补正与驳回应对</small></span>
+          <i class="ri-arrow-right-s-line arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="guide-news">
+        <article class="news-panel">
+          <div class="news-head">
+            <div class="news-heading"><i class="ri-megaphone-line" aria-hidden="true"></i><h3>游戏政策新闻</h3></div>
+            <a class="news-more" href="#" data-toast="演示环境：政策新闻列表页待接入">更多 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+          </div>
+          <ul class="news-list">
+            <li><a class="news-link" href="#" data-toast="演示环境：政策原文待接入"><span class="news-tag">政策</span><span class="news-title">《网络游戏管理办法》配套要求解读</span><span class="news-date">2026-11-18</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：政策原文待接入"><span class="news-tag">政策</span><span class="news-title">国家新闻出版署关于 AI 生成内容标识的通知</span><span class="news-date">2026-11-12</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：政策原文待接入"><span class="news-tag">通知</span><span class="news-title">2026 年度游戏出版申报工作安排</span><span class="news-date">2026-11-05</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：公示原文待接入"><span class="news-tag">公示</span><span class="news-title">2026 年 10 月游戏版号审批结果公示</span><span class="news-date">2026-10-30</span></a></li>
+          </ul>
+          <div class="news-foot"><span>来源：国家新闻出版署</span><span>演示数据</span></div>
+        </article>
+
+        <article class="news-panel">
+          <div class="news-head">
+            <div class="news-heading"><i class="ri-line-chart-line" aria-hidden="true"></i><h3>游戏行业动态</h3></div>
+            <a class="news-more" href="#" data-toast="演示环境：行业动态列表页待接入">更多 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+          </div>
+          <ul class="news-list">
+            <li><a class="news-link" href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-tag">动态</span><span class="news-title">AI 游戏开发者数量保持增长</span><span class="news-date">2026-11-16</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-tag">技术</span><span class="news-title">多模态生成技术在游戏研发中的应用</span><span class="news-date">2026-11-09</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-tag">实践</span><span class="news-title">中小团队版号申报合规实践</span><span class="news-date">2026-11-02</span></a></li>
+            <li><a class="news-link" href="#" data-toast="演示环境：行业动态原文待接入"><span class="news-tag">趋势</span><span class="news-title">游戏出海与内容合规趋势观察</span><span class="news-date">2026-10-26</span></a></li>
+          </ul>
+          <div class="news-foot"><span>来源：国家新闻出版署</span><span>演示数据</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ============ 精选开发者游戏 ============ -->
+    <section class="dev-games-section" id="developer-games">
+      <div class="container">
+        <div class="dev-games-head">
+          <span class="dev-games-bar" aria-hidden="true"></span>
+          <div>
+            <h2 class="dev-games-title">精选开发者游戏</h2>
+            <p class="dev-games-desc">来自平台开发者的 AI 游戏作品，均已完成内容审核与合规校验。</p>
+          </div>
+          <a class="dev-games-more" href="../aigc-game-platform/aigc-game-platform/toc.html">查看全部作品 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="dev-games-grid">
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/1.webp" alt="星际守卫 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>16+</span>
+              <span class="thumb-badge"><i class="ri-crosshair-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">星际守卫</h3>
+              <div class="work-meta">已有 12,480 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/2.webp" alt="像素方块塔防 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>9+</span>
+              <span class="thumb-badge"><i class="ri-shape-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">像素方块塔防</h3>
+              <div class="work-meta">已有 8,932 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/3.webp" alt="云端跳跳乐 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>6+</span>
+              <span class="thumb-badge"><i class="ri-flashlight-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">云端跳跳乐</h3>
+              <div class="work-meta">已有 21,306 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/4.webp" alt="机甲改装工坊 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>12+</span>
+              <span class="thumb-badge"><i class="ri-skull-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">机甲改装工坊</h3>
+              <div class="work-meta">已有 8,932 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/5.webp" alt="赛博消消乐 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>9+</span>
+              <span class="thumb-badge"><i class="ri-stack-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">赛博消消乐</h3>
+              <div class="work-meta">已有 21,306 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/6.webp" alt="银河矿工行动 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>12+</span>
+              <span class="thumb-badge"><i class="ri-planet-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">银河矿工行动</h3>
+              <div class="work-meta">已有 8,932 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/7.webp" alt="云境萌芽 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>8+</span>
+              <span class="thumb-badge"><i class="ri-leaf-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">云境萌芽</h3>
+              <div class="work-meta">已有 6,420 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb">
+              <img class="work-cover" src="assets/8.webp" alt="空轨信号 游戏封面" loading="lazy" decoding="async">
+              <span class="work-age"><i class="ri-shield-check-line"></i>16+</span>
+              <span class="thumb-badge"><i class="ri-ghost-line"></i></span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-name">空轨信号</h3>
+              <div class="work-meta">已有 15,880 人玩过</div>
+              <a class="work-play" href="../aigc-game-platform/aigc-game-platform/toc.html"><i class="ri-play-line"></i>开始游戏</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="hfooter" id="rules">
+    <div class="container">
+      <div class="hfooter-links">
+        <a href="#rules"><i class="ri-file-text-line"></i>用户协议</a>
+        <a href="#rules"><i class="ri-eye-line"></i>隐私政策</a>
+        <a href="#rules"><i class="ri-user-3-line"></i>未成年人保护指引</a>
+        <a href="#rules"><i class="ri-shield-check-line"></i>审核规则</a>
+        <a href="#rules"><i class="ri-information-line"></i>备案信息</a>
+      </div>
+      <p class="hfooter-copy"><i class="ri-copyright-line"></i> © 2026 华游AI游戏监管服务平台 · 本平台为 AIGC 内容合规监管示范系统 · 接入单位：XX 市数字内容管理局 · 沪 ICP 备 2026000000 号</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js?v=20261215d"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================
+       上传送审流程演示：上传游戏包 → 逐环节推进审核（循环播放）
+       ========================================================= */
+    (function uploadReviewDemo() {
+      var drop = document.getElementById('upDrop');
+      var meta = document.getElementById('upMeta');
+      var bar = document.getElementById('upBar');
+      var submit = document.getElementById('upSubmit');
+      var upStatus = document.getElementById('uploadStatus');
+      var rvStatus = document.getElementById('reviewStatus');
+      var steps = Array.prototype.slice.call(document.querySelectorAll('#rvSteps .rv-step'));
+      if (!drop || !submit || !steps.length) return;
+
+      var timers = [];
+      var uploadTick = null;
+      var running = false;
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        if (uploadTick) { clearInterval(uploadTick); uploadTick = null; }
+      }
+
+      function wait(ms) {
+        return new Promise(function (resolve) {
+          timers.push(setTimeout(resolve, ms));
+        });
+      }
+
+      function setUpStatus(text, state) {
+        if (!upStatus) return;
+        upStatus.textContent = text;
+        upStatus.className = 'sim-status' + (state ? ' ' + state : '');
+      }
+
+      function setRvStatus(text, state) {
+        if (!rvStatus) return;
+        rvStatus.textContent = text;
+        rvStatus.className = 'sim-status' + (state ? ' ' + state : '');
+      }
+
+      function setStep(step, state, text) {
+        step.className = 'rv-step' + (state ? ' ' + state : '');
+        var tag = step.querySelector('.rv-tag');
+        if (tag) tag.textContent = text;
+      }
+
+      function reset() {
+        clearTimers();
+        drop.classList.remove('filled');
+        meta.textContent = '未选择文件';
+        bar.style.width = '0';
+        submit.innerHTML = '<i class="ri-upload-line"></i>提交审核';
+        setUpStatus('待提交');
+        setRvStatus('待受理');
+        steps.forEach(function (step) { setStep(step, '', '等待中'); });
+      }
+
+      function upload() {
+        return new Promise(function (resolve) {
+          drop.classList.add('filled');
+          meta.textContent = 'xingji-shouwei_v1.2.0.zip · 428 MB';
+          setUpStatus('上传中', 'run');
+
+          var pct = 0;
+          uploadTick = setInterval(function () {
+            pct = Math.min(100, pct + 8 + Math.round(Math.random() * 12));
+            bar.style.width = pct + '%';
+            if (pct >= 100) {
+              clearInterval(uploadTick);
+              uploadTick = null;
+              setUpStatus('上传成功', 'on');
+              resolve();
+            }
+          }, 180);
+        });
+      }
+
+      function review() {
+        return new Promise(function (resolve) {
+          var i = 0;
+
+          function next() {
+            if (!running) return resolve();
+            if (i >= steps.length) {
+              setRvStatus('审核通过', 'on');
+              setUpStatus('已送审', 'on');
+              submit.innerHTML = '<i class="ri-check-line"></i>审核通过';
+              return resolve();
+            }
+
+            var step = steps[i];
+            setStep(step, 'run', '进行中');
+            setRvStatus(i === 0 ? '机器预检中' : '审核中', 'run');
+            submit.innerHTML = '<i class="ri-loader-4-line"></i>审核中…';
+
+            wait(i === 0 ? 1400 : 1800).then(function () {
+              if (!running) return resolve();
+              setStep(step, 'done', '已通过');
+              i++;
+              next();
+            });
+          }
+
+          next();
+        });
+      }
+
+      function cycle() {
+        reset();
+        running = true;
+        submit.innerHTML = '<i class="ri-loader-4-line"></i>上传中…';
+        upload()
+          .then(function () { return wait(400); })
+          .then(function () { return review(); })
+          .then(function () { return wait(2600); })
+          .then(function () {
+            if (!running) return;
+            cycle();
+          });
+      }
+
+      submit.addEventListener('click', function () {
+        running = false;
+        clearTimers();
+        cycle();
+      });
+
+      cycle();
+    })();
+
+    /* 移动端抽屉菜单 */
+    (function nav() {
+      var toggle = document.getElementById('hnavToggle');
+      var drawer = document.getElementById('hnavDrawer');
+      if (!toggle || !drawer) return;
+
+      var ICON_OPEN = '<i class="ri-menu-line"></i>';
+      var ICON_CLOSE = '<i class="ri-close-line"></i>';
+
+      toggle.addEventListener('click', function () {
+        var open = drawer.classList.toggle('open');
+        toggle.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
+        toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      });
+
+      drawer.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          drawer.classList.remove('open');
+          toggle.innerHTML = ICON_OPEN;
+          toggle.setAttribute('aria-label', '打开菜单');
+        }
+      });
+    })();
+  })();
+  </script>
+</body>
+</html>

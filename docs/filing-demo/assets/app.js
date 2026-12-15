@@ -347,10 +347,7 @@
             '</div>' +
             '<div class="help" id="loginCodeHelp">验证码 5 分钟内有效，请勿转发给他人。</div>' +
           '</div>' +
-          '<div class="row-between" style="margin-top:-4px">' +
-            '<label class="check"><input type="checkbox" id="loginKeep" checked><span>7 天内免登录</span></label>' +
-            '<button class="tiny dim" type="button" data-toast="演示环境：请通过身份认证预留手机号接收验证码" data-toast-type="warn">手机号已停用？</button>' +
-          '</div>' +
+          '<label class="check" style="margin-top:-4px"><input type="checkbox" id="loginKeep" checked><span>7 天内免登录</span></label>' +
           '<button class="btn btn-primary btn-lg btn-block" type="submit">登录并进入工作台</button>' +
         '</div>' +
       '</form>' +
