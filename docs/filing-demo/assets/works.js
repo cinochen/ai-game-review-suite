@@ -69,6 +69,22 @@
     if (crumb) crumb.textContent = approved ? '认证审核通过' : '认证审核中';
   }
 
+  /* 提交时间：始终显示当前浏览当天的日期时间（演示用，不写死） */
+  function formatSubmitTime(d) {
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function stampSubmitTime() {
+    var now = formatSubmitTime(new Date());
+    document.querySelectorAll('[data-submit-time]').forEach(function (el) {
+      el.textContent = now;
+    });
+  }
+
+  stampSubmitTime();
+
   function startPendingSequence() {
     var cta = document.getElementById('pendingCta');
     if (!cta) return;
@@ -105,12 +121,11 @@
       meta: "AI 动态剧情 · v1.2.0 · 提交于 2026-10-28 14:20 · 星野工作室 · 陈亦然",
       intro: "以「记忆修复」为线索的中式悬疑解谜单机，剧情由 AI 动态生成。",
       cover: "assets/2.webp", shots: ["assets/2.webp","assets/5.webp","assets/6.webp","assets/8.webp"], enName: "Fog Hidden Chang'an", tags: ["解谜","剧情"], age: "12+",
-      steps: [["done","填写并提交资料"],["on","平台审核"],["todo","国家新闻出版署终审"],["todo","发放游戏版号"],["todo","发行上架"]],
+      steps: [["done","填写并提交资料"],["on","平台审核"],["todo","发行上架"]],
       timeline: [
         {s:"done", t:"提交审核", d:"2026-10-28 14:20 · 陈亦然（创作者）"},
         {s:"done", t:"平台预检：预警", d:"2026-10-28 14:23 · 系统（MiniMax M3.1 Flash）· 耗时 3 分 12 秒", p:"命中 2 项预警：① 剧情文本疑似暴力描写 3 处 ② 未成年时长提醒弹窗在第 2 关被跳过"},
-        {s:"done", t:"平台初审通过", d:"2026-10-29 10:05 · 审核员 SH-0213（初审）", p:"剧情文本已核实为文学化描述，不构成违规；请复审重点核查防沉迷机制与 AI 动态剧情提示。"},
-        {s:"on", t:"平台复审中", d:"2026-10-30 09:00 · 审核员 SH-0417（复审）· 处理时限剩余 1 天 6 小时"}
+        {s:"on", t:"平台审核中", d:"2026-10-29 10:05 起 · 审核员 SH-0417（复审）· 处理时限剩余 1 天 6 小时", p:"剧情文本已核实为文学化描述，不构成违规；请复审重点核查防沉迷机制与 AI 动态剧情提示。"}
       ],
       warnings: [
         {tag:"文本安全", title:"疑似暴力描写 3 处", text:"第 4 章分支「血流成河」等表述，需人工复核判断是否为文学化描写。"},
@@ -124,8 +139,7 @@
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","37 轮 · 完整提示词工程记录已上传"],["AI 生成内容占比","62%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","通过 · 已附 AI 生成内容声明"]]},
         {t:"游戏程序包与在线试玩", items:[["提交版本","v1.2.0"],["安装包大小","1.8 GB"],["在线试玩","已开启 · 审核员可直接内嵌试玩"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0311"],["其他材料","AI 生成内容声明 · 素材授权说明"]]},
-        {t:"审核配套测试物料", items:[["未成年人测试账号","2 组 · 已提供"],["时长限制验证","通过"],["付费拦截验证","不适用（无内购）"]]},
-        {t:"合规承诺书", items:[["签署状态","已电子签署"],["签署时间","2026-10-28 14:12"]]}
+        {t:"审核配套测试物料", items:[["未成年人测试账号","acct_u12_a / Pass@2026a\nacct_u12_b / Pass@2026b"],["时长限制验证","通过"],["付费拦截验证","不适用（无内购）"]]},
       ],
       contact: [["当前处理人","审核员 SH-0417（复审）"],["处理时限","剩余 1 天 6 小时"],["结果推送","审核结论将原路推送至本页"]]
     },
@@ -136,29 +150,22 @@
       meta: "固定内容 · v2.0.1 · 提交于 2026-10-09 09:12 · 星野工作室 · 陈亦然",
       intro: "像素风农场经营与种植养成手游，主打轻度休闲与离线经营。",
       cover: "assets/1.webp", shots: ["assets/1.webp","assets/7.webp","assets/3.webp","assets/5.webp"], enName: "Pixel Farm Story", tags: ["模拟经营"], age: "6+",
-      steps: [["done","填写并提交资料"],["done","平台审核"],["done","国家新闻出版署终审"],["done","发放游戏版号"],["done","发行上架"]],
+      steps: [["done","填写并提交资料"],["done","平台审核"],["done","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-10-09 09:12 · 陈亦然（创作者）"},
         {s:"done", t:"平台预审通过", d:"2026-10-09 09:15 · 系统（MiniMax M3.1 Flash）· 耗时 2 分 41 秒", p:"未命中内容安全与版权相似度预警。"},
-        {s:"done", t:"平台审核通过", d:"2026-10-10 14:32 · 审核员 SH-0213（初审）"},
-        {s:"done", t:"国家新闻出版署终审通过", d:"2026-10-14 10:20 · 国家新闻出版署", p:"内购点位与广告位均已核验合规，防沉迷提示展示正常。"},
-        {s:"done", t:"发放游戏版号并上架", d:"2026-10-15 09:10 · 版号 ISBN 978-7-XXXX-XXXX-X", p:"已同步至 C 端发行平台完成上架。"}
+        {s:"done", t:"平台审核通过", d:"2026-10-10 14:32 · 审核员 SH-0213", p:"内购点位与广告位均已核验合规，防沉迷提示展示正常。"}
       ],
       warnings: null,
-      authority: {
-        label:"已通过", badge:"is-green", receipt:"国新出审〔2026〕0311 号", accepted:"2026-10-12 10:05", deadline:"已办结", stage:"已发放游戏版号",
-        flow:[{t:"省级出版主管部门受理", d:"2026-10-12 10:05 · 上海市新闻出版局"},{t:"转报国家新闻出版署", d:"2026-10-13 09:40 · 省级初审通过"},{t:"国家新闻出版署终审通过", d:"2026-10-14 10:20 · 编号 国新出审〔2026〕0311 号"}],
-        isbn:{label:"已发放", badge:"is-green", rows:[["版号","978-7-XXXX-XXXX"],["发放机构","国家新闻出版署"],["受理编号","国新出审〔2026〕0311 号"],["发放时间","2026-10-15 09:10"]], note:"版号已发放并完成备案，作品已同步上架发行。"}
-      },
+      authority: null,
       reject: null,
-      history: [["v1.9.0","2026-09-18 15:30","已驳回","is-red","付费校验逻辑异常"],["v2.0.0","2026-10-02 10:10","复审中","is-blue","补充未成年人测试账号"],["v2.0.1","2026-10-09 09:12","已通过","is-green","已按驳回意见修订并上架"]],
+      history: [["v1.9.0","2026-09-18 15:30","已驳回","is-red","付费校验逻辑异常"],["v2.0.0","2026-10-02 10:10","审核中","is-blue","补充未成年人测试账号"],["v2.0.1","2026-10-09 09:12","已通过","is-green","已按驳回意见修订并通过审核"]],
       materials: [
         {t:"游戏基础信息", items:[["游戏分类","模拟经营"],["适龄分级","6+"],["内容要素","包含付费 / 内购 · 包含广告 · 包含排行榜"],["一句话简介","像素风农场经营与种植养成手游"]]},
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","12 轮 · 提示词记录完整"],["AI 生成内容占比","21%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","通过"]]},
         {t:"游戏程序包与在线试玩", items:[["提交版本","v2.0.1"],["安装包大小","620 MB"],["在线试玩","已开启"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0192"],["版号 / 备案","京ICP备 2026-1183 号"]]},
-        {t:"审核配套测试物料", items:[["未成年人测试账号","1 组 · 已提供"],["时长限制验证","通过"],["付费拦截验证","通过 · 8 岁账号不可付费"]]},
-        {t:"合规承诺书", items:[["签署状态","已电子签署"],["签署时间","2026-10-09 09:05"]]}
+        {t:"审核配套测试物料", items:[["未成年人测试账号","acct_u8_01 / Pass@2026c"],["时长限制验证","通过"],["付费拦截验证","通过 · 8 岁账号不可付费"]]},
       ],
       contact: [["当前处理人","已结单 · 审核员 SH-0102（终审）"],["处理时限","已结单"],["结果推送","已上架 C 端发行平台"]]
     },
@@ -169,27 +176,23 @@
       meta: "玩家自由输入 · v0.9.0 · 提交于 2026-09-22 16:45 · 星野工作室 · 陈亦然",
       intro: "深海科幻解谜冒险，支持玩家自由输入并生成分支剧情。",
       cover: "assets/8.webp", shots: ["assets/8.webp","assets/4.webp","assets/3.webp","assets/6.webp"], enName: "Deep Sea Beacon", tags: ["冒险","解谜"], age: "16+",
-      steps: [["done","填写并提交资料"],["done","平台审核"],["bad","国家新闻出版署终审"],["todo","发放游戏版号"],["todo","发行上架"]],
+      steps: [["done","填写并提交资料"],["done","平台审核"],["bad","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-09-22 16:45 · 陈亦然（创作者）"},
         {s:"done", t:"平台预审：预警", d:"2026-09-22 16:48 · 系统（MiniMax M3.1 Flash）· 耗时 3 分 05 秒", p:"命中 3 项预警：① 血腥描写 3 处 ② 未提供未成年人测试账号 ③ Agent 日志缺失 1 轮"},
-        {s:"done", t:"平台审核通过", d:"2026-09-26 09:20 · 审核员 SH-0213（初审）", p:"平台侧已整改完毕，转报国家新闻出版署终审。"},
-        {s:"bad", t:"国家新闻出版署终审驳回", d:"2026-10-08 15:30 · 国家新闻出版署", p:"存在 3 项不达标内容，请按下方驳回意见修订后重新提审。"}
+        {s:"done", t:"平台审核通过", d:"2026-09-26 09:20 · 审核员 SH-0213（初审）", p:"平台侧已整改完毕，进入发行上架环节。"},
+        {s:"bad", t:"平台复核驳回", d:"2026-10-08 15:30 · 审核员 SH-0213", p:"存在 3 项不达标内容，请按下方驳回意见修订后重新提审。"}
       ],
       warnings: null,
-      authority: {
-        label:"已驳回", badge:"is-red", receipt:"国新出审〔2026〕0288 号", accepted:"2026-09-26 09:20", deadline:"已办结（驳回）", stage:"终审驳回",
-        flow:[{t:"省级出版主管部门受理", d:"2026-09-26 09:20 · 上海市新闻出版局"},{t:"转报国家新闻出版署", d:"2026-09-29 14:00 · 省级初审通过"},{t:"国家新闻出版署终审驳回", d:"2026-10-08 15:30 · 退回整改"}],
-        isbn:null
-      },
+      authority: null,
       reject: {
         count:"不达标 3 项",
         items:[
-          {tag:"内容违规", group:"游戏基础信息", title:"第 2 章存在血腥描写", text:"涉及 3 处角色受击动画，命中敏感词「鲜血 / 残肢」，请修改或提供说明"},
-          {tag:"防沉迷失效", group:"审核配套测试物料", title:"未提供未成年人测试账号", text:"无法验证时长限制与付费拦截，请补充测试账号说明"},
-          {tag:"AI 溯源不全", group:"AI 生成溯源与版权材料", title:"Agent 日志缺失第 2 轮会话", text:"请补充完整提示词工程记录或说明缺失原因"}
+          {tag:"内容违规", group:"游戏基础信息", title:"内容要素未申报玩家 UGC 自由输入", text:"「内容要素」标注为包含聊天功能与玩家 UGC 自由输入，但未提交 UGC 内容审核机制与侵权处置说明；另「适龄分级」16+ 与自由输入的不确定性不匹配，请补充说明或调整分级"},
+          {tag:"防沉迷失效", group:"审核配套测试物料", title:"「未成年人测试账号」未提供，两项验证无法进行", text:"「未成年人测试账号」为「未提供 · 不达标」，导致「时长限制验证」与「付费拦截验证」均无法执行，请补充至少 1 组未成年账号及密码后重新提交"},
+          {tag:"AI 溯源不全", group:"AI 生成溯源与版权材料", title:"「Agent 会话」第 2 轮日志缺失，溯源完整性不通过", text:"「Agent 会话」字段记录 26 轮，其中第 2 轮会话日志缺失；「溯源完整性」判定为不通过，请补充完整提示词工程记录后重新提交"}
         ],
-        note:"以上为出版主管部门终审意见，整改后需重新走平台审核 → 署终审流程。"
+        note:"以上为平台复核意见，整改后需重新提交平台审核。"
       },
       history: [["v0.9.0","2026-09-22 16:45","已驳回","is-red","3 项不达标待整改"]],
       materials: [
@@ -198,29 +201,24 @@
         {t:"游戏程序包与在线试玩", items:[["提交版本","v0.9.0"],["安装包大小","2.4 GB"],["在线试玩","已开启"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0198"],["UGC 治理","已提交侵权投诉处理预案"]]},
         {t:"审核配套测试物料", items:[["未成年人测试账号","未提供 · 不达标"],["时长限制验证","未验证"],["付费拦截验证","未验证"]]},
-        {t:"合规承诺书", items:[["签署状态","已电子签署"],["签署时间","2026-09-22 16:40"]]}
       ],
       contact: [["当前处理人","已结单 · 审核员 SH-0213（初审）"],["处理时限","已结单"],["结果推送","驳回意见已原路推送至本页"]]
     },
 
     "灵植培育日记": {
-      status: "国家新闻出版署审核中", badge: "is-blue",
+      status: "平台审核中", badge: "is-blue",
       ticket: "AIGC-2026-11-04906",
       meta: "固定内容 · v1.4.2 · 提交于 2026-11-02 11:08 · 星野工作室 · 陈亦然",
       intro: "面向青少年的植物种植科普与经营小游戏。",
       cover: "assets/7.webp", shots: ["assets/7.webp","assets/1.webp","assets/3.webp","assets/5.webp"], enName: "Spirit Plant Diary", tags: ["模拟经营","教育"], age: "6+",
-      steps: [["done","填写并提交资料"],["done","平台审核"],["on","国家新闻出版署终审"],["todo","发放游戏版号"],["todo","发行上架"]],
+      steps: [["done","填写并提交资料"],["done","平台审核"],["on","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-11-02 11:08 · 陈亦然（创作者）"},
-        {s:"done", t:"平台审核通过", d:"2026-11-02 11:09 · 系统（MiniMax M3.1 Flash）· 耗时 4 分 12 秒", p:"内容安全、版权相似度与 AI 溯源完整性均通过。"},
-        {s:"on", t:"国家新闻出版署审核中", d:"2026-11-05 10:20 · 已转报国家新闻出版署 · 预计 60 个工作日内出结论"}
+        {s:"done", t:"平台预审通过", d:"2026-11-02 11:09 · 系统（MiniMax M3.1 Flash）· 耗时 4 分 12 秒", p:"内容安全、版权相似度与 AI 溯源完整性均通过。"},
+        {s:"on", t:"平台审核中", d:"2026-11-02 11:10 起 · 审核员 SH-0213 人工复核中 · 预计 2 个工作日内出结论"}
       ],
       warnings: null,
-      authority: {
-        label:"审核中", badge:"is-amber", receipt:"国新出审〔2026〕1174 号", accepted:"2026-11-05 10:20", deadline:"受理后 60 个工作日", stage:"国家新闻出版署终审中",
-        flow:[{t:"省级出版主管部门受理", d:"2026-11-05 10:20 · 上海市新闻出版局"},{t:"转报国家新闻出版署", d:"2026-11-06 09:15 · 省级初审通过"},{t:"国家新闻出版署终审", d:"2026-11-06 09:15 起 · 预计 60 个工作日"}],
-        isbn:null
-      },
+      authority: null,
       reject: null,
       history: [["v1.4.2","2026-11-02 11:08","预审中","is-blue","本次提审版本"]],
       materials: [
@@ -228,42 +226,34 @@
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","9 轮 · 提示词记录完整"],["AI 生成内容占比","18%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","预审核查中"]]},
         {t:"游戏程序包与在线试玩", items:[["提交版本","v1.4.2"],["安装包大小","410 MB"],["在线试玩","已开启"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0402"],["其他材料","科普素材授权说明已提交"]]},
-        {t:"审核配套测试物料", items:[["未成年人测试账号","1 组 · 已提供"],["时长限制验证","预审核查中"],["付费拦截验证","不适用（无内购）"]]},
-        {t:"合规承诺书", items:[["签署状态","已电子签署"],["签署时间","2026-11-02 11:06"]]}
+        {t:"审核配套测试物料", items:[["未成年人测试账号","acct_u6_01 / Pass@2026d"],["时长限制验证","预审核查中"],["付费拦截验证","不适用（无内购）"]]},
       ],
       contact: [["当前处理人","国家新闻出版署（终审）"],["处理时限","受理后 60 个工作日"],["结果推送","终审结论将在本页更新"]]
     },
 
     "风起洛阳": {
-      status: "版号发放中", badge: "is-blue",
+      status: "已通过", badge: "is-green",
       ticket: "AIGC-2026-10-02058",
       meta: "固定内容 · v1.0.0 · 提交于 2026-10-20 10:15 · 星野工作室 · 陈亦然",
-      intro: "以洛阳古都为背景的剧情解谜游戏，已通过内容审核，等待版号发放。",
+      intro: "以洛阳古都为背景的剧情解谜游戏，已通过平台审核。",
       cover: "assets/4.webp", shots: ["assets/4.webp","assets/2.webp","assets/8.webp","assets/6.webp"], enName: "Wind Rises in Luoyang", tags: ["剧情","解谜"], age: "12+",
-      steps: [["done","填写并提交资料"],["done","平台审核"],["done","国家新闻出版署终审"],["on","发放游戏版号"],["todo","发行上架"]],
+      steps: [["done","填写并提交资料"],["done","平台审核"],["done","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-10-20 10:15 · 陈亦然（创作者）"},
-        {s:"done", t:"平台审核通过", d:"2026-10-23 14:02 · 审核员 SH-0417", p:"内容安全与 AI 溯源均通过，转报国家新闻出版署。"},
-        {s:"done", t:"国家新闻出版署终审通过", d:"2026-11-12 16:00 · 编号 国新出审〔2026〕0426 号"},
-        {s:"on", t:"版号发放中", d:"2026-11-12 16:00 起 · 出版主管部门编号与备案 · 预计 5 个工作日"}
+        {s:"done", t:"平台审核通过", d:"2026-10-23 14:02 · 审核员 SH-0417", p:"内容安全与 AI 溯源均通过，内购与广告位核验合规。"}
       ],
       warnings: null,
-      authority: {
-        label:"已通过", badge:"is-green", receipt:"国新出审〔2026〕0426 号", accepted:"2026-10-26 09:30", deadline:"已办结", stage:"终审通过，版号待发放",
-        flow:[{t:"省级出版主管部门受理", d:"2026-10-26 09:30 · 上海市新闻出版局"},{t:"转报国家新闻出版署", d:"2026-10-28 11:10 · 省级初审通过"},{t:"国家新闻出版署终审通过", d:"2026-11-12 16:00 · 编号 国新出审〔2026〕0426 号"}],
-        isbn:{label:"发放中", badge:"is-amber", rows:[["版号","待发放（发放完成后显示）"],["发放机构","国家新闻出版署"],["受理编号","国新出审〔2026〕0426 号"],["预计完成","预计 5 个工作日内完成发放"]], note:"终审已通过，出版主管部门正在编号与备案；版号发放完成后才会出现在作品列表的「游戏版号」列。"}
-      },
+      authority: null,
       reject: null,
-      history: [["v1.0.0","2026-10-20 10:15","版号发放中","is-blue","等待版号发放后上架"]],
+      history: [["v1.0.0","2026-10-20 10:15","已通过","is-green","通过平台审核"]],
       materials: [
         {t:"游戏基础信息", items:[["游戏分类","剧情 / 解谜"],["适龄分级","12+"],["内容要素","无付费 · 无广告"],["一句话简介","以洛阳古都为背景的剧情解谜游戏"]]},
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","12 轮 · 提示词记录完整"],["AI 生成内容占比","22%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","通过"]]},
         {t:"游戏程序包与在线试玩", items:[["提交版本","v1.0.0"],["安装包大小","1.2 GB"],["在线试玩","已开启"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0301"],["版号状态","发放中"]]},
-        {t:"审核配套测试物料", items:[["未成年人测试账号","1 组 · 已提供"],["时长限制验证","通过"],["付费拦截验证","不适用（无内购）"]]},
-        {t:"合规承诺书", items:[["签署状态","已电子签署"],["签署时间","2026-10-20 10:12"]]}
+        {t:"审核配套测试物料", items:[["未成年人测试账号","acct_u12_02 / Pass@2026e"],["时长限制验证","通过"],["付费拦截验证","不适用（无内购）"]]},
       ],
-      contact: [["当前处理人","国家新闻出版署（版号发放）"],["处理时限","预计 5 个工作日"],["结果推送","版号发放结果将在本页更新"]]
+      contact: [["当前处理人","已结单 · 审核员 SH-0417"],["处理时限","已结单"],["结果推送","审核结论已推送至本页"]]
     }
   };
 
@@ -372,9 +362,6 @@
         return materialFigure(src, labels[index]);
       }).join('') + '</div>';
     }
-    if (title.indexOf('合规承诺书') > -1) {
-      return detailFileRow('合规承诺函_企业_陈亦然_已签署.pdf', '签字 / 盖章扫描件 · PDF');
-    }
     return '';
   }
 
@@ -407,7 +394,7 @@
     if (title.indexOf('版权与资质') > -1) {
       return [
         ['权利证明形式', '软件著作权登记证书'],
-        ['版号核发单', work.status === '已通过' || work.status === '版号发放中' ? '已上传 · 版号核发单.pdf' : '不适用（审核中）'],
+        ['版号核发单', work.status === '已通过' ? '已上传 · 版号核发单.pdf' : '不适用（审核中）'],
         ['小游戏备案号', '京小游备 2026-0512'],
         ['ICP 备案主体', '星野互娱（上海）科技有限公司'],
         ['第三方 IP 授权', '不涉及'],
@@ -417,15 +404,12 @@
     }
     if (title.indexOf('审核配套测试物料') > -1) {
       return [
-        ['成年人测试账号', '1 组 · 已提供'],
+        ['成年人测试账号', 'acct_adult_01 / Pass@2026z'],
         ['游戏内黑名单关键词', '赌博 / 血腥 / 诱导付费 / 政治敏感'],
         ['AI 生成触发路径', '第 2 章与 NPC「长安书生」对话 → 输入自定义对白 → 实时生成剧情'],
         ['游戏防沉迷系统功能设置说明', '已完成实名注册、时段时长控制、付费限制与游客模式配置。'],
         ['敏感场景指引', '已上传 · 敏感场景指引_v1.docx']
       ];
-    }
-    if (title.indexOf('合规承诺书') > -1) {
-      return [['承诺函版本', 'V2026.11'], ['签署方式', '电子签署'], ['回传文件', '已上传 · 合规承诺函_企业_陈亦然_已签署.pdf']];
     }
     return [];
   }
@@ -452,13 +436,10 @@
     var main = renderSteps(work.steps);
     var attach = {};
     if (work.authority) {
-      attach['国家新闻出版署终审'] = '<div class="w-tl-attach">' + renderAuthority(work.authority) + '</div>';
-      if (work.authority.isbn) {
-        attach['发放游戏版号'] = '<div class="w-tl-attach">' + renderIsbn(work.authority.isbn) + '</div>';
-      }
+      attach['平台复核'] = '<div class="w-tl-attach">' + renderAuthority(work.authority) + '</div>';
     }
     if (work.reject) {
-      attach['国家新闻出版署终审'] = '<div class="w-tl-attach">' + renderReject(work.reject) + '</div>';
+      attach['平台复核驳回'] = '<div class="w-tl-attach">' + renderReject(work.reject) + '</div>';
     }
     var merged = '<section class="w-card w-section">' + detailHead(no++, '审核进度', '最近更新 · ' + work.timeline[work.timeline.length - 1].d.split(' · ')[0]) + renderTimeline(work.timeline, work.warnings, attach);
     main += merged + '</section>';
@@ -541,28 +522,6 @@
     }
     renderPostAlert(work);
     if (editBtn) editBtn.hidden = !(work.status === '已通过' || work.status === '已驳回');
-    var isbnEl = document.getElementById('detailIsbn');
-    if (isbnEl) {
-      if (work.isbn) {
-        var rows = work.isbn.rows || [];
-        var pick = function (key) {
-          for (var i = 0; i < rows.length; i++) { if (rows[i][0] === key) return rows[i][1]; }
-          return '';
-        };
-        var codeEl = document.getElementById('detailIsbnCode');
-        if (codeEl) codeEl.textContent = pick('版号') || '—';
-        var metaEl = document.getElementById('detailIsbnMeta');
-        if (metaEl) {
-          metaEl.innerHTML = rows
-            .filter(function (row) { return row[0] !== '版号'; })
-            .map(function (row) { return '<span>' + row[0] + ' ' + row[1] + '</span>'; })
-            .join('');
-        }
-        isbnEl.hidden = false;
-      } else {
-        isbnEl.hidden = true;
-      }
-    }
     var layout = document.getElementById('detailLayout');
     if (layout) { layout.classList.add('is-full'); layout.innerHTML = renderDetail(work); }
   }
@@ -591,6 +550,19 @@
       }
       show(go.getAttribute('data-go'));
       return;
+    }
+
+    /* 点击整行进入详情：跳过行内的按钮/链接（更新版本、申请下架等），
+       也跳过二次确认对话框与文本选择 */
+    var rowHit = event.target.closest('tr[data-row-detail]');
+    if (rowHit && !event.target.closest('button, a, input, select, textarea, label')) {
+      var sel = window.getSelection ? String(window.getSelection()) : '';
+      if (!sel) {
+        event.preventDefault();
+        fillDetail({ getAttribute: function () { return rowHit.getAttribute('data-row-detail'); } });
+        show('detail');
+        return;
+      }
     }
 
     var action = event.target.closest('[data-action]');
@@ -769,6 +741,71 @@
     var close = document.getElementById('previewClose');
     if (!modal || !body) return;
 
+    /* 《AI 游戏创作者合规承诺函》范本正文（8 项承诺） */
+    var PROMISE_ITEMS = [
+      ['主体真实', '提交的主体信息、证照、法定代表人身份与对公账户资料均真实、有效，不存在借用、冒用或代持情形。'],
+      ['内容合规', '游戏内容不含法律法规禁止的信息，不宣扬淫秽、色情、赌博、暴力、恐怖或教唆犯罪内容，不危害国家安全与社会公共利益。'],
+      ['AIGC 标识', '对游戏中 AI 生成的人物形象、场景、语音、剧情等要素，按《人工智能生成合成内容标识办法》落实显式与隐式标识，并在显著位置向用户提示。'],
+      ['知识产权', '对使用的美术、音乐、文本、代码、AI 模型与训练素材享有合法授权，不侵犯第三方著作权、商标权、肖像权及其他合法权益。'],
+      ['未成年人保护', '落实实名注册与防沉迷要求，未成年人仅可在周五、周六、周日及法定节假日 20:00—21:00 获得游戏服务；不向未成年人提供与其民事行为能力不相适应的付费服务。'],
+      ['数据与结算', '依法收集、使用个人信息，落实最小必要原则；结算账户与认证主体一致，收益分账与开票信息真实准确。'],
+      ['版本一致', '提交审核的试玩版本与后续发行的正式版本内容一致，版本变更按规定重新申报，不擅自增加未申报的玩法或内容。'],
+      ['持续履责', '获证后持续履行内容自检、用户投诉处置与配合监管的义务；如出现违规情形，接受平台与主管部门按规约作出的处置。']
+    ];
+
+    var PROMISE_HTML =
+      '<div class="w-doc-wrap">' +
+        '<article class="w-doc">' +
+          /* 红头 */
+          '<header class="w-doc-head">' +
+            '<p class="w-doc-org">AI 游戏审核与游戏版号申请平台</p>' +
+            '<h3 class="w-doc-title">AI 游戏创作者合规承诺函</h3>' +
+            '<p class="w-doc-no">编号：PROMISE-V2026.11　　版本：V2026.11</p>' +
+          '</header>' +
+
+          /* 正文 */
+          '<div class="w-doc-body">' +
+            '<p class="w-doc-lead">本人 / 本单位作为 AI 游戏创作者，已阅读并理解以下全部条款，自愿作出如下承诺，并接受平台与国家新闻出版署的监督管理：</p>' +
+            '<ol class="w-doc-clauses">' +
+              PROMISE_ITEMS.map(function (it, i) {
+                return '<li><b>' + (i + 1) + '．' + it[0] + '</b>' + it[1] + '</li>';
+              }).join('') +
+            '</ol>' +
+            '<p class="w-doc-lead">本人 / 本单位承诺以上内容真实有效。如有违反，愿承担由此产生的一切法律责任，并接受平台按规约作出的处置。</p>' +
+          '</div>' +
+
+          /* 签署栏 */
+          '<footer class="w-doc-sign">' +
+            '<div class="w-doc-sign-row">' +
+              '<div class="w-doc-sign-cell">' +
+                '<span class="w-doc-sign-label">承诺人（签字 / 盖章）</span>' +
+                '<span class="w-doc-sign-line"></span>' +
+              '</div>' +
+              '<div class="w-doc-sign-cell">' +
+                '<span class="w-doc-sign-label">日期</span>' +
+                '<span class="w-doc-sign-line is-date">　　　　年　　月　　日</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="w-doc-sign-row is-single">' +
+              '<div class="w-doc-sign-cell">' +
+                '<span class="w-doc-sign-label">统一社会信用代码 / 身份证号</span>' +
+                '<span class="w-doc-sign-line"></span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="w-doc-sign-tip"><i class="ri-information-line"></i>请下载后打印，由法定代表人签字并加盖公章，扫描为 PDF 回传。</p>' +
+          '</footer>' +
+        '</article>' +
+
+        /* 底部操作条（不打印） */
+        '<div class="w-doc-bar">' +
+          '<span class="w-doc-bar-note">共 8 项承诺 · 打印后签署回传</span>' +
+          '<div class="w-doc-bar-actions">' +
+            '<button class="w-btn w-btn-ghost w-btn-sm" type="button" id="promisePrintBtn"><i class="ri-printer-line"></i>打印</button>' +
+            '<button class="w-btn w-btn-ghost w-btn-sm" type="button" data-toast="演示环境：承诺函模板下载待接入"><i class="ri-download-2-line"></i>下载 PDF</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
     function closePreview() {
       modal.hidden = true;
       body.innerHTML = '';
@@ -783,6 +820,20 @@
     }
 
     document.addEventListener('click', function (event) {
+      var promiseBtn = event.target.closest('#promisePreviewBtn');
+      if (promiseBtn) {
+        event.preventDefault();
+        openPreview(PROMISE_HTML, '《AI 游戏创作者合规承诺函》');
+        return;
+      }
+
+      var printBtn = event.target.closest('#promisePrintBtn');
+      if (printBtn) {
+        event.preventDefault();
+        window.print();
+        return;
+      }
+
       var imgBtn = event.target.closest('[data-preview-image]');
       if (imgBtn) {
         event.preventDefault();
@@ -874,6 +925,7 @@
       el.addEventListener('mouseleave', off);
     });
   });
+})();
 
 
 /* ==========================================================================
@@ -981,6 +1033,291 @@
       });
     });
   });
+
+
+/* ==========================================================================
+   出版申请书：范本预览 + 模板下载
+   范本依据《出版国产电脑网络游戏作品申请书》（国家新闻出版署制）
+   ========================================================================== */
+(function initPubApplication() {
+  'use strict';
+
+  var previewBtn = document.getElementById('pubAppPreview');
+  var downloadBtn = document.getElementById('pubAppDownload');
+  if (!previewBtn && !downloadBtn) return;
+
+  var modal = document.getElementById('previewModal');
+  var body = document.getElementById('previewBody');
+  var title = document.getElementById('previewTitle');
+
+  /* ---------- 一、游戏出版服务单位基本情况 ---------- */
+  var SEC1 = [
+    ['名　　称', ''],
+    ['联系地址', ''],
+    ['邮　　编', ''],
+    ['法定代表人', ''],
+    ['企业法人营业执照所注公司类型', ''],
+    ['网络出版服务许可业务范围', '（第一次申报时需要另附网络出版服务许可证复印件，后续发生变化时需再次提供）（电子出版社可不填）'],
+    ['中级以上出版相关专业人员数量', '（第一次申报时需提交具体人员名单，后续发生变化时需再次提供）'],
+    ['初级出版相关专业人员数量', '（第一次申报时需提交具体人员名单，后续发生变化时需再次提供）'],
+    ['联系人（具体负责人）', ''],
+    ['电　　话', ''],
+    ['传　　真', ''],
+    ['电子邮箱', '']
+  ];
+
+  /* ---------- 二、国产游戏作品基本情况 ---------- */
+  var SEC2 = [
+    ['游戏名称', ''],
+    ['游戏作品类型', '□客户端&nbsp;&nbsp;&nbsp;□网页&nbsp;&nbsp;&nbsp;□其他（请详细说明）'],
+    ['著作权证明（证明附后）', '□著作权登记证书&nbsp;&nbsp;□公证书&nbsp;&nbsp;□自我声明&nbsp;&nbsp;□其他'],
+    ['著作权人证明（证明附后）', '□著作权人身份证明&nbsp;&nbsp;□企业法人营业执照&nbsp;&nbsp;□其他'],
+    ['预定上网出版运营时间', '　　　年　　月　　日']
+  ];
+
+  /* ---------- 三、游戏主要运营机构基本情况 ---------- */
+  var SEC3 = [
+    ['名　　称', ''],
+    ['联系地址', ''],
+    ['邮　　编', ''],
+    ['法定代表人', ''],
+    ['企业法人营业执照所注公司类型', ''],
+    ['电信业务经营许可证编号', ''],
+    ['运营机构人员数量', ''],
+    ['联系人（业务负责人）', ''],
+    ['电　　话', ''],
+    ['传　　真', ''],
+    ['电子邮箱', '']
+  ];
+
+  function table(rows) {
+    return '<table class="w-doc-table"><tbody>' + rows.map(function (r) {
+      return '<tr><th>' + r[0] + '</th><td>' + (r[1] || '&nbsp;') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+
+  var PUB_APP_HTML =
+    '<div class="w-doc-wrap">' +
+      '<article class="w-doc">' +
+
+        '<header class="w-doc-head">' +
+          '<h3 class="w-doc-title">出版国产电脑网络游戏作品申请书</h3>' +
+          '<p class="w-doc-no">国家新闻出版署制</p>' +
+        '</header>' +
+
+        '<div class="w-doc-body">' +
+
+          /* 申报机构与日期 */
+          '<div class="w-doc-meta-row">' +
+            '<span>申报机构名称：<em></em></span>' +
+            '<span>填 表 日 期：　　　年　　月　　日</span>' +
+          '</div>' +
+
+          /* 填表说明 */
+          '<section class="w-doc-sec">' +
+            '<h4>填表前请认真阅读以下内容</h4>' +
+            '<ol class="w-doc-clauses">' +
+              '<li>填表前认真学习《网络出版服务管理规定》及相关法律、法规规定。</li>' +
+              '<li>填写内容和提交材料必须真实、有效。</li>' +
+              '<li>填表一律用黑色钢笔或签字笔，字迹工整、清楚；也可在网上下载表格后输入有关内容，但签字必须是手写签名。</li>' +
+            '</ol>' +
+          '</section>' +
+
+          /* 一 */
+          '<section class="w-doc-sec">' +
+            '<h4>一、游戏出版服务单位基本情况</h4>' +
+            table(SEC1) +
+          '</section>' +
+
+          /* 二 */
+          '<section class="w-doc-sec">' +
+            '<h4>二、国产游戏作品基本情况</h4>' +
+            table(SEC2) +
+          '</section>' +
+
+          /* 三 */
+          '<section class="w-doc-sec">' +
+            '<h4>三、游戏主要运营机构基本情况（有多个时填写最主要的，唯一请注明）</h4>' +
+            table(SEC3) +
+          '</section>' +
+
+          /* 四 */
+          '<section class="w-doc-sec">' +
+            '<h4>四、运营机构的游戏运营情况简介</h4>' +
+            '<p class="w-doc-hint">（指该运营机构在日常开展游戏运营活动的具体情况，简介应包括：机构存续时间、最早开展游戏运营活动的时间、已运营的游戏作品、正在运营的游戏作品情况及其他必要情况）</p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+          '</section>' +
+
+          /* 五 */
+          '<section class="w-doc-sec">' +
+            '<h4>五、游戏出版服务单位审读报告</h4>' +
+            '<p class="w-doc-hint">（一）游戏作品内容准确介绍〔包括但不限于：游戏背景、扮演角色、游戏角色（NPC）、场景、主要情节、玩法、功能（系统）、商城及其他收费点、主要特点、游戏使用方法等〕，须逐项详细说明并配必要图片</p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-hint">（二）游戏出版服务单位的审读意见（包括审读起止时间、审读发现的问题和修改过程、最终审读意见等，问题描述和修改过程须配对比图片）</p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+          '</section>' +
+
+          /* 承诺与签章 */
+          '<section class="w-doc-sec">' +
+            '<p class="w-doc-text">本单位承诺上述内容真实、全面、有效，并保证此作品上网出版运营后不添加违反《出版管理条例》《互联网信息服务管理办法》《网络出版服务管理规定》《移动游戏内容规范》等规定的内容。</p>' +
+            '<div class="w-doc-sign">' +
+              '<div class="w-doc-sign-row"><span>责编签字</span><em></em><span>总编签字</span><em></em></div>' +
+              '<div class="w-doc-sign-row"><span>申请单位（盖章）</span><em></em></div>' +
+              '<div class="w-doc-sign-row"><span>时　　间</span><em>　　　年　　月　　日</em></div>' +
+            '</div>' +
+          '</section>' +
+
+          /* 附：详细作品内容介绍 */
+          '<section class="w-doc-sec">' +
+            '<h4>附：详细的作品内容介绍</h4>' +
+            '<p class="w-doc-hint">〔主要介绍：游戏背景、扮演角色、游戏角色（NPC）、场景、主要情节、功能（系统）、商城等〕</p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+            '<p class="w-doc-blank-line"></p>' +
+          '</section>' +
+
+          '<p class="w-doc-sign-tip"><i class="ri-information-line"></i>请下载模板后填写、打印，由责编与总编分别手写签字并加盖申请单位公章，扫描为 PDF 回传。</p>' +
+
+          '<div class="w-doc-actions">' +
+            '<button class="w-btn w-btn-ghost w-btn-sm" type="button" id="pubAppPrintBtn"><i class="ri-printer-line"></i>打印</button>' +
+            '<button class="w-btn w-btn-ghost w-btn-sm" type="button" id="pubAppDownloadInner"><i class="ri-download-2-line"></i>下载模板</button>' +
+          '</div>' +
+
+        '</div>' +
+      '</article>' +
+    '</div>';
+
+  function openPreview(html, heading) {
+    if (!modal || !body) return;
+    body.innerHTML = html;
+    if (title) title.textContent = heading || '材料预览';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* 生成可在 Word / WPS 中打开的表格式 .doc 模板 */
+  function buildDocHtml() {
+    function rows(list) {
+      return list.map(function (r) {
+        return '<tr><td class="lb">' + r[0] + '</td><td>' + (r[1] || '&nbsp;') + '</td></tr>';
+      }).join('');
+    }
+
+    return '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+      'xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
+      '<title>出版国产电脑网络游戏作品申请书</title>' +
+      '<style>' +
+      '@page{size:A4;margin:2.2cm 2cm}' +
+      'body{font-family:"SimSun","宋体",serif;font-size:10.5pt;line-height:1.75;color:#000}' +
+      'h1{font-family:"SimHei","黑体";font-size:18pt;text-align:center;margin:0 0 6pt}' +
+      '.sub{text-align:center;font-size:11pt;margin-bottom:18pt}' +
+      'h2{font-family:"SimHei","黑体";font-size:12pt;margin:16pt 0 6pt}' +
+      'table{width:100%;border-collapse:collapse;font-size:10pt}' +
+      'td{border:1px solid #000;padding:5pt 6pt;vertical-align:top}' +
+      'td.lb{width:34%;background:#f2f2f2}' +
+      '.meta{margin:0 0 14pt}' +
+      '.meta span{display:inline-block;margin-right:36pt}' +
+      '.hint{font-size:9.5pt;color:#333;margin:4pt 0}' +
+      '.blank{height:26pt}' +
+      'ol{margin:4pt 0 0 18pt;padding:0}ol li{margin-bottom:3pt}' +
+      '.sign{margin-top:14pt;line-height:2.4}' +
+      '</style></head><body>' +
+      '<h1>出版国产电脑网络游戏作品申请书</h1>' +
+      '<p class="sub">国家新闻出版署制</p>' +
+      '<p class="meta"><span>申报机构名称：＿＿＿＿＿＿＿＿＿＿</span><span>填 表 日 期：＿＿＿＿年＿＿月＿＿日</span></p>' +
+
+      '<h2>填表前请认真阅读以下内容</h2>' +
+      '<ol>' +
+      '<li>填表前认真学习《网络出版服务管理规定》及相关法律、法规规定。</li>' +
+      '<li>填写内容和提交材料必须真实、有效。</li>' +
+      '<li>填表一律用黑色钢笔或签字笔，字迹工整、清楚；也可在网上下载表格后输入有关内容，但签字必须是手写签名。</li>' +
+      '</ol>' +
+
+      '<h2>一、游戏出版服务单位基本情况</h2><table>' + rows(SEC1) + '</table>' +
+      '<h2>二、国产游戏作品基本情况</h2><table>' + rows(SEC2) + '</table>' +
+      '<h2>三、游戏主要运营机构基本情况（有多个时填写最主要的，唯一请注明）</h2><table>' + rows(SEC3) + '</table>' +
+
+      '<h2>四、运营机构的游戏运营情况简介</h2>' +
+      '<p class="hint">（指该运营机构在日常开展游戏运营活动的具体情况，简介应包括：机构存续时间、最早开展游戏运营活动的时间、已运营的游戏作品、正在运营的游戏作品情况及其他必要情况）</p>' +
+      '<p class="blank"></p><p class="blank"></p><p class="blank"></p>' +
+
+      '<h2>五、游戏出版服务单位审读报告</h2>' +
+      '<p class="hint">（一）游戏作品内容准确介绍〔包括但不限于：游戏背景、扮演角色、游戏角色（NPC）、场景、主要情节、玩法、功能（系统）、商城及其他收费点、主要特点、游戏使用方法等〕，须逐项详细说明并配必要图片</p>' +
+      '<p class="blank"></p><p class="blank"></p>' +
+      '<p class="hint">（二）游戏出版服务单位的审读意见（包括审读起止时间、审读发现的问题和修改过程、最终审读意见等，问题描述和修改过程须配对比图片）</p>' +
+      '<p class="blank"></p><p class="blank"></p>' +
+
+      '<p>本单位承诺上述内容真实、全面、有效，并保证此作品上网出版运营后不添加违反《出版管理条例》《互联网信息服务管理办法》《网络出版服务管理规定》《移动游戏内容规范》等规定的内容。</p>' +
+      '<div class="sign">' +
+      '责编签字：＿＿＿＿＿＿＿＿　总编签字：＿＿＿＿＿＿＿＿<br>' +
+      '申请单位（盖章）：＿＿＿＿＿＿＿＿<br>' +
+      '时　　间：＿＿＿＿年＿＿月＿＿日' +
+      '</div>' +
+
+      '<h2>附：详细的作品内容介绍</h2>' +
+      '<p class="hint">〔主要介绍：游戏背景、扮演角色、游戏角色（NPC）、场景、主要情节、功能（系统）、商城等〕</p>' +
+      '<p class="blank"></p><p class="blank"></p><p class="blank"></p>' +
+
+      '</body></html>';
+  }
+
+  /* 下载：生成 Word 可直接打开的 .doc（HTML 格式） */
+  function downloadTemplate() {
+    var html = buildDocHtml();
+    var blob = new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '出版国产电脑网络游戏作品申请书.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+    if (window.App && window.App.toast) {
+      window.App.toast('模板已下载，可用 Word / WPS 打开填写', 'ok');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#pubAppPreview')) {
+      e.preventDefault();
+      openPreview(PUB_APP_HTML, '《出版国产电脑网络游戏作品申请书》');
+      return;
+    }
+    if (e.target.closest('#pubAppDownload') || e.target.closest('#pubAppDownloadInner')) {
+      e.preventDefault();
+      downloadTemplate();
+      return;
+    }
+    if (e.target.closest('#pubAppPrintBtn')) {
+      e.preventDefault();
+      window.print();
+    }
+  });
+
+  /* 回传文件：更新卡片的标题与提示，行为与其余上传框一致 */
+  var fileInput = document.querySelector('.w-upload-doc > input[type="file"]');
+  if (fileInput) {
+    fileInput.addEventListener('change', function () {
+      if (!fileInput.files || !fileInput.files[0]) return;
+      var wrap = fileInput.closest('.w-upload-doc');
+      var nameEl = wrap.querySelector('b');
+      var smallEl = wrap.querySelector('small');
+      var actEl = wrap.querySelector('.w-upload-doc-act');
+      var fileName = fileInput.files[0].name;
+
+      if (nameEl) nameEl.textContent = fileName;
+      if (smallEl) smallEl.textContent = '已上传 · 提交后由平台核验';
+      if (actEl) actEl.textContent = '重新上传';
+      wrap.classList.add('has-file');
+    });
+  }
 })();
 
 })();

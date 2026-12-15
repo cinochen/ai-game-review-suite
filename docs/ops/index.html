@@ -454,7 +454,13 @@ table.grid .sub{display:block;font-size:11px;color:#a9b0bb;margin-top:2px}
 .doc .note{font-size:12.2px;line-height:1.8;margin:12px 0 18px}
 .doc figure.fig figcaption{font-size:11.5px;line-height:1.6}
 .doc .toc{font-size:12.5px;line-height:2.05;color:#4e5969;margin:6px 0 22px}
-.doc .goto{font-size:11px;vertical-align:2px;margin-left:8px}</style>
+.doc .goto{font-size:11px;vertical-align:2px;margin-left:8px}
+/* ===== 游戏字典：分类 / 标签管理 ===== */
+.dict-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.dict-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:4px;
+  background:#f4f6f8;color:#4e5969;font-size:12px}
+.dict-chip i{font-style:normal;color:#a9b0bb;font-size:11px}
+</style>
 </head>
 <body>
 
@@ -756,6 +762,89 @@ function st(s){return '<span class="st '+stClass(s)+'">'+s+'</span>'}
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2200)}
 
 /* ================= 页面定义 ================= */
+
+/* ================= 游戏字典（分类 / 标签） ================= */
+var CATS = [
+  { id:'C01', name:'解谜',   games:18, sort:1, status:'启用', note:'推理、谜题、密室类' },
+  { id:'C02', name:'剧情',   games:15, sort:2, status:'启用', note:'叙事、互动小说、分支结局' },
+  { id:'C03', name:'休闲',   games:22, sort:3, status:'启用', note:'轻度、益智、消除' },
+  { id:'C04', name:'模拟经营', games:9,  sort:4, status:'启用', note:'经营、养成、建造' },
+  { id:'C05', name:'动作',   games:7,  sort:5, status:'启用', note:'操作、战斗、跑酷' },
+  { id:'C06', name:'冒险',   games:6,  sort:6, status:'停用', note:'探索、解谜混合，已合并到解谜' }
+];
+
+var TAGS = [
+  { id:'T01', name:'剧情',     used:31, sort:1,  status:'启用' },
+  { id:'T02', name:'解谜',     used:28, sort:2,  status:'启用' },
+  { id:'T03', name:'单机',     used:24, sort:3,  status:'启用' },
+  { id:'T04', name:'AI 对话',  used:19, sort:4,  status:'启用' },
+  { id:'T05', name:'动作',     used:12, sort:5,  status:'启用' },
+  { id:'T06', name:'冒险',     used:11, sort:6,  status:'启用' },
+  { id:'T07', name:'模拟经营', used:9,  sort:7,  status:'启用' },
+  { id:'T08', name:'休闲',     used:8,  sort:8,  status:'启用' },
+  { id:'T09', name:'角色扮演', used:6,  sort:9,  status:'启用' },
+  { id:'T10', name:'教育',     used:5,  sort:10, status:'启用' },
+  { id:'T11', name:'像素',     used:4,  sort:11, status:'启用' },
+  { id:'T12', name:'多人',     used:4,  sort:12, status:'启用' },
+  { id:'T13', name:'竞技',     used:3,  sort:13, status:'启用' },
+  { id:'T14', name:'音游',     used:2,  sort:14, status:'启用' },
+  { id:'T15', name:'恐怖',     used:1,  sort:15, status:'停用' }
+];
+
+var DICT_SEQ = { cat: 100, tag: 200 };
+
+function dictAdd(kind, name, note) {
+  name = (name || '').trim();
+  if (!name) { toast('请先填写名称'); return false; }
+  var list = kind === 'cat' ? CATS : TAGS;
+  if (list.some(function (x) { return x.name === name; })) { toast('「' + name + '」已存在'); return false; }
+  DICT_SEQ[kind]++;
+  var id = (kind === 'cat' ? 'C' : 'T') + DICT_SEQ[kind];
+  var row = { id: id, name: name, sort: list.length + 1, status: '启用' };
+  if (kind === 'cat') { row.games = 0; row.note = note || ''; } else { row.used = 0; }
+  list.push(row);
+  toast('已新增' + (kind === 'cat' ? '分类' : '标签') + '「' + name + '」');
+  return true;
+}
+
+function dictDel(kind, id) {
+  var list = kind === 'cat' ? CATS : TAGS;
+  var obj = list.filter(function (x) { return x.id === id; })[0];
+  if (!obj) return;
+  var used = kind === 'cat' ? (obj.games || 0) : (obj.used || 0);
+  if (used > 0) {
+    toast('「' + obj.name + '」已被 ' + used + ' 款游戏使用，不能删除；可改为「停用」');
+    return;
+  }
+  openModal('删除' + (kind === 'cat' ? '分类' : '标签'),
+    '<div style="line-height:1.9">确定删除「<b>' + obj.name + '</b>」？<br>'
+    + '<span style="color:#86909c;font-size:12px">删除后创作者端将不再出现该选项，历史数据不受影响。</span></div>',
+    '<button class="btn" onclick="closeModal()">取消</button>'
+    + '<button class="btn danger" onclick="dictDelDo(\'' + kind + '\',\'' + id + '\')">确认删除</button>');
+}
+
+function dictDelDo(kind, id) {
+  var list = kind === 'cat' ? CATS : TAGS;
+  var i = list.map(function (x) { return x.id; }).indexOf(id);
+  if (i >= 0) { var nm = list[i].name; list.splice(i, 1); toast('已删除「' + nm + '」'); }
+  closeModal(); render();
+}
+
+function dictToggle(kind, id) {
+  var list = kind === 'cat' ? CATS : TAGS;
+  var obj = list.filter(function (x) { return x.id === id; })[0];
+  if (!obj) return;
+  obj.status = obj.status === '启用' ? '停用' : '启用';
+  render();
+  toast('「' + obj.name + '」已' + obj.status);
+}
+
+function dictSort(kind, id, val) {
+  var list = kind === 'cat' ? CATS : TAGS;
+  var obj = list.filter(function (x) { return x.id === id; })[0];
+  if (obj) obj.sort = Number(val) || obj.sort;
+}
+
 var STATE = {page:'audit', q:'', filter:'全部', protoView:''};
 
 function kpi(items){
@@ -1011,6 +1100,88 @@ function doAudit(kind){
 }
 
 /* ---------- AI 游戏管理 ---------- */
+
+PAGES.cats = {
+  title: '游戏分类管理',
+  desc: '分类是创作者提交作品时的单选项，也是货架的一级筛选。新增后立即出现在创作者端；已被引用的分类只能停用、不能删除。',
+  render: function () {
+    var rows = CATS.slice().sort(function (a, b) { return a.sort - b.sort; }).map(function (c) {
+      var on = c.status === '启用';
+      return '<tr>'
+        + '<td><b>' + c.name + '</b><span class="sub">' + c.id + '</span></td>'
+        + '<td class="num">' + c.games + '</td>'
+        + '<td class="num">' + c.sort + '</td>'
+        + '<td class="mut">' + (c.note || '—') + '</td>'
+        + '<td>' + (on ? '<span class="st green">启用</span>' : '<span class="st gray">停用</span>') + '</td>'
+        + '<td class="ops-c"><div class="ops">'
+        +   '<button data-cat-toggle="' + c.id + '">' + (on ? '停用' : '启用') + '</button>'
+        +   '<button data-cat-del="' + c.id + '"' + (c.games > 0 ? ' title="已被引用，不能删除"' : '') + '>删除</button>'
+        + '</div></td></tr>';
+    }).join('');
+
+    return kpi([
+      ['分类总数', CATS.length, '启用 ' + CATS.filter(function (c) { return c.status === '启用'; }).length + ' 个'],
+      ['已归类游戏', CATS.reduce(function (a, c) { return a + c.games; }, 0), '按分类累计'],
+      ['空分类', CATS.filter(function (c) { return !c.games; }).length, '可直接删除'],
+      ['停用', CATS.filter(function (c) { return c.status !== '启用'; }).length, '不再下发给创作者']
+    ])
+      + '<div class="toolbar"><input type="text" id="catName" placeholder="输入新分类名称，如「射击」">'
+      + '<input type="text" id="catNote" placeholder="说明（可选）">'
+      + '<div class="sp"></div><button class="btn primary" onclick="catAdd()">+ 新增分类</button></div>'
+      + '<div class="card">' + table(['分类名称', '游戏数', '排序', '说明', '状态', '操作'], rows) + '</div>'
+      + '<div class="pg-desc" style="margin-top:12px;color:#86909c;font-size:11.5px">'
+      + '规则：名称不可重复；已被游戏引用的分类不允许删除，只能停用；停用后创作者端不可再选，已选作品不受影响。</div>';
+  }
+};
+
+function catAdd() {
+  var name = (document.getElementById('catName') || {}).value;
+  var note = (document.getElementById('catNote') || {}).value;
+  if (dictAdd('cat', name, note)) render();
+}
+
+
+PAGES.tags = {
+  title: '游戏标签管理',
+  desc: '标签用于检索与相似推荐，创作者单款作品最多选 8 个。新增后立即进入创作者端的标签库。',
+  render: function () {
+    var rows = TAGS.slice().sort(function (a, b) { return a.sort - b.sort; }).map(function (t) {
+      var on = t.status === '启用';
+      return '<tr>'
+        + '<td><b>' + t.name + '</b><span class="sub">' + t.id + '</span></td>'
+        + '<td class="num">' + t.used + '</td>'
+        + '<td class="num">' + t.sort + '</td>'
+        + '<td>' + (on ? '<span class="st green">启用</span>' : '<span class="st gray">停用</span>') + '</td>'
+        + '<td class="ops-c"><div class="ops">'
+        +   '<button data-tag-toggle="' + t.id + '">' + (on ? '停用' : '启用') + '</button>'
+        +   '<button data-tag-del="' + t.id + '"' + (t.used > 0 ? ' title="已被引用，不能删除"' : '') + '>删除</button>'
+        + '</div></td></tr>';
+    }).join('');
+
+    var cloud = TAGS.filter(function (t) { return t.status === '启用'; })
+      .map(function (t) { return '<span class="dict-chip">' + t.name + ' <i>' + t.used + '</i></span>'; }).join('');
+
+    return kpi([
+      ['标签总数', TAGS.length, '启用 ' + TAGS.filter(function (t) { return t.status === '启用'; }).length + ' 个'],
+      ['覆盖作品', TAGS.reduce(function (a, t) { return a + t.used; }, 0), '按标签累计'],
+      ['未用标签', TAGS.filter(function (t) { return !t.used; }).length, '可直接删除'],
+      ['单款上限', '8 个', '创作者提交时限制']
+    ])
+      + '<div class="toolbar"><input type="text" id="tagName" placeholder="输入新标签名称，如「科幻」">'
+      + '<div class="sp"></div><button class="btn primary" onclick="tagAdd()">+ 新增标签</button></div>'
+      + '<div class="card">' + table(['标签名称', '使用数', '排序', '状态', '操作'], rows) + '</div>'
+      + '<div class="sub-h" style="margin-top:16px">标签云（按使用量）</div>'
+      + '<div class="card" style="padding:14px 16px"><div class="dict-cloud">' + cloud + '</div></div>'
+      + '<div class="pg-desc" style="margin-top:12px;color:#86909c;font-size:11.5px">'
+      + '规则：名称不可重复；已被引用的标签不允许删除，只能停用；单款作品最多 8 个标签。</div>';
+  }
+};
+
+function tagAdd() {
+  var name = (document.getElementById('tagName') || {}).value;
+  if (dictAdd('tag', name)) render();
+}
+
 PAGES.games = {
   title:'AI 游戏管理',
   desc:'审核通过后的游戏集中在这里：积分、开发者、分成比例、流水、渠道与状态一屏可见；可上下架、归档。',
@@ -1860,6 +2031,16 @@ function pvClose() {
   render();
   toast(PV_SCENE === 'account' ? '已关闭提示（演示）' : '已返回游戏列表（演示）');
 }
+
+/* 字典页：按钮事件委托 */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-cat-del],[data-cat-toggle],[data-tag-del],[data-tag-toggle]');
+  if (!b) return;
+  if (b.hasAttribute('data-cat-del'))    dictDel('cat', b.getAttribute('data-cat-del'));
+  else if (b.hasAttribute('data-cat-toggle')) dictToggle('cat', b.getAttribute('data-cat-toggle'));
+  else if (b.hasAttribute('data-tag-del'))    dictDel('tag', b.getAttribute('data-tag-del'));
+  else if (b.hasAttribute('data-tag-toggle')) dictToggle('tag', b.getAttribute('data-tag-toggle'));
+});
 </script>
 </body>
 </html>

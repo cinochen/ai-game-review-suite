@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    国家AI游戏审核与游戏版号申请平台
    UI 范式参考：Xiaomi HyperOS Developer
    浅灰底 / 56px 悬浮导航 / 左文右图 Hero / 黑色胶囊 CTA /
@@ -1269,6 +1269,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue-accent);outlin
   color:#2b3440;
   font-size:14.5px;
   line-height:1.5;
+  overflow:hidden;
 }
 .news-list a::before{
   content:"";
@@ -1278,31 +1279,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue-accent);outlin
   border-radius:0;
   background:#2f6fd0;
 }
-.news-list .news-title{flex:1;min-width:0}
+/* 列表标题单行省略：日期靠右固定，标题超出裁切 */
+.news-list .news-title{
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 .news-panel .news-list li:last-child{border-bottom:1px solid var(--line-soft)}
 .news-list time{flex:0 0 auto;color:#8a929c;font-size:13.5px;font-variant-numeric:tabular-nums}
 .news-list a:hover .news-title{color:#175bcb}
-
-.news-tabs{
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-  padding:3px;
-  background:#f2f4f7;
-  border-radius:4px;
-}
-.news-tabs button{
-  height:38px;
-  padding:0 22px;
-  border-radius:3px;
-  color:#576270;
-  font-size:14px;
-  font-weight:600;
-  white-space:nowrap;
-  transition:background .15s ease,color .15s ease;
-}
-.news-tabs button:hover{color:#175bcb}
-.news-tabs button.on{background:#175bcb;color:#fff}
 
 .service-cards{
   grid-column:2;
@@ -1356,7 +1345,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue-accent);outlin
   .newsboard{padding-top:20px;padding-left:16px;padding-right:16px}
   .news-panel{padding:16px}
   .news-panel-head h3{font-size:17px}
-  .news-tabs button{height:34px;padding:0 14px;font-size:13px}
   .news-list a{font-size:13.5px;gap:8px}
   .news-list time{font-size:12.5px}
   .service-cards{grid-template-columns:1fr}
@@ -1407,6 +1395,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue-accent);outlin
 }
 .footer-bottom .footer-police{display:inline-flex;align-items:center;gap:5px}
 .footer-bottom .footer-police i{color:#e0b04a;font-size:14px}
+/* 备案信息：一行证照号 + 一行开发者 */
+.footer-bottom .footer-icp{
+  width:100%;
+  margin:0;
+  text-align:center;
+  color:#8fa2b8;
+  font-size:12px;
+  line-height:1.9;
+  letter-spacing:.01em;
+}
+.footer-bottom .footer-dev{
+  width:100%;
+  margin:2px 0 0;
+  text-align:center;
+  color:#7d90a6;
+  font-size:12px;
+  line-height:1.9;
+}
 .footer-bottom::before{
   content:"";
   position:absolute;

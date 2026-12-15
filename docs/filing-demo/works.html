@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -6,7 +6,7 @@
   <title>我的游戏作品 · 游戏申报工作台</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
-  <link rel="stylesheet" href="assets/works.css?v=20261203a">
+  <link rel="stylesheet" href="assets/works.css?v=20261215c">
 </head>
 <body>
 
@@ -20,25 +20,52 @@
       <div class="w-head-actions">
         <div class="w-notice" id="wNotice">
           <button class="w-notice-btn" id="wNoticeBtn" type="button"
-                  aria-label="消息提醒：1 条待整改通知" aria-expanded="false" aria-controls="wNoticePop">
+                  aria-label="消息提醒：4 条通知，1 条待处理" aria-expanded="false" aria-controls="wNoticePop">
             <i class="ri-notification-3-line" aria-hidden="true"></i>
             <span class="w-notice-dot" aria-hidden="true"></span>
           </button>
           <div class="w-notice-pop" id="wNoticePop" role="dialog" aria-label="平台通知" hidden>
-            <div class="w-notice-head"><b>平台通知</b><span class="w-notice-count">1 条待处理</span></div>
+            <div class="w-notice-head"><b>平台通知</b><span class="w-notice-count">4 条消息 · 1 条待处理</span></div>
             <ul class="w-notice-list">
               <li>
                 <button class="w-notice-item is-unread" type="button" data-go="detail"
                         data-title="空洞信号" data-status="已通过"
                         data-meta="剧情 · 解谜 · v1.6.0 · 2026-10-18 10:26">
-                  <span class="w-notice-item-top"><b>空洞信号</b><span class="w-badge is-amber">待整改</span></span>
+                  <span class="w-notice-item-top"><b>空洞信号</b><span class="w-badge is-amber">要求整改</span></span>
                   <span class="w-notice-item-title">检测到未申报付费点「限时礼包」</span>
                   <span class="w-notice-item-meta">2026-11-26 09:14 · 2026-12-03 23:59 前未整改将自动下架</span>
                 </button>
               </li>
+              <li>
+                <button class="w-notice-item is-unread" type="button" data-go="detail"
+                        data-title="深海信标" data-status="已驳回"
+                        data-meta="冒险 · 解谜 · v0.9.0 · 2026-09-22 16:45">
+                  <span class="w-notice-item-top"><b>深海信标</b><span class="w-badge is-red">审核驳回</span></span>
+                  <span class="w-notice-item-title">存 3 项不达标内容，请按驳回意见修订后重新提审</span>
+                  <span class="w-notice-item-meta">2026-10-08 15:30 · 涉及内容要素、测试账号与 AI 溯源</span>
+                </button>
+              </li>
+              <li>
+                <button class="w-notice-item" type="button" data-go="detail"
+                        data-title="像素农场物语" data-status="已通过"
+                        data-meta="模拟经营 · v2.0.1 · 2026-10-09 09:12">
+                  <span class="w-notice-item-top"><b>像素农场物语</b><span class="w-badge is-green">审核通过</span></span>
+                  <span class="w-notice-item-title">v2.0.1 已通过平台审核，可在「作品详情」中查看结论</span>
+                  <span class="w-notice-item-meta">2026-10-09 09:12 · 已同步至发行平台</span>
+                </button>
+              </li>
+              <li>
+                <button class="w-notice-item" type="button" data-go="detail"
+                        data-title="风起洛阳" data-status="已通过"
+                        data-meta="剧情 · 解谜 · v1.0.0 · 2026-10-20 10:15">
+                  <span class="w-notice-item-top"><b>风起洛阳</b><span class="w-badge is-green">审核通过</span></span>
+                  <span class="w-notice-item-title">v1.0.0 已通过平台审核</span>
+                  <span class="w-notice-item-meta">2026-10-23 14:02 · 审核员 SH-0417</span>
+                </button>
+              </li>
             </ul>
             <div class="w-notice-foot">
-              <button class="w-link" type="button" data-toast="演示环境：当前仅 1 条通知">查看全部通知</button>
+              <button class="w-link" type="button" data-toast="演示环境：已展示全部 4 条通知">查看全部通知</button>
             </div>
           </div>
         </div>
@@ -93,6 +120,66 @@
             </div>
           </aside>
         </div>
+
+        <!-- ================= AI 游戏合规指南 ================= -->
+        <section class="w-guide" aria-label="AI 游戏合规指南">
+          <header class="w-guide-head">
+            <div>
+              <h2>AI 游戏合规指南</h2>
+              <p>出版审批、AI 内容治理与未成年人保护，上线前逐项核对</p>
+            </div>
+          </header>
+
+          <h3 class="w-guide-sub">提审流程</h3>
+          <div class="w-guide-flow">
+            <article class="w-guide-step">
+              <span class="w-guide-no">01</span>
+              <h4>创作者认证</h4>
+              <p>完成实名与主体核验，明确著作权人和运营方；平台认证仅解锁作品提交，不代表取得出版资质。</p>
+            </article>
+            <article class="w-guide-step">
+              <span class="w-guide-no is-green">02</span>
+              <h4>提交作品</h4>
+              <p>上传可运行版本及试玩入口，备齐版权材料与完整中文脚本，核对 AI 素材来源及授权，确保试玩内容与申报版本一致。</p>
+            </article>
+            <article class="w-guide-step">
+              <span class="w-guide-no is-purple">03</span>
+              <h4>平台预审 / 复核</h4>
+              <p>平台核验游戏内容与版权，检查实名和防沉迷功能；玩家可见的实时生成内容应落实安全管理与标识要求。</p>
+            </article>
+            <article class="w-guide-step">
+              <span class="w-guide-no is-amber">04</span>
+              <h4>依法申报出版</h4>
+              <p>由符合条件的出版单位申报，经省级出版管理部门审核后报国家新闻出版署审批；平台复核不能替代法定审批。</p>
+            </article>
+            <article class="w-guide-step">
+              <span class="w-guide-no is-blue">05</span>
+              <h4>获批后上架</h4>
+              <p>取得出版批准后按获批版本发行上架，持续履行实名和防沉迷义务，版本变更按规定办理。</p>
+            </article>
+          </div>
+
+          <h3 class="w-guide-sub">AI 游戏合规要求</h3>
+          <div class="w-guide-reqs">
+            <article class="w-guide-req">
+              <h4>未成年人保护</h4>
+              <p>全部用户须实名登录；未成年人仅可在周五、周六、周日及法定节假日的 20:00—21:00 获得游戏服务。</p>
+            </article>
+            <article class="w-guide-req">
+              <h4>面向公众的生成式 AI</h4>
+              <p>玩家可实时生成内容时，应落实内容安全和生成内容标识要求；触发条件时还须办理安全评估、备案等。</p>
+            </article>
+            <article class="w-guide-req">
+              <h4>拟人化陪伴功能</h4>
+              <p>如提供拟人化持续情感互动，应核对 AI 身份提示、未成年人模式及安全评估等专项规定。</p>
+            </article>
+          </div>
+
+          <div class="w-guide-note">
+            <strong>特别提醒</strong>
+            <span>平台认证及审核通过，不等于取得国家新闻出版署出版批准。</span>
+          </div>
+        </section>
       </section>
 
       <!-- ================= 我的游戏作品 ================= -->
@@ -101,7 +188,7 @@
         <div class="w-pagehead">
           <div>
             <h1>我的游戏作品</h1>
-            <p>共 7 个项目 · 本月提交 3 个 · 已通过 2 个</p>
+            <p>共 8 个项目 · 本月提交 3 个 · 已通过 2 个</p>
           </div>
         </div>
 
@@ -112,8 +199,8 @@
         </div>
 
         <div class="w-stats">
-          <article class="w-stat"><span>全部作品</span><b>7</b></article>
-          <article class="w-stat"><span>审核中</span><b>3</b></article>
+          <article class="w-stat"><span>全部作品</span><b>8</b></article>
+          <article class="w-stat"><span>审核中</span><b>2</b></article>
           <article class="w-stat"><span>已通过</span><b>2</b></article>
           <article class="w-stat"><span>待修改</span><b class="is-bad">1</b></article>
         </div>
@@ -127,11 +214,12 @@
           <div class="w-filter">
             <div class="w-filter-tabs" role="tablist" aria-label="作品状态筛选">
               <button type="button" class="on" data-wf="all" role="tab">全部</button>
+              <button type="button" data-wf="draft" role="tab">草稿</button>
               <button type="button" data-wf="reviewing" role="tab">审核中</button>
-              <button type="button" data-wf="issuing" role="tab">版号发放中</button>
               <button type="button" data-wf="rejected" role="tab">已驳回</button>
               <button type="button" data-wf="approved" role="tab">已通过</button>
               <button type="button" data-wf="rectify" role="tab">待整改</button>
+              <button type="button" data-wf="delisted" role="tab">已下架</button>
             </div>
             <div class="w-search">
               <i class="ri-search-line"></i>
@@ -144,88 +232,88 @@
             <table class="w-table">
               <thead>
                 <tr>
-                  <th>作品名称</th><th>类型</th><th>版本</th><th>当前状态</th><th>游戏版号</th><th>提交时间</th><th>操作</th>
+                  <th>作品名称</th><th>类型</th><th>版本</th><th>当前状态</th><th>提交时间</th><th>操作</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr data-cat="reviewing" data-name="雾隐长安 Fog Hidden Chang'an">
+              <tbody>                <tr  data-row-detail="雾隐长安" data-cat="reviewing" data-name="雾隐长安 Fog Hidden Chang'an">
                   <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/1.webp" alt="雾隐长安 封面" loading="lazy"><div class="w-work-name">雾隐长安<small>Fog Hidden Chang'an</small></div></div></td>
                   <td data-label="类型"><span class="w-tag">解谜 · 剧情</span></td>
                   <td data-label="版本">v1.2.0</td>
                   <td data-label="当前状态"><span class="w-badge is-blue">平台审核中</span></td>
-                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
                   
                   <td data-label="提交时间"><span class="w-date">2026-10-28 14:20</span></td>
                   <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="雾隐长安" data-status="平台审核中" data-meta="AI 动态剧情 · v1.2.0 · 2026-10-28 14:20">查看详情</button></div></td>
-                </tr>
-                <tr data-cat="approved" data-name="像素农场物语 Pixel Farm Story">
+                </tr>                <tr  data-row-detail="灵植培育日记" data-cat="reviewing" data-name="灵植培育日记 Spirit Plant Diary">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/5.webp" alt="灵植培育日记 封面" loading="lazy"><div class="w-work-name">灵植培育日记<small>Spirit Plant Diary</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">模拟经营 · 教育</span></td>
+                  <td data-label="版本">v1.4.2</td>
+                  <td data-label="当前状态"><span class="w-badge is-blue">平台审核中</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-11-02 11:08</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="灵植培育日记" data-status="平台审核中" data-meta="模拟经营 · 教育 · v1.4.2 · 待评估 · 2026-11-02 11:08">查看详情</button></div></td>
+                </tr>                <tr  data-row-detail="像素农场物语" data-cat="approved" data-name="像素农场物语 Pixel Farm Story">
                   <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/2.webp" alt="像素农场物语 封面" loading="lazy"><div class="w-work-name">像素农场物语<small>Pixel Farm Story</small></div></div></td>
                   <td data-label="类型"><span class="w-tag">模拟经营</span></td>
                   <td data-label="版本">v2.0.1</td>
                   <td data-label="当前状态"><span class="w-badge is-green">已通过</span></td>
-                  <td data-label="游戏版号"><span class="w-badge is-green-line">978-7-XXXX-XXXX</span></td>
                   
                   <td data-label="提交时间"><span class="w-date">2026-10-09 09:12</span></td>
-                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="像素农场物语" data-status="已通过" data-meta="模拟经营 · v2.0.1 · 2026-10-09 09:12">查看详情</button><button class="w-link" type="button" data-go="submit">更新版本</button><button class="w-link is-danger" type="button" data-toast="演示环境：下架申请已提交">申请下架</button></div></td>
-                </tr>
-                <tr class="is-warned" data-cat="rectify" data-name="空洞信号 Hollow Signal">
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="像素农场物语" data-status="已通过" data-meta="模拟经营 · v2.0.1 · 2026-10-09 09:12">查看详情</button><button class="w-link" type="button" data-go="submit">更新版本</button><button class="w-link is-danger" type="button" data-delist="像素农场物语">申请下架</button></div></td>
+                </tr>                <tr  data-row-detail="风起洛阳" data-cat="approved" data-name="风起洛阳 Wind Rises in Luoyang">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/6.webp" alt="风起洛阳 封面" loading="lazy"><div class="w-work-name">风起洛阳<small>Wind Rises in Luoyang</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">剧情 · 解谜</span></td>
+                  <td data-label="版本">v1.0.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-green">已通过</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-10-20 10:15</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="风起洛阳" data-status="已通过" data-meta="剧情 · 解谜 · v1.0.0 · 2026-10-20 10:15">查看详情</button></div></td>
+                </tr>                <tr class="is-warned"  data-row-detail="深海信标" data-cat="rejected" data-name="深海信标 Deep Sea Beacon">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/3.webp" alt="深海信标 封面" loading="lazy"><div class="w-work-name">深海信标<small>Deep Sea Beacon</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">冒险 · 解谜</span></td>
+                  <td data-label="版本">v0.9.0</td>
+                  <td data-label="当前状态"><span class="w-badge is-red">已驳回</span></td>
+                  
+                  <td data-label="提交时间"><span class="w-date">2026-09-22 16:45</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="深海信标" data-status="已驳回" data-meta="冒险 · 解谜 · v0.9.0 · 2026-09-22 16:45">查看详情</button><button class="w-link is-warn" type="button" data-go="submit">去修改</button></div></td>
+                </tr>                <tr class="w-warn-row is-reject" data-cat="rejected" data-name="深海信标 Deep Sea Beacon">
+                  <td colspan="6">
+                    <div class="w-warn-strip">
+                      <span class="w-warn-ico" aria-hidden="true"><i class="ri-close-circle-line"></i></span>
+                      <span><b>驳回理由：</b>检测到游戏中存在涉黄、涉爆等内容，已违反平台游戏审核标准，请修改后重新提交审核</span>
+                    </div>
+                  </td>
+                </tr>                <tr class="is-warned"  data-row-detail="空洞信号" data-cat="rectify" data-name="空洞信号 Hollow Signal">
                   <td data-label="作品名称">
                     <div class="w-work-cell"><img class="w-work-cover" src="assets/8.webp" alt="空洞信号 封面" loading="lazy"><div class="w-work-name">空洞信号<small>Hollow Signal</small></div></div>
                   </td>
                   <td data-label="类型"><span class="w-tag">剧情 · 解谜</span></td>
                   <td data-label="版本">v1.6.0</td>
                   <td data-label="当前状态"><span class="w-badge is-amber">待整改</span></td>
-                  <td data-label="游戏版号"><span class="w-badge is-green-line">978-7-XXXX-XXXX</span></td>
                   <td data-label="提交时间"><span class="w-date">2026-10-18 10:26</span></td>
-                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="空洞信号" data-status="已通过" data-meta="剧情 · 解谜 · v1.6.0 · 2026-10-18 10:26">查看详情</button><button class="w-link is-warn" type="button" data-go="submit">去修改</button><button class="w-link is-danger" type="button" data-toast="演示环境：下架申请已提交">申请下架</button></div></td>
-                </tr>
-                <tr class="w-warn-row" data-cat="rectify" data-name="空洞信号 Hollow Signal">
-                  <td colspan="7">
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="空洞信号" data-status="已通过" data-meta="剧情 · 解谜 · v1.6.0 · 2026-10-18 10:26">查看详情</button><button class="w-link is-warn" type="button" data-go="submit">去修改</button><button class="w-link is-danger" type="button" data-delist="空洞信号">申请下架</button></div></td>
+                </tr>                <tr class="w-warn-row is-rectify" data-cat="rectify" data-name="空洞信号 Hollow Signal">
+                  <td colspan="6">
                     <div class="w-warn-strip">
                       <span class="w-warn-ico" aria-hidden="true"><i class="ri-error-warning-line"></i></span>
                       <span>平台警告：检测到未申报付费点「限时礼包」，<b>2026-12-03 23:59</b> 前未完成整改将自动下架</span>
                     </div>
                   </td>
-                </tr>
-                <tr data-cat="rejected" data-name="深海信标 Deep Sea Beacon">
-                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/3.webp" alt="深海信标 封面" loading="lazy"><div class="w-work-name">深海信标<small>Deep Sea Beacon</small></div></div></td>
-                  <td data-label="类型"><span class="w-tag">冒险 · 解谜</span></td>
-                  <td data-label="版本">v0.9.0</td>
-                  <td data-label="当前状态"><span class="w-badge is-red">已驳回</span></td>
-                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
-                  
-                  <td data-label="提交时间"><span class="w-date">2026-09-22 16:45</span></td>
-                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="深海信标" data-status="已驳回" data-meta="冒险 · 解谜 · v0.9.0 · 2026-09-22 16:45">查看详情</button></div></td>
-                </tr>
-                <tr data-cat="draft" data-name="星轨信使 Star Track Courier">
+                </tr>                <tr data-cat="draft" data-name="星轨信使 Star Track Courier">
                   <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/4.webp" alt="星轨信使 封面" loading="lazy"><div class="w-work-name">星轨信使<small>Star Track Courier</small></div></div></td>
                   <td data-label="类型"><span class="w-tag">休闲</span></td>
                   <td data-label="版本">v1.0.0</td>
                   <td data-label="当前状态"><span class="w-badge">草稿</span></td>
-                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
                   
                   <td data-label="提交时间"><span class="w-muted">—</span></td>
                   <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="submit">编辑</button></div></td>
-                </tr>
-                <tr data-cat="reviewing" data-name="灵植培育日记 Spirit Plant Diary">
-                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/5.webp" alt="灵植培育日记 封面" loading="lazy"><div class="w-work-name">灵植培育日记<small>Spirit Plant Diary</small></div></div></td>
-                  <td data-label="类型"><span class="w-tag">模拟经营 · 教育</span></td>
-                  <td data-label="版本">v1.4.2</td>
-                  <td data-label="当前状态"><span class="w-badge is-blue">国家新闻出版署审核中</span></td>
-                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
+                </tr>                <tr  data-row-detail="云境萌芽" data-cat="delisted" data-name="云境萌芽 Cloud Sprout">
+                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/7.webp" alt="云境萌芽 封面" loading="lazy"><div class="w-work-name">云境萌芽<small>Cloud Sprout</small></div></div></td>
+                  <td data-label="类型"><span class="w-tag">模拟经营</span></td>
+                  <td data-label="版本">v1.3.1</td>
+                  <td data-label="当前状态"><span class="w-badge">已下架</span></td>
                   
-                  <td data-label="提交时间"><span class="w-date">2026-11-02 11:08</span></td>
-                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="灵植培育日记" data-status="国家新闻出版署审核中" data-meta="模拟经营 · 教育 · v1.4.2 · 待评估 · 2026-11-02 11:08">查看详情</button></div></td>
-                </tr>
-                <tr data-cat="issuing" data-name="风起洛阳 Wind Rises in Luoyang">
-                  <td data-label="作品名称"><div class="w-work-cell"><img class="w-work-cover" src="assets/6.webp" alt="风起洛阳 封面" loading="lazy"><div class="w-work-name">风起洛阳<small>Wind Rises in Luoyang</small></div></div></td>
-                  <td data-label="类型"><span class="w-tag">剧情 · 解谜</span></td>
-                  <td data-label="版本">v1.0.0</td>
-                  <td data-label="当前状态"><span class="w-badge is-blue">版号发放中</span></td>
-                  <td data-label="游戏版号"><span class="w-muted">—</span></td>
-                  
-                  <td data-label="提交时间"><span class="w-date">2026-10-20 10:15</span></td>
-                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="风起洛阳" data-status="版号发放中" data-meta="剧情 · 解谜 · v1.0.0 · 2026-10-20 10:15">查看详情</button></div></td>
+                  <td data-label="提交时间"><span class="w-date">2026-08-14 09:36</span></td>
+                  <td data-label="操作"><div class="w-table-actions"><button class="w-link" type="button" data-go="detail" data-title="云境萌芽" data-status="已下架" data-meta="模拟经营 · v1.3.1 · 2026-08-14 09:36">查看详情</button><button class="w-link is-warn" type="button" data-go="submit">去修改</button><button class="w-link" type="button" data-relist="云境萌芽">申请重新上架</button></div></td>
                 </tr>
               </tbody>
             </table>
@@ -264,17 +352,17 @@
             <section class="w-card w-section">
               <div class="w-section-head"><span class="w-num">1</span><div><h2>选择创作者身份</h2><p>身份决定需提交的资料与结算方式，认证通过后不可自行变更</p></div><span class="w-badge" id="verifyRoleBadge">企业创作者</span></div>
               <div class="w-roles">
-                <button class="w-role" type="button" data-identity="person">
-                  <b>个人创作者</b><em>自然人创作与结算，适合独立开发者、个人工作室与高校团队</em>
-                  <span><i class="ri-check-line"></i>实名信息 + 公安库人脸核验</span>
-                  <span><i class="ri-check-line"></i>本人银行卡结算，账户名须一致</span>
-                  <span><i class="ri-check-line"></i>下载范本，签字后回传</span>
-                </button>
                 <button class="w-role is-on" type="button" data-identity="company">
                   <b>企业创作者</b><em>企业主体签约与结算，适合公司、团队与机构</em>
                   <span><i class="ri-check-line"></i>营业执照 + 法定代表人身份</span>
                   <span><i class="ri-check-line"></i>法人人脸核验 + 对公账户打款验证</span>
                   <span><i class="ri-check-line"></i>加盖公章并由法人签字后回传</span>
+                </button>
+                <button class="w-role" type="button" data-identity="person">
+                  <b>个人创作者</b><em>自然人创作与结算，适合独立开发者、个人工作室与高校团队</em>
+                  <span><i class="ri-check-line"></i>实名信息 + 公安库人脸核验</span>
+                  <span><i class="ri-check-line"></i>本人银行卡结算，账户名须一致</span>
+                  <span><i class="ri-check-line"></i>下载范本，签字后回传</span>
                 </button>
               </div>
               <div class="w-note"><i class="ri-information-line"></i>同一主体只能认证一个创作者账号。如需变更认证主体，请先在「账号设置」提交主体变更工单，由平台人工审核。</div>
@@ -365,7 +453,7 @@
                   <span class="w-face-pass"><i class="ri-check-line"></i>已通过</span>
                   <span class="w-face-check"><i class="ri-check-line"></i></span>
                   <b>人脸采集已完成</b>
-                  <small>演示数据：陈亦然（证件号 110105********002X）</small>
+                  <small>陈亦然（证件号 110105********002X）</small>
                 </div>
 
                 <div class="w-face-details">
@@ -428,9 +516,12 @@
               <div class="w-section-head"><span class="w-num">5</span><div><h2>合规承诺函</h2><p>下载范本 → 签字 / 盖章 → 扫描回传，承诺函将与认证档案一并归档</p></div><span class="w-badge is-amber">必签</span></div>
               <div class="w-promise">
                 <div><b>《AI 游戏创作者合规承诺函》</b><small>V2026.11 · 涵盖主体真实、内容合规、AIGC 标识、知识产权、未成年人保护、数据与结算等 8 项承诺。</small></div>
-                <button class="w-btn w-btn-ghost w-btn-sm" type="button" data-toast="演示环境：承诺函模板下载待接入"><i class="ri-download-2-line"></i>下载范本</button>
+                <div class="w-promise-actions">
+                  <button class="w-btn w-btn-ghost w-btn-sm" type="button" id="promisePreviewBtn"><i class="ri-eye-line"></i>预览</button>
+                  <button class="w-btn w-btn-ghost w-btn-sm" type="button" data-toast="演示环境：承诺函模板下载待接入"><i class="ri-download-2-line"></i>下载范本</button>
+                </div>
               </div>
-              <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-pdf-2-line"></i><b id="verifyPromiseFile">合规承诺函_企业_陈亦然_已签署.pdf</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+              <label class="w-upload w-upload-wide" data-preview-file="合规承诺函_企业_陈亦然_已签署.pdf" data-preview-meta="已选择 · 提交后由平台核验"><input type="file" hidden><i class="ri-file-pdf-2-line"></i><b id="verifyPromiseFile">合规承诺函_企业_陈亦然_已签署.pdf</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
               <label class="w-check"><input type="checkbox" checked><span>我已阅读并签署承诺函，回传件真实、完整、有效。</span></label>
             </section>
 
@@ -482,7 +573,7 @@
           <div>
             <button class="w-back-link" type="button" data-go="works"><i class="ri-arrow-left-line"></i>返回我的作品</button>
             <h1 id="submitTitle">提交新作品审核</h1>
-            <p>资料越完整，平台审核越快；提交后进入平台审核 → 国家新闻出版署终审 → 发放版号流程。</p>
+            <p>资料越完整，平台审核越快；提交后进入平台审核流程。</p>
           </div>
           <div class="w-pagehead-actions">
             <button class="w-btn w-btn-ghost" type="button" data-action="save">保存草稿</button>
@@ -580,11 +671,27 @@ https://sandbox.aigame.cn</textarea></label>
               <label class="w-field"><span>小游戏备案号</span><input class="w-input" placeholder="IAA 可用，已有版号可免"></label>
               <label class="w-field"><span>ICP 备案主体</span><input class="w-input" value="星野互娱（上海）科技有限公司"></label>
             </div>
-            <div class="w-upload-grid">
+                                    <div class="w-upload-grid">
+              <!-- 出版申请书：结构与其余上传框一致，操作按钮置于「点击上传」下方 -->
+              <div class="w-upload w-upload-doc">
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+                <i class="ri-file-paper-2-line"></i>
+                <b>出版申请书</b>
+                <small>须下载模板、签字盖章后回传</small>
+                <span class="w-upload-doc-act">点击上传</span>
+                <div class="w-upload-doc-ops">
+                  <button class="w-doc-btn" type="button" id="pubAppDownload">
+                    <i class="ri-download-2-line"></i>下载模板
+                  </button>
+                  <button class="w-doc-btn" type="button" id="pubAppPreview">
+                    <i class="ri-eye-line"></i>查看范本
+                  </button>
+                </div>
+              </div>
+
               <label class="w-upload"><input type="file" hidden><i class="ri-file-shield-2-line"></i><b>权利证明文件</b><small>软著证书 / 原创声明</small><span>点击上传</span></label>
               <label class="w-upload"><input type="file" hidden><i class="ri-copyright-line"></i><b>第三方 IP 授权书</b><small>使用第三方素材时必填</small><span>点击上传</span></label>
               <label class="w-upload"><input type="file" hidden><i class="ri-user-star-line"></i><b>肖像授权书</b><small>含真人 / 名人形象时必填</small><span>点击上传</span></label>
-              <label class="w-upload"><input type="file" hidden><i class="ri-file-paper-2-line"></i><b>出版申请书</b><small>签字盖章后回传</small><span>点击上传</span></label>
             </div>
           </section>
 
@@ -615,7 +722,7 @@ https://sandbox.aigame.cn</textarea></label>
               </div>
               <small class="w-help">四张截图分别对应：实名注册、时段时长控制、付费、游客模式；点击热区即可上传</small>
             </div>
-            <div class="w-submit-note"><i class="ri-information-line"></i>提交后进入平台审核；平台审核通过后转报国家新闻出版署终审，通过并发放版号后方可发行上架。</div>
+            <div class="w-submit-note"><i class="ri-information-line"></i>提交后进入平台审核；平台审核通过并完成复核后，方可发行上架。</div>
           </section>
 
           <div class="w-submitbar">
@@ -649,11 +756,6 @@ https://sandbox.aigame.cn</textarea></label>
             <div class="w-detail-tags" id="detailTags"><span class="w-tag">解谜</span><span class="w-tag">剧情</span><span class="w-age-badge">12+</span></div>
             <p class="w-detail-intro" id="detailIntro"></p>
           </div>
-          <div class="w-detail-isbn" id="detailIsbn" hidden>
-            <span class="w-detail-isbn-h">游戏版号</span>
-            <b id="detailIsbnCode">—</b>
-            <div class="w-detail-isbn-meta" id="detailIsbnMeta"></div>
-          </div>
         </div>
         <div class="w-alert" id="detailAlert" hidden></div>
 
@@ -664,11 +766,7 @@ https://sandbox.aigame.cn</textarea></label>
               <i></i>
               <div class="w-dstep is-on"><span>2</span><b>平台审核</b></div>
               <i></i>
-              <div class="w-dstep"><span>3</span><b>国家新闻出版署终审</b></div>
-              <i></i>
-              <div class="w-dstep"><span>4</span><b>发放游戏版号</b></div>
-              <i></i>
-              <div class="w-dstep"><span>5</span><b>发行上架</b></div>
+              <div class="w-dstep"><span>3</span><b>发行上架</b></div>
             </div>
 
             <section class="w-card w-section">
@@ -676,8 +774,7 @@ https://sandbox.aigame.cn</textarea></label>
               <div class="w-timeline">
                 <div class="w-tl is-done"><span></span><div><b>提交审核</b><small>2026-10-28 14:20 · 陈亦然（创作者）</small></div></div>
                 <div class="w-tl is-done"><span></span><div><b>平台预检：预警</b><small>2026-10-28 14:23 · 系统 · 耗时 3 分 12 秒</small><p>命中 2 项预警：剧情文本疑似暴力描写、未成年时长提醒弹窗被跳过。</p></div></div>
-                <div class="w-tl is-done"><span></span><div><b>平台初审通过</b><small>2026-10-29 10:05 · 审核员 SH-0213</small><p>剧情文本已核实为文学化描述，不构成违规；请复审重点核查防沉迷机制与 AI 动态剧情提示。</p></div></div>
-                <div class="w-tl is-on"><span></span><div><b>平台复审中</b><small>2026-10-30 09:00 · 审核员 SH-0417 · 剩余 1 天 6 小时</small></div></div>
+                <div class="w-tl is-on"><span></span><div><b>平台审核中</b><small>2026-10-29 10:05 起 · 审核员 SH-0417（复审）· 剩余 1 天 6 小时</small><p>剧情文本已核实为文学化描述，不构成违规；请复审重点核查防沉迷机制与 AI 动态剧情提示。</p></div></div>
               </div>
             </section>
 
@@ -747,13 +844,6 @@ https://sandbox.aigame.cn</textarea></label>
                     <div><span>付费拦截验证</span><b>不适用（无内购）</b></div>
                   </div>
                 </div>
-                <div class="w-material-group">
-                  <h3>合规承诺书</h3>
-                  <div class="w-kv">
-                    <div><span>签署状态</span><b>已电子签署</b></div>
-                    <div><span>签署时间</span><b>2026-10-28 14:12</b></div>
-                  </div>
-                </div>
               </div>
             </section>
           </div>
@@ -791,11 +881,11 @@ https://sandbox.aigame.cn</textarea></label>
             <div class="w-submit-meta">
               <div><span>认证主体</span><b>星野互娱（上海）科技有限公司</b></div>
               <div><span>身份类型</span><b>企业创作者</b></div>
-              <div><span>提交时间</span><b>2026-11-18 10:52</b></div>
+              <div><span>提交时间</span><b data-submit-time>2026-11-18 10:52</b></div>
               <div><span>审核时限</span><b>1–2 个工作日</b></div>
             </div>
             <div class="w-pending-timeline">
-              <div class="w-pt is-done"><span></span><b>提交认证资料</b><small>2026-11-18 10:52</small></div>
+              <div class="w-pt is-done"><span></span><b>提交认证资料</b><small data-submit-time>2026-11-18 10:52</small></div>
               <i></i>
               <div class="w-pt is-on" id="pendingStep2"><span></span><b id="pendingStep2Title">平台审核中</b><small id="pendingStep2Desc">主体、证件、人脸与账户信息核验</small></div>
               <i></i>
@@ -815,9 +905,280 @@ https://sandbox.aigame.cn</textarea></label>
     </div>
   </div>
 
+  <!-- ================= 申请游戏下架 弹窗 ================= -->
+  <div class="w-modal" id="delistModal" hidden>
+    <div class="w-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="delistTitle">
+      <div class="w-modal-head">
+        <b id="delistTitle">申请游戏下架</b>
+        <button class="w-modal-close" id="delistClose" type="button" aria-label="关闭"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="w-modal-body">
+        <p class="w-modal-lead">下架后作品将无法继续被用户下载与游玩。请填写下架原因并验证手机号。</p>
+
+        <div class="w-field">
+          <label class="w-field-label" for="delistReason">下架原因 <em>*</em></label>
+          <textarea class="w-textarea" id="delistReason" rows="4" placeholder="请说明下架原因，例如：版本重大缺陷、运营策略调整、版权授权到期等"></textarea>
+          <p class="w-field-help" id="delistReasonHelp">至少填写 5 个字，便于平台审核。</p>
+        </div>
+
+        <div class="w-field">
+          <label class="w-field-label">手机号后四位 <em>*</em></label>
+          <div class="w-code-boxes" id="delistPhoneBoxes" role="group" aria-label="手机号后四位">
+            <input class="w-code-box" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位" autocomplete="off">
+            <input class="w-code-box" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位" autocomplete="off">
+            <input class="w-code-box" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位" autocomplete="off">
+            <input class="w-code-box" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位" autocomplete="off">
+          </div>
+          <input type="hidden" id="delistPhone" value="">
+          <p class="w-field-help" id="delistPhoneHelp">用于验证操作人为认证主体本人。</p>
+        </div>
+      </div>
+      <div class="w-modal-foot">
+        <button class="w-btn w-btn-ghost" type="button" id="delistCancel">取消</button>
+        <button class="w-btn w-btn-primary is-danger" type="button" id="delistConfirm">确认下架</button>
+      </div>
+    </div>
+  </div>
+
   <script>
   (function () {
     'use strict';
+
+    /* ================= 申请游戏下架 弹窗 ================= */
+    (function initDelistModal() {
+      var modal = document.getElementById('delistModal');
+      if (!modal) return;
+      var dialog = modal.querySelector('.w-modal-dialog');
+      var titleEl = document.getElementById('delistTitle');
+      var reasonEl = document.getElementById('delistReason');
+      var phoneEl = document.getElementById('delistPhone');
+      var boxesWrap = document.getElementById('delistPhoneBoxes');
+      var boxes = boxesWrap ? Array.prototype.slice.call(boxesWrap.querySelectorAll('.w-code-box')) : [];
+      var reasonHelp = document.getElementById('delistReasonHelp');
+      var phoneHelp = document.getElementById('delistPhoneHelp');
+      var btnClose = document.getElementById('delistClose');
+      var btnCancel = document.getElementById('delistCancel');
+      var btnConfirm = document.getElementById('delistConfirm');
+      var currentBtn = null;   // 触发弹窗的「申请下架」按钮
+      var currentRow = null;
+
+      /* 把 4 个小框的值同步到隐藏 input */
+      function readPhone() {
+        var v = boxes.map(function (b) { return b.value.replace(/\D/g, ''); }).join('');
+        if (phoneEl) phoneEl.value = v;
+        return v;
+      }
+
+      function clearBoxes() {
+        boxes.forEach(function (b) { b.value = ''; b.classList.remove('is-err'); });
+        if (phoneEl) phoneEl.value = '';
+      }
+
+      function resetHelp() {
+        reasonHelp.textContent = '至少填写 5 个字，便于平台审核。';
+        reasonHelp.classList.remove('is-err');
+        phoneHelp.textContent = '用于验证操作人为认证主体本人。';
+        phoneHelp.classList.remove('is-err');
+        reasonEl.classList.remove('is-err');
+        boxes.forEach(function (b) { b.classList.remove('is-err'); });
+      }
+
+      function open(btn) {
+        currentBtn = btn;
+        currentRow = btn.closest('tr');
+        titleEl.textContent = btn.getAttribute('data-delist') === '申请游戏下架'
+          ? '申请游戏下架'
+          : '申请游戏下架';
+        reasonEl.value = '';
+        clearBoxes();
+        resetHelp();
+        modal.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        setTimeout(function () { reasonEl.focus(); }, 30);
+      }
+
+      function close() {
+        modal.hidden = true;
+        document.documentElement.style.overflow = '';
+        currentBtn = null;
+        currentRow = null;
+      }
+
+      function fail(el, helpEl, msg) {
+        el.classList.add('is-err');
+        helpEl.textContent = msg;
+        helpEl.classList.add('is-err');
+        el.focus();
+      }
+
+      function confirm() {
+        if (!currentBtn || !currentRow) return;
+        var reason = (reasonEl.value || '').trim();
+        var phone = readPhone();
+
+        resetHelp();
+
+        if (reason.length < 5) {
+          fail(reasonEl, reasonHelp, '请填写下架原因（至少 5 个字）');
+          return;
+        }
+        if (!/^\d{4}$/.test(phone)) {
+          /* 4 个小框整体标红，聚焦到第一个空框 */
+          boxes.forEach(function (b) { b.classList.add('is-err'); });
+          phoneHelp.textContent = '请填写完整的手机号后四位';
+          phoneHelp.classList.add('is-err');
+          var firstEmpty = boxes.filter(function (b) { return !b.value; })[0] || boxes[0];
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+
+        /* 状态改为「申请下架中」 */
+        var badge = currentRow.querySelector('td[data-label="当前状态"] .w-badge');
+        if (badge) {
+          badge.className = 'w-badge is-amber';
+          badge.textContent = '申请下架中';
+        }
+
+        /* 申请下架按钮置灰禁用 */
+        currentBtn.disabled = true;
+        currentBtn.classList.add('is-disabled');
+        currentBtn.classList.remove('is-danger');
+        currentBtn.setAttribute('aria-disabled', 'true');
+        currentBtn.removeAttribute('data-delist');
+
+        /* 行状态分类改为「下架处理中」，从「已通过」筛选中移除 */
+        currentRow.setAttribute('data-cat', 'delisting');
+
+        close();
+
+        /* toast 提示（works.js 的 showToast 在闭包里，这里直接复用 #wToast 元素） */
+        var t = document.getElementById('wToast');
+        if (t) {
+          t.innerHTML = '<i class="ri-checkbox-circle-line"></i>下架申请已提交，平台将在 1–2 个工作日内处理';
+          t.classList.add('is-on');
+          clearTimeout(window.__delistToastTimer);
+          window.__delistToastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2800);
+        }
+      }
+
+      /* 打开：委托绑定，兼容筛选中动态变化的行 */
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delist]');
+        if (!btn || btn.disabled) return;
+        e.preventDefault();
+        open(btn);
+      });
+
+      btnClose.addEventListener('click', close);
+      btnCancel.addEventListener('click', close);
+      btnConfirm.addEventListener('click', confirm);
+
+      /* 点击遮罩关闭 */
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) close();
+      });
+
+      /* Esc 关闭 */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+      });
+
+      /* 4 个小框：只允许数字，输入后自动跳下一格，退格回上一格 */
+      boxes.forEach(function (box, idx) {
+        box.addEventListener('input', function () {
+          var v = box.value.replace(/\D/g, '');
+          box.value = v.slice(-1);
+          box.classList.remove('is-err');
+          boxes.forEach(function (b) { b.classList.remove('is-err'); });
+          phoneHelp.textContent = '用于验证操作人为认证主体本人。';
+          phoneHelp.classList.remove('is-err');
+          readPhone();
+          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+        });
+
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].focus();
+            boxes[idx - 1].value = '';
+            readPhone();
+            e.preventDefault();
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            boxes[idx - 1].focus();
+          } else if (e.key === 'ArrowRight' && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+        });
+
+        /* 粘贴 4 位数字时自动分配 */
+        box.addEventListener('paste', function (e) {
+          var txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+          var digits = txt.replace(/\D/g, '').slice(0, 4);
+          if (!digits) return;
+          e.preventDefault();
+          digits.split('').forEach(function (d, k) {
+            if (boxes[k]) boxes[k].value = d;
+          });
+          readPhone();
+          (boxes[Math.min(digits.length, 3)] || boxes[3]).focus();
+        });
+      });
+
+      /* 输入时清除原因框错误态 */
+      reasonEl.addEventListener('input', function () {
+        reasonEl.classList.remove('is-err');
+        reasonHelp.textContent = '至少填写 5 个字，便于平台审核。';
+        reasonHelp.classList.remove('is-err');
+      });
+    })();
+
+    /* ================= 申请重新上架：状态流转回「平台审核中」 ================= */
+    (function initRelist() {
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-relist]');
+        if (!btn || btn.disabled) return;
+        e.preventDefault();
+
+        var row = btn.closest('tr');
+        if (!row) return;
+
+        var name = btn.getAttribute('data-relist') || '';
+
+        /* 状态徽章 → 平台审核中 */
+        var badge = row.querySelector('td[data-label="当前状态"] .w-badge');
+        if (badge) {
+          badge.className = 'w-badge is-blue';
+          badge.textContent = '平台审核中';
+        }
+
+        /* 该行不再属于「已下架」，改到「审核中」分类 */
+        row.setAttribute('data-cat', 'reviewing');
+
+        /* 按钮全部替换：查看详情 / 去修改（不再显示申请重新上架） */
+        var actions = row.querySelector('.w-table-actions');
+        if (actions) {
+          var detailBtn = actions.querySelector('[data-go="detail"]');
+          var detailAttrs = detailBtn
+            ? ' data-title="' + (detailBtn.getAttribute('data-title') || name) +
+              '" data-status="平台审核中" data-meta="' + (detailBtn.getAttribute('data-meta') || '') + '"'
+            : ' data-title="' + name + '" data-status="平台审核中"';
+          actions.innerHTML =
+            '<button class="w-link" type="button" data-go="detail"' + detailAttrs + '>查看详情</button>' +
+            '<button class="w-link is-warn" type="button" data-go="submit">去修改</button>';
+        }
+
+        /* 整行仍可点击进详情，保持 data-row-detail */
+        if (!row.hasAttribute('data-row-detail')) row.setAttribute('data-row-detail', name);
+
+        /* toast */
+        var t = document.getElementById('wToast');
+        if (t) {
+          t.innerHTML = '<i class="ri-checkbox-circle-line"></i>重新上架申请已提交，作品回到平台审核中';
+          t.classList.add('is-on');
+          clearTimeout(window.__relistToastTimer);
+          window.__relistToastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2800);
+        }
+      });
+    })();
 
     var card = document.querySelector('.w-table-card');
     if (!card) return;
@@ -832,7 +1193,7 @@ https://sandbox.aigame.cn</textarea></label>
     var state = { cat: 'all', kw: '' };
     var lockedH = 0;
 
-    /* 「审核中」包含平台审核中与国家新闻出版署审核中，二者 data-cat 同为 reviewing */
+    /* 「审核中」筛选匹配 data-cat=reviewing 的行 */
     function matches(row) {
       if (state.cat !== 'all') {
         var cats = (row.getAttribute('data-cat') || '').split(/\s+/);
@@ -843,20 +1204,19 @@ https://sandbox.aigame.cn</textarea></label>
       return name.indexOf(state.kw) > -1;
     }
 
-    /* 按「全部可见」时的高度锁定列表区，切换筛选不会让页面跳动 */
+    /* 按「全部可见」时的高度锁定整张卡片，切换筛选不会让页面跳动。
+       注意：.w-table-scroll 是 overflow-y:visible，对它设 min-height 无效，
+       且 #wEmpty 在 .w-table-card 内部，所以锁在父级卡片上最稳。
+       html 的 scrollbar-gutter:stable 另外保证滚动条出现/消失时宽度不变。 */
     function lockHeight() {
-      if (!scrollEl) return;
-      scrollEl.style.minHeight = '';
-      if (empty) empty.style.minHeight = '';
+      if (!scrollEl || !card) return;
+      card.style.minHeight = '';
       rows.forEach(function (r) { r.hidden = false; });
       scrollEl.hidden = false;
       if (empty) empty.hidden = true;
 
-      lockedH = Math.ceil(scrollEl.getBoundingClientRect().height);
-      if (lockedH > 0) {
-        scrollEl.style.minHeight = lockedH + 'px';
-        if (empty) empty.style.minHeight = lockedH + 'px';
-      }
+      lockedH = Math.ceil(card.getBoundingClientRect().height);
+      if (lockedH > 0) card.style.minHeight = lockedH + 'px';
     }
 
     function apply() {
@@ -912,6 +1272,6 @@ https://sandbox.aigame.cn</textarea></label>
     apply();
   })();
   </script>
-  <script src="assets/works.js?v=20261203a"></script>
+  <script src="assets/works.js?v=20261215c"></script>
 </body>
 </html>

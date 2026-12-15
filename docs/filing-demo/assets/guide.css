@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    国家AI游戏审核与游戏版号申请平台 · 指南风视觉版本
    参考：NN 能力评价与证书服务平台 article/guide
    特征：暖白底、正红主色、白色内容卡、细边框、低阴影、数字序号标题
@@ -912,8 +912,6 @@ main,.hsection{background:#08090c}
 .guide-bar{width:4px;height:24px;flex-shrink:0;background:#2691e2;box-shadow:0 0 12px rgba(38,145,226,.35)}
 .guide-title{color:#fff;font-size:24px;line-height:1.4;font-weight:650}
 .guide-desc{margin-top:3px;color:#a7b0bd;font-size:13px;line-height:1.7}
-.guide-source{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#8eb8dc;font-size:12px;white-space:nowrap;transition:color .15s ease}
-.guide-source:hover{color:#5aa9e6}
 
 .guide-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .guide-link{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 13px;background:#0d1117;border:1px solid #1c222b;border-radius:6px;transition:border-color .15s ease,background .15s ease}
@@ -953,7 +951,6 @@ main,.hsection{background:#08090c}
   .guide-head{gap:10px;margin-bottom:16px;flex-wrap:wrap}
   .guide-title{font-size:20px}
   .guide-desc{font-size:12px}
-  .guide-source{margin-left:0;width:100%;font-size:11px}
   .guide-links{gap:8px;margin-bottom:12px}
   .guide-link{min-height:54px;padding:9px 11px}
   .guide-link b{font-size:12px}

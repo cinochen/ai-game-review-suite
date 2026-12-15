@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    游戏申报工作台
    登录后：我的游戏作品 / 身份认证 / 提交游戏资料 / 提审详情
    ========================================================================== */
@@ -28,8 +28,9 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* scrollbar-gutter:stable —— 筛选切换导致页面变短时，滚动条占位不变，避免内容左右跳动 */
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
 h1,h2,h3,h4,p{margin:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -910,7 +911,7 @@ body{font-size:15px}
 .w-face-pass{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--green);color:#fff;font-size:12px;font-weight:600}
 .w-face-check{width:58px;height:58px;display:grid;place-items:center;margin-bottom:14px;border:3px solid var(--green);border-radius:50%;color:var(--green);font-size:27px}
 .w-face-success b{color:var(--green);font-size:17px;font-weight:600}
-.w-face-success small{max-width:280px;margin-top:8px;color:#6f8f7f;font-size:12px;line-height:1.7}
+.w-face-success small{max-width:280px;margin:8px auto 0;color:#6f8f7f;font-size:12px;line-height:1.7;text-align:center;text-indent:0}
 .w-face-details{display:flex;flex-direction:column;gap:10px;min-width:0}
 .w-face-status,.w-face-target,.w-face-tips{background:#fff;border:1px solid #e2e6ec;padding:13px 15px}
 .w-face-status{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -990,9 +991,8 @@ body{font-size:15px}
 .w-table:not(.w-table-mini) td[data-label="版本"]{grid-column:2;grid-row:2;justify-self:end}
 .w-table:not(.w-table-mini) td[data-label="版本"]::before{display:none}
 .w-table:not(.w-table-mini) td[data-label="当前状态"]{grid-column:1/-1;grid-row:3}
-.w-table:not(.w-table-mini) td[data-label="游戏版号"]{grid-column:1/-1;grid-row:4}
-.w-table:not(.w-table-mini) td[data-label="提交时间"]{grid-column:1/-1;grid-row:5}
-.w-table:not(.w-table-mini) td[data-label="操作"]{grid-column:1/-1;grid-row:6;display:block;padding-top:12px;margin-top:5px;border-top:1px solid var(--line-soft)}
+.w-table:not(.w-table-mini) td[data-label="提交时间"]{grid-column:1/-1;grid-row:4}
+.w-table:not(.w-table-mini) td[data-label="操作"]{grid-column:1/-1;grid-row:5;display:block;padding-top:12px;margin-top:5px;border-top:1px solid var(--line-soft)}
 .w-table:not(.w-table-mini) td[data-label="操作"]::before{display:none}
 .w-table:not(.w-table-mini) .w-table-actions{justify-content:flex-start;flex-wrap:wrap;gap:8px 16px}
 .w-table:not(.w-table-mini) .w-work-name{font-size:16px}
@@ -1015,9 +1015,7 @@ body{font-size:15px}
 .w-table:not(.w-table-mini) td[data-label="类型"],
 .w-table:not(.w-table-mini) td[data-label="版本"],
 .w-table:not(.w-table-mini) td[data-label="当前状态"],
-.w-table:not(.w-table-mini) td[data-label="游戏版号"],
 .w-table:not(.w-table-mini) td[data-label="提交时间"]{flex:0 0 auto}
-.w-table:not(.w-table-mini) td[data-label="游戏版号"]{min-width:118px}
 .w-table:not(.w-table-mini) td[data-label="提交时间"]{min-width:124px}
 .w-table:not(.w-table-mini) td[data-label="操作"]{flex:0 0 auto;margin-left:auto;display:block;padding:0;border:0}
 .w-table:not(.w-table-mini) .w-table-actions{justify-content:flex-start;gap:14px}
@@ -1633,25 +1631,46 @@ body{font-size:15px}
 .w-warn-strip b{color:var(--amber);font-weight:600}
 .w-warn-strip .w-link{font-size:12px;line-height:1.7;margin-left:4px;white-space:nowrap}
 
-/* 待整改作品：行高增加，行底一行黄色提示，左侧色块图标 */
+/* 待整改作品：行高增加，行底一行提示；已驳回同理，颜色随状态 */
 .w-table tr.is-warned > td{border-bottom:0 !important;padding-bottom:4px}
 .w-warn-row > td{height:auto !important;padding:0 !important;border-bottom:1px solid var(--line-soft) !important}
 .w-warn-row .w-warn-strip{display:flex;align-items:center;gap:8px;margin:0;
   padding:0 26px 12px 26px;background:none;border:0;border-radius:0;
-  color:var(--red);font-size:12.5px;line-height:1.6}
+  font-size:12.5px;line-height:1.6}
 .w-warn-row .w-warn-strip .w-warn-ico{
   display:inline-flex;align-items:center;justify-content:center;
   width:16px;height:16px;
-  border:1px solid rgba(196,61,78,.22);
   border-radius:50%;
-  background:var(--red-soft);
-  color:var(--red);
   font-size:12px;
   line-height:1;
   flex:0 0 auto;
   margin-top:0}
 .w-warn-row .w-warn-strip span{flex:1;min-width:0}
-.w-warn-row .w-warn-strip b{font-weight:600;color:var(--red)}
+.w-warn-row .w-warn-strip b{font-weight:600}
+
+/* 待整改：黄色（与「待整改」徽章同色系） */
+.w-warn-row.is-rectify .w-warn-strip{color:var(--amber)}
+.w-warn-row.is-rectify .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(183,121,31,.28);
+  background:var(--amber-soft);
+  color:var(--amber)}
+.w-warn-row.is-rectify .w-warn-strip b{color:var(--amber)}
+
+/* 已驳回：红色（与「已驳回」徽章同色系） */
+.w-warn-row.is-reject .w-warn-strip{color:var(--red)}
+.w-warn-row.is-reject .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(196,61,78,.22);
+  background:var(--red-soft);
+  color:var(--red)}
+.w-warn-row.is-reject .w-warn-strip b{color:var(--red)}
+
+/* 兜底：未标注状态时按红色处理（保持原观感） */
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip{color:var(--red)}
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(196,61,78,.22);
+  background:var(--red-soft);
+  color:var(--red)}
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip b{color:var(--red)}
 /* 警告行与上方作品行视为同一区域：整块一起高亮，自身不单独响应 */
 .w-table tbody tr.w-warn-row:hover,
 .w-table tbody tr.w-warn-row.is-hover{background:transparent}
@@ -1745,3 +1764,698 @@ body{font-size:15px}
   .w-ocr-grid{grid-template-columns:1fr}
   .w-ocr-head{flex-direction:column;gap:6px}
 }
+
+/* ==========================================================================
+   AI 游戏合规指南（我的游戏作品 · 认证入口下方）
+   令牌沿用本文件 :root：--blue / --line / --radius 等
+   ========================================================================== */
+.w-guide{
+  margin-top:20px;
+  padding:24px 26px 26px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+
+.w-guide-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.w-guide-head h2{
+  margin:0;
+  color:var(--ink);
+  font-size:19px;
+  line-height:1.4;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.w-guide-head p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.7;
+}
+
+.w-guide-sub{
+  position:relative;
+  margin:22px 0 14px;
+  padding-left:10px;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
+  font-weight:600;
+}
+.w-guide-sub::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:3px;
+  height:13px;
+  margin-top:-6.5px;
+  background:var(--blue);
+}
+
+/* 提审流程：5 步 */
+.w-guide-flow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+.w-guide-step{
+  display:flex;
+  flex-direction:column;
+  padding:16px 14px 15px;
+  background:#fcfdfe;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  transition:border-color .15s ease,background .15s ease;
+}
+.w-guide-step:hover{background:#f8fbff;border-color:#c9dcf2}
+.w-guide-no{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:30px;
+  margin-bottom:10px;
+  border-radius:3px;
+  background:var(--soft);
+  color:var(--blue);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.w-guide-no.is-green{background:var(--green-soft);color:var(--green)}
+.w-guide-no.is-purple{background:#f3edff;color:#7a4fd0}
+.w-guide-no.is-amber{background:var(--amber-soft);color:var(--amber)}
+.w-guide-no.is-blue{background:#e8f1fd;color:var(--blue)}
+.w-guide-step h4{
+  margin:0 0 8px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line-soft);
+  color:var(--ink);
+  font-size:13.5px;
+  line-height:1.4;
+  font-weight:600;
+}
+.w-guide-step p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.85;
+}
+
+/* 合规要求：3 项 */
+.w-guide-reqs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.w-guide-req{
+  padding:15px 16px;
+  background:#f7f9fc;
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+}
+.w-guide-req h4{
+  margin:0 0 7px;
+  color:var(--ink);
+  font-size:13.5px;
+  line-height:1.4;
+  font-weight:600;
+}
+.w-guide-req p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.85;
+}
+
+/* 特别提醒 */
+.w-guide-note{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+  padding:13px 16px;
+  background:var(--soft);
+  border-left:3px solid var(--blue);
+  border-radius:var(--radius);
+}
+.w-guide-note strong{
+  flex:0 0 auto;
+  color:var(--blue);
+  font-size:12.5px;
+  font-weight:600;
+}
+.w-guide-note span{
+  color:var(--ink);
+  font-size:12.5px;
+  line-height:1.7;
+}
+
+@media (max-width:1120px){
+  .w-guide-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .w-guide-reqs{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .w-guide{padding:20px 18px 20px}
+  .w-guide-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .w-guide-flow{grid-template-columns:1fr}
+  .w-guide-head h2{font-size:17px}
+  .w-guide-note{flex-direction:column;align-items:flex-start;gap:5px}
+}
+
+/* ==========================================================================
+   合规承诺函 · A4 文书预览
+   ========================================================================== */
+.w-promise-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* 上传框可点击预览 */
+.w-upload-wide{cursor:pointer}
+.w-upload-wide:hover{border-color:#c9dcf2;background:#fbfdff}
+
+/* 外层：纸张居中 */
+.w-doc-wrap{
+  padding:4px 0 0;
+  background:#f2f4f7;
+  border-radius:2px;
+}
+
+/* A4 纸张：210×297mm，屏幕按 96dpi ≈ 794×1123px */
+.w-doc{
+  width:794px;
+  max-width:100%;
+  min-height:1123px;
+  margin:0 auto;
+  padding:56px 68px 44px;
+  background:#fff;
+  box-shadow:0 2px 16px rgba(15,23,34,.12);
+  color:#1a1d21;
+  font-family:"Songti SC","SimSun","宋体",serif;
+  font-size:14px;
+  line-height:2;
+}
+
+/* 红头 */
+.w-doc-head{
+  padding-bottom:18px;
+  margin-bottom:20px;
+  border-bottom:2px solid #1a1d21;
+  text-align:center;
+}
+.w-doc-org{
+  margin:0 0 18px;
+  color:#b3202a;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.12em;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.w-doc-title{
+  margin:0;
+  color:#111;
+  font-size:26px;
+  line-height:1.5;
+  font-weight:700;
+  letter-spacing:.06em;
+  font-family:"PingFang SC","Microsoft YaHei","黑体",sans-serif;
+}
+.w-doc-no{
+  margin:14px 0 0;
+  color:#5b6169;
+  font-size:12px;
+  letter-spacing:.02em;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+/* 正文 */
+.w-doc-body{text-align:justifytext-align:justify}
+.w-doc-lead{
+  margin:0 0 14px;
+  text-indent:2em;
+  font-size:14px;
+  line-height:1.9;
+}
+.w-doc-clauses{
+  margin:0 0 14px;
+  padding:0;
+  list-style:none;
+  counter-reset:none;
+}
+.w-doc-clauses li{
+  position:relative;
+  margin:0 0 4px;
+  padding-left:2em;
+  font-size:14px;
+  line-height:1.9;
+  text-align:justify;
+}
+.w-doc-clauses li b{
+  display:block;
+  margin-bottom:0;
+  font-weight:700;
+}
+
+/* 签署栏 */
+.w-doc-sign{
+  margin-top:22px;
+  padding-top:6px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.w-doc-sign-row{
+  display:flex;
+  gap:40px;
+  margin-bottom:20px;
+}
+.w-doc-sign-row.is-single{display:block}
+.w-doc-sign-cell{flex:1 1 0;min-width:0}
+.w-doc-sign-row.is-single .w-doc-sign-cell{max-width:420px}
+.w-doc-sign-label{
+  display:block;
+  margin-bottom:20px;
+  color:#3a4048;
+  font-size:13px;
+  letter-spacing:.02em;
+}
+.w-doc-sign-line{
+  display:block;
+  height:0;
+  border-bottom:1px solid #1a1d21;
+}
+.w-doc-sign-line.is-date{
+  padding-bottom:2px;
+  border-bottom:0;
+  color:#1a1d21;
+  font-size:13px;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+.w-doc-sign-tip{
+  margin:12px 0 0;
+  padding-top:14px;
+  border-top:1px dashed #c9cdd4;
+  color:#6b7280;
+  font-size:11.5px;
+  line-height:1.8;
+}
+.w-doc-sign-tip i{margin-right:4px;font-size:13px;vertical-align:-1px}
+
+/* 底部操作条 */
+.w-doc-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:794px;
+  max-width:100%;
+  margin:14px auto 4px;
+  padding:12px 16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.w-doc-bar-note{
+  color:var(--muted);
+  font-size:12px;
+}
+.w-doc-bar-actions{display:flex;align-items:center;gap:8px}
+
+@media (max-width:900px){
+  .w-doc{padding:44px 28px 40px}
+  .w-doc-title{font-size:21px}
+  .w-doc-org{font-size:13px}
+  .w-doc-sign-row{flex-direction:column;gap:22px}
+  .w-doc-sign-row.is-single .w-doc-sign-cell{max-width:none}
+  .w-doc-bar{flex-direction:column;align-items:flex-start;gap:10px}
+  .w-doc-bar-actions{width:100%}
+  .w-doc-bar-actions .w-btn{flex:1}
+}
+
+/* 打印：只出纸张，隐藏操作条 */
+@media print{
+  body *{visibility:hidden}
+  .w-doc, .w-doc *{visibility:visible}
+  .w-doc{position:absolute;left:0;top:0;width:100%;min-height:auto;box-shadow:none;padding:0}
+  .w-doc-bar{display:none!important}
+}
+
+/* ==========================================================================
+   通用弹窗（申请游戏下架 等）
+   ========================================================================== */
+.w-modal{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(15,23,34,.52);
+}
+.w-modal[hidden]{display:none}
+
+.w-modal-dialog{
+  width:min(480px,100%);
+  max-height:88vh;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:0 24px 64px rgba(9,14,22,.28);
+}
+
+.w-modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--line-soft);
+}
+.w-modal-head b{
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.w-modal-close{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:3px;
+  color:var(--muted);
+  font-size:17px;
+  transition:background .15s ease,color .15s ease;
+}
+.w-modal-close:hover{background:#f2f4f7;color:var(--ink)}
+
+.w-modal-body{
+  padding:18px 20px 6px;
+  overflow:auto;
+}
+.w-modal-lead{
+  margin:0 0 16px;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.8;
+}
+
+.w-modal-body .w-field{margin-bottom:16px}
+.w-field-label{
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.6;
+}
+.w-field-label em{
+  color:var(--red);
+  font-style:normal;
+  margin-left:2px;
+}
+.w-field-help{
+  margin:0;
+  color:var(--muted-2);
+  font-size:11.5px;
+  line-height:1.7;
+}
+.w-field-help.is-err{color:var(--red)}
+
+/* 弹窗内文本域：多行、较高 */
+.w-modal-body .w-textarea{
+  height:auto;
+  min-height:96px;
+  padding:9px 11px;
+  font-size:12.5px;
+  line-height:1.75;
+  resize:vertical;
+}
+.w-modal-body .w-input{
+  height:38px;
+  padding:0 11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:12.5px;
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.w-modal-body .w-textarea:focus,
+.w-modal-body .w-input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(23,91,203,.10);
+}
+.w-modal-body .w-textarea.is-err,
+.w-modal-body .w-input.is-err{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(196,61,78,.10);
+}
+
+/* 手机号后四位：4 个独立小框，水平居中、等距均分 */
+.w-code-boxes{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:4px 0 2px;
+}
+.w-code-box{
+  width:52px;
+  height:52px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  font-size:20px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.w-code-box:hover{border-color:#c9cdd4}
+.w-code-box:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(23,91,203,.10);
+  background:#fbfdff;
+}
+.w-code-box.is-err{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(196,61,78,.10);
+  background:#fffafa;
+}
+
+.w-modal-foot{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding:14px 20px 18px;
+  border-top:1px solid var(--line-soft);
+}
+.w-modal-foot .w-btn{height:36px;padding:0 18px}
+
+/* 危险主按钮 */
+.w-btn-primary.is-danger{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+}
+.w-btn-primary.is-danger:hover{background:#a83342;border-color:#a83342}
+
+/* 被禁用的「申请下架」按钮 */
+.w-table:not(.w-table-mini) .w-table-actions .w-link.is-disabled{
+  border-color:var(--line);
+  background:#f4f6f8;
+  color:var(--muted-2);
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+@media (max-width:700px){
+  .w-modal{padding:16px}
+  .w-modal-dialog{width:100%}
+  .w-modal-body{padding:16px 16px 4px}
+  .w-modal-head{padding:14px 16px}
+  .w-modal-foot{padding:12px 16px 16px}
+  .w-modal-foot .w-btn{flex:1}
+  .w-code-boxes{gap:10px}
+  .w-code-box{width:46px;height:46px;font-size:18px}
+}
+
+/* ==========================================================================
+   作品列表：整行可点击进入详情
+   ========================================================================== */
+.w-table:not(.w-table-mini) tr[data-row-detail]{cursor:pointer}
+.w-table:not(.w-table-mini) tr[data-row-detail]:hover{background:#fafcff}
+/* 行内按钮保持自身光标与层级，不受整行点击影响 */
+.w-table:not(.w-table-mini) tr[data-row-detail] .w-table-actions,
+.w-table:not(.w-table-mini) tr[data-row-detail] button,
+.w-table:not(.w-table-mini) tr[data-row-detail] a{cursor:pointer}
+/* 键盘可达：聚焦整行时给可见轮廓 */
+.w-table:not(.w-table-mini) tr[data-row-detail]:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:-2px;
+}
+
+/* ==========================================================================
+   测试账号明细：账号 / 密码按行展示（数据中用 \n 分隔）
+   ========================================================================== */
+.w-kv b{white-space:pre-line;font-variant-numeric:tabular-nums}
+/* 窄屏时留给值的宽度更紧，允许换行而不撑破 */
+@media (max-width:700px){
+  .w-kv b{word-break:break-all}
+}
+
+/* ---------- 出版申请书：结构对齐其余上传框，操作按钮置于下方 ---------- */
+/* 覆盖 .w-upload 的居中与内边距，改为紧凑纵向排布 */
+.w-upload-doc{
+  justify-content:flex-start;
+  gap:2px;
+}
+/* 标题行：图标与文字同一行，与其余卡片视觉重量一致 */
+.w-upload-doc > i{
+  margin-bottom:2px;
+}
+.w-upload-doc b{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+/* 「点击上传」与其余卡片保持同一样式 */
+.w-upload-doc-act{
+  color:var(--blue);
+  font-size:10.5px;
+  margin-top:5px;
+  cursor:pointer;
+}
+.w-upload-doc.has-file .w-upload-doc-act{
+  color:var(--muted-2);
+}
+
+/* 下载 / 范本按钮：位于「点击上传」下方 */
+.w-upload-doc-ops{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.w-doc-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px 8px;
+  border:1px solid #cfe0f2;
+  border-radius:2px;
+  background:#fff;
+  color:var(--blue);
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.5;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.w-doc-btn i{font-size:12px}
+.w-doc-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* 文件输入铺满卡片，与 .w-upload input 行为一致 */
+.w-upload-doc > input[type="file"]{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+  z-index:1;
+}
+/* 按钮需在输入层之上才可点击 */
+.w-upload-doc-ops{position:relative;z-index:2}
+
+/* 范本文档：表格与分节 */
+.w-doc-sec{margin-top:16px}
+.w-doc-sec h4{
+  margin:0 0 8px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+}
+.w-doc-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12.5px;
+  line-height:1.7;
+}
+.w-doc-table th,
+.w-doc-table td{
+  padding:7px 10px;
+  border:1px solid #e3e9f1;
+  text-align:left;
+  vertical-align:top;
+}
+.w-doc-table th{
+  width:30%;
+  background:#f7fafd;
+  color:#41505f;
+  font-weight:600;
+  white-space:nowrap;
+}
+.w-doc-text{
+  margin:0 0 8px;
+  color:#3f4a57;
+  font-size:12.5px;
+  line-height:1.9;
+  text-indent:2em;
+}
+.w-doc-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--line-soft);
+}
+
+@media (max-width:1100px){
+  .w-upload-doc{gap:5px}
+  .w-doc-btn{font-size:10px;padding:3px 6px}
+}
+
+/* 出版申请书范本：申报机构行 / 提示 / 空白填写行 */
+.w-doc-meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 28px;
+  margin:12px 0 4px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line-soft);
+  color:#3f4a57;
+  font-size:12.5px;
+}
+.w-doc-meta-row span{display:inline-flex;align-items:center;gap:6px}
+.w-doc-meta-row em{
+  display:inline-block;
+  min-width:180px;
+  height:1em;
+  border-bottom:1px solid #b9c4d1;
+}
+.w-doc-hint{
+  margin:6px 0 0;
+  color:#6b7785;
+  font-size:12px;
+  line-height:1.85;
+}
+.w-doc-blank-line{
+  margin:10px 0 0;
+  height:1em;
+  border-bottom:1px dashed #d7dfe8;
+}
+.w-doc-sec .w-doc-table{margin-top:8px}
