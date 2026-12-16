@@ -2552,84 +2552,23 @@ body{font-size:15px}
   line-height:1;
 }
 
-/* 联网服务：链接 + 类型 + 删除 */
-.w-endpoint-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  margin-top:7px;
-}
-.w-endpoint{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 112px 38px;
-  gap:8px;
-  align-items:center;
-}
-.w-endpoint-url{min-width:0}
-.w-endpoint-type{padding-right:26px}
-
 /* 图标按钮：2px 圆角，hover 语义色 */
-.w-endpoint-del{
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--line);
-  border-radius:2px;
-  background:#fff;
-  color:var(--muted-2);
-  font-size:14px;
-  cursor:pointer;
-  transition:border-color .15s ease,background .15s ease,color .15s ease;
-}
-.w-endpoint-del:hover{
-  border-color:var(--red);
-  background:var(--red-soft);
-  color:var(--red);
-}
-.w-endpoint-del:focus-visible{
-  outline:none;
-  box-shadow:0 0 0 3px rgba(196,61,78,.18);
-}
 
 /* 添加按钮：虚线 2px 圆角，等同上传框语法 */
-.w-endpoint-add{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  height:38px;
-  margin-top:8px;
-  padding:0 16px;
-  border:1px dashed #c9d5e2;
-  border-radius:2px;
-  background:#fff;
-  color:var(--blue);
-  font-size:12.5px;
-  font-weight:600;
-  cursor:pointer;
-  transition:border-color .15s ease,background .15s ease;
-}
-.w-endpoint-add:hover{border-color:var(--blue);background:var(--soft)}
-.w-endpoint-add:focus-visible{
-  outline:none;
-  box-shadow:0 0 0 3px rgba(23,91,203,.18);
-}
-.w-endpoint-add i{font-size:14px}
 
 @media (max-width:900px){
   .w-net-type{grid-template-columns:1fr;gap:12px}
 }
 @media (max-width:560px){
   .w-seg-item{height:34px;padding:0 8px;font-size:11.5px}
-  .w-endpoint{grid-template-columns:minmax(0,1fr) 96px 34px;gap:6px}
-  .w-endpoint-del{width:34px;height:34px}
+  
+  
 }
 
 /* 尊重系统减弱动效 */
 @media (prefers-reduced-motion:reduce){
-  .w-seg-item,.w-endpoint-del,.w-endpoint-add{transition:none}
+  .w-seg-item,
 }
-
 
 /* 程序包上传说明：置于步骤标记与上传框之间 */
 .w-pkg-note{
@@ -2638,7 +2577,6 @@ body{font-size:15px}
   font-size:12px;
   line-height:1.7;
 }
-
 
 /* 字段副标题：位于标题与输入框之间 */
 /* 字段：标题 + 副标题 + 输入框 三行排版 */
@@ -2684,4 +2622,58 @@ body{font-size:15px}
   line-height:1.75;
 }
 /* 引导说明后的列表不再额外上边距 */
-.w-field-sub--lead + .w-endpoint-list{margin-top:0}
+.w-field-sub--lead + 
+
+/* 联网服务：CORS 配置说明（开发者需在自有服务端配置跨域） */
+.w-cors-note{
+  margin-top:4px;
+  padding:16px 18px;
+  background:#f7fafd;
+  border:1px solid #e3ecf6;
+  border-left:3px solid var(--blue);
+  border-radius:2px;
+}
+.w-cors-note-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:10px;
+}
+.w-cors-note-head i{
+  flex:0 0 auto;
+  color:var(--blue);
+  font-size:15px;
+}
+.w-cors-note-head b{
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.5;
+}
+.w-cors-note p{
+  margin:0 0 8px;
+  color:#4b5663;
+  font-size:12.5px;
+  line-height:1.85;
+}
+.w-cors-note p:last-child{margin-bottom:0}
+.w-cors-note code{
+  padding:1px 5px;
+  background:#eaeff6;
+  border-radius:2px;
+  color:#1c2530;
+  font-family:var(--mono);
+  font-size:11.5px;
+  word-break:break-all;
+}
+.w-cors-note .w-cors-warn{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px dashed #d8e3ef;
+  color:var(--muted);
+}
+
+@media (max-width:560px){
+  .w-cors-note{padding:14px}
+  .w-cors-note p{font-size:12px;line-height:1.8}
+}

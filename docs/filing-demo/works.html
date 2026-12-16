@@ -6,7 +6,7 @@
   <title>我的游戏作品 · 游戏申报工作台</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
-  <link rel="stylesheet" href="assets/works.css?v=20261216a">
+  <link rel="stylesheet" href="assets/works.css?v=20261216b">
 </head>
 <body>
 
@@ -715,22 +715,15 @@
 
             <!-- ========== 联网服务（仅网络游戏）========== -->
             <div class="w-subsec" data-for="online" hidden>
-              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>联网服务</h3><em>*</em></div>
-              <div class="w-field">
-                <small class="w-help w-field-sub w-field-sub--lead">请填写游戏运行时会访问的外部域名，例如登录接口、实时通信、资源 CDN 或 AI 服务域名。不要填写密码、Token 或完整接口路径。</small>
-                <div class="w-endpoint-list" id="endpointList">
-                  <div class="w-endpoint">
-                    <input class="w-input w-endpoint-url" value="https://api.aigame.cn" placeholder="填写服务地址">
-                    <select class="w-select w-endpoint-type">
-                      <option>HTTPS</option>
-                      <option>WSS</option>
-                    </select>
-                    <button class="w-endpoint-del" type="button" aria-label="删除该条"><i class="ri-delete-bin-line"></i></button>
-                  </div>
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>联网服务</h3></div>
+              <div class="w-cors-note">
+                <div class="w-cors-note-head">
+                  <i class="ri-information-line"></i>
+                  <b>请在游戏服务端放行来自 play.nn.com 的跨域访问</b>
                 </div>
-                <button class="w-endpoint-add" type="button" id="endpointAdd">
-                  <i class="ri-add-line"></i>添加网络服务
-                </button>
+                <p>提交后平台会为程序包生成一个在线试玩地址（形如 <code>play.nn.com/xxxxx</code>），玩家与审核人员都在该域名下打开你的游戏。如果游戏运行时会请求自己的服务端——登录、存档、排行榜、支付回调、实时对战等——请提前让服务端放行来自 <code>play.nn.com</code> 的跨域访问：返回 <code>Access-Control-Allow-Origin: https://play.nn.com</code>，并正确响应浏览器的 OPTIONS 预检。</p>
+                <p>接口需要携带 Cookie 或自定义鉴权头时不能用 <code>*</code> 通配，必须回具体域名并同时开启 <code>Access-Control-Allow-Credentials</code>。WebSocket 长连接同样会带上 <code>Origin: https://play.nn.com</code>，请在网关层一并放行。</p>
+                <p class="w-cors-warn">跨域没配好的典型表现是游戏能打开、但所有请求失败，卡在加载页或登录页——这部分需要游戏侧自行配置，平台无法代为开放你的服务端。</p>
               </div>
             </div>
 
@@ -1372,6 +1365,6 @@ api.aigame.cn（成绩上报）</textarea>
     apply();
   })();
   </script>
-  <script src="assets/works.js?v=20261216a"></script>
+  <script src="assets/works.js?v=20261216b"></script>
 </body>
 </html>

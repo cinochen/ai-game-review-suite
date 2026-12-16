@@ -1382,47 +1382,6 @@
     }
   }
 
-  /* ---------- 联网服务：动态增删 ---------- */
-  var list = root.querySelector('#endpointList');
-  var addBtn = root.querySelector('#endpointAdd');
-
-  function endpointRow(url, type) {
-    var row = document.createElement('div');
-    row.className = 'w-endpoint';
-    row.innerHTML =
-      '<input class="w-input w-endpoint-url" value="' + (url || '') + '" placeholder="填写服务地址">' +
-      '<select class="w-select w-endpoint-type">' +
-        '<option' + (type === 'HTTPS' ? ' selected' : '') + '>HTTPS</option>' +
-        '<option' + (type === 'WSS' ? ' selected' : '') + '>WSS</option>' +
-      '</select>' +
-      '<button class="w-endpoint-del" type="button" aria-label="删除该条"><i class="ri-delete-bin-line"></i></button>';
-    return row;
-  }
-
-  if (addBtn && list) {
-    addBtn.addEventListener('click', function () {
-      list.appendChild(endpointRow('', 'HTTPS'));
-      var inputs = list.querySelectorAll('.w-endpoint-url');
-      if (inputs.length) inputs[inputs.length - 1].focus();
-    });
-  }
-
-  if (list) {
-    list.addEventListener('click', function (e) {
-      var del = e.target.closest('.w-endpoint-del');
-      if (!del) return;
-      var rows = list.querySelectorAll('.w-endpoint');
-      if (rows.length <= 1) {
-        /* 保留最后一条，仅清空内容 */
-        var last = rows[0];
-        last.querySelector('.w-endpoint-url').value = '';
-        if (window.App && window.App.toast) window.App.toast('至少保留一条网络服务配置', 'warn');
-        return;
-      }
-      del.closest('.w-endpoint').remove();
-    });
-  }
-
   bindSeg('[data-net-type]', 'net');
   bindSeg('[data-run-type]', 'run');
   render();
