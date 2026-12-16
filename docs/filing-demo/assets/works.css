@@ -854,8 +854,7 @@ body{font-size:15px}
 /* 提交页：NN 媒体上传样式与标签选择器 */
 .w-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:16px}
 .w-media-upload{min-height:0;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#f5f6f8;border:1px dashed #d7dce3}
-.w-upload-169{aspect-ratio:16/9}
-.w-upload-215{aspect-ratio:21/5}
+.w-upload-169{aspect-ratio:16/9}
 .w-media-upload:hover{border-color:var(--blue);background:#f2f7fc}
 .w-media-upload > i{font-size:30px;color:#5f6b7a;margin:0 0 4px}
 .w-media-upload b{font-size:13px;line-height:1.4;color:var(--ink);font-weight:500}
@@ -884,7 +883,7 @@ body{font-size:15px}
 .w-tag-option:disabled{color:var(--muted-2);cursor:not-allowed}
 @media (max-width:700px){
   .w-media-grid{grid-template-columns:1fr}
-  .w-upload-215{aspect-ratio:21/5}
+  
   .w-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .w-tag-panel{width:100%}
 }
@@ -2459,3 +2458,230 @@ body{font-size:15px}
   border-bottom:1px dashed #d7dfe8;
 }
 .w-doc-sec .w-doc-table{margin-top:8px}
+
+/* ---------- 游戏版本信息与程序包 ----------
+   规范对齐：圆角 2px / 间距 8pt / 1px 边框 / 四态交互 / 无投影
+   ------------------------------------------------ */
+
+/* 顶部两级选择器：上下留白 16，底部 1px 分割 */
+.w-net-type{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 24px;
+  padding-bottom:16px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line-soft);
+}
+
+/* 分段控件：容器 1px 描边 + 2px 圆角，选中政务蓝实底 */
+.w-seg{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  margin-top:4px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+.w-seg-item{
+  position:relative;
+  height:36px;
+  padding:0 12px;
+  border:0;
+  border-left:1px solid var(--line);
+  border-radius:0;
+  background:#fff;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.w-seg-item:first-child{border-left:0}
+.w-seg-item:hover{background:var(--surface-2,#f4f6f8);color:var(--ink)}
+.w-seg-item.is-on{
+  background:var(--blue);
+  color:#fff;
+  font-weight:600;
+}
+.w-seg-item:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(23,91,203,.45);
+  z-index:1;
+}
+
+/* 子区块：1px 实线分隔 + 16 间距 */
+.w-subsec{
+  padding-top:16px;
+  margin-top:16px;
+  border-top:1px solid var(--line-soft);
+}
+.w-subsec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.w-subsec[hidden]{display:none!important}
+
+/* 子区块头：左侧 4px 政务蓝竖条（对齐区块标题语法） */
+.w-subsec-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.w-subsec-bar{
+  flex:0 0 auto;
+  width:3px;
+  height:14px;
+  border-radius:0;
+  background:var(--blue);
+}
+.w-subsec-head h3{
+  margin:0;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:-.01em;
+}
+.w-subsec-head em{
+  color:var(--red);
+  font-style:normal;
+  font-size:12px;
+  line-height:1;
+}
+
+/* 联网服务：链接 + 类型 + 删除 */
+.w-endpoint-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:7px;
+}
+.w-endpoint{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 112px 38px;
+  gap:8px;
+  align-items:center;
+}
+.w-endpoint-url{min-width:0}
+.w-endpoint-type{padding-right:26px}
+
+/* 图标按钮：2px 圆角，hover 语义色 */
+.w-endpoint-del{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:#fff;
+  color:var(--muted-2);
+  font-size:14px;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease;
+}
+.w-endpoint-del:hover{
+  border-color:var(--red);
+  background:var(--red-soft);
+  color:var(--red);
+}
+.w-endpoint-del:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(196,61,78,.18);
+}
+
+/* 添加按钮：虚线 2px 圆角，等同上传框语法 */
+.w-endpoint-add{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  height:38px;
+  margin-top:8px;
+  padding:0 16px;
+  border:1px dashed #c9d5e2;
+  border-radius:2px;
+  background:#fff;
+  color:var(--blue);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+.w-endpoint-add:hover{border-color:var(--blue);background:var(--soft)}
+.w-endpoint-add:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(23,91,203,.18);
+}
+.w-endpoint-add i{font-size:14px}
+
+@media (max-width:900px){
+  .w-net-type{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:560px){
+  .w-seg-item{height:34px;padding:0 8px;font-size:11.5px}
+  .w-endpoint{grid-template-columns:minmax(0,1fr) 96px 34px;gap:6px}
+  .w-endpoint-del{width:34px;height:34px}
+}
+
+/* 尊重系统减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  .w-seg-item,.w-endpoint-del,.w-endpoint-add{transition:none}
+}
+
+
+/* 程序包上传说明：置于步骤标记与上传框之间 */
+.w-pkg-note{
+  margin:0 0 8px;
+  color:var(--muted-2);
+  font-size:12px;
+  line-height:1.7;
+}
+
+
+/* 字段副标题：位于标题与输入框之间 */
+/* 字段：标题 + 副标题 + 输入框 三行排版 */
+.w-field-sub{
+  display:block;
+  margin:0;
+  color:var(--muted-2);
+  font-size:12px;
+  line-height:1.75;
+}
+/* 标题 → 副标题：4px（抵消 .w-field 的 5px gap 后净 4px） */
+.w-field > .w-field-sub{margin-top:-1px}
+/* 副标题 → 输入框：12px（5px gap + 7px） */
+.w-field > .w-field-sub + .w-input{margin-top:7px}
+
+/* 版本信息：版本号 + 游戏版号 两列等宽，更新说明跨满整行 */
+.w-ver-info{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 16px;
+  align-items:start;
+}
+.w-ver-info > .w-field{min-width:0}
+.w-ver-info > .w-field > .w-input{width:100%}
+.w-ver-info > .w-ver-full{grid-column:1/-1}
+.w-ver-info > .w-ver-full > .w-textarea{width:100%}
+
+@media (max-width:700px){
+  .w-ver-info{grid-template-columns:1fr}
+  .w-ver-info > .w-ver-full{grid-column:auto}
+}
+
+/* 程序包：上传框与入口文件之间的间距 */
+.w-pkg-upload{margin-top:0}
+.w-pkg-entry{margin-top:16px}
+.w-pkg-entry .w-field{margin-bottom:0}
+
+/* 联网服务：无字段标题时的引导说明（直接置于区块标题下方） */
+.w-field-sub--lead{
+  margin:0 0 10px;
+  color:var(--muted-2);
+  font-size:12px;
+  line-height:1.75;
+}
+/* 引导说明后的列表不再额外上边距 */
+.w-field-sub--lead + .w-endpoint-list{margin-top:0}

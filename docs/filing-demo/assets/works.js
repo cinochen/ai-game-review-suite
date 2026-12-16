@@ -1320,4 +1320,112 @@
   }
 })();
 
+
+
+/* ==========================================================================
+   游戏版本信息与程序包：联网类型 × 运行方式 联动
+   组合规则：
+     单机+网页版  → 程序包（入口文件）
+     单机+客户端  → 程序包（启动文件）+ 运行配置
+     网络+网页版  → 程序包（入口文件）+ 联网服务
+     网络+客户端  → 程序包（启动文件）+ 运行配置 + 联网服务
+   ========================================================================== */
+(function initVersionPackage() {
+  'use strict';
+
+  var section = document.querySelector('.w-card.w-section [data-net-type]');
+  if (!section) return;
+  var root = section.closest('.w-card.w-section');
+
+  var state = { net: 'offline', run: 'web' };
+
+  /* ---------- 分段选择器 ---------- */
+  function bindSeg(selector, key) {
+    var group = root.querySelector(selector);
+    if (!group) return;
+    var items = Array.prototype.slice.call(group.querySelectorAll('.w-seg-item'));
+    items.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        items.forEach(function (b) {
+          var on = (b === btn);
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        state[key] = btn.getAttribute('data-value');
+        render();
+      });
+    });
+  }
+
+  /* ---------- 按组合显隐 ---------- */
+  function render() {
+    var isOnline = state.net === 'online';
+    var isExe = state.run === 'exe';
+
+    /* 运行方式相关：web / exe 二选一 */
+    Array.prototype.slice.call(root.querySelectorAll('[data-for="web"]')).forEach(function (el) {
+      el.hidden = isExe;
+    });
+    Array.prototype.slice.call(root.querySelectorAll('[data-for="exe"]')).forEach(function (el) {
+      el.hidden = !isExe;
+    });
+
+    /* 联网服务：仅网络游戏显示 */
+    Array.prototype.slice.call(root.querySelectorAll('[data-for="online"]')).forEach(function (el) {
+      el.hidden = !isOnline;
+    });
+
+    /* 程序包说明随运行方式变化 */
+    var pkgSmall = root.querySelector('.w-pkg-name');
+    if (pkgSmall) {
+      pkgSmall.setAttribute('data-run', state.run);
+    }
+  }
+
+  /* ---------- 联网服务：动态增删 ---------- */
+  var list = root.querySelector('#endpointList');
+  var addBtn = root.querySelector('#endpointAdd');
+
+  function endpointRow(url, type) {
+    var row = document.createElement('div');
+    row.className = 'w-endpoint';
+    row.innerHTML =
+      '<input class="w-input w-endpoint-url" value="' + (url || '') + '" placeholder="填写服务地址">' +
+      '<select class="w-select w-endpoint-type">' +
+        '<option' + (type === 'HTTPS' ? ' selected' : '') + '>HTTPS</option>' +
+        '<option' + (type === 'WSS' ? ' selected' : '') + '>WSS</option>' +
+      '</select>' +
+      '<button class="w-endpoint-del" type="button" aria-label="删除该条"><i class="ri-delete-bin-line"></i></button>';
+    return row;
+  }
+
+  if (addBtn && list) {
+    addBtn.addEventListener('click', function () {
+      list.appendChild(endpointRow('', 'HTTPS'));
+      var inputs = list.querySelectorAll('.w-endpoint-url');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+  }
+
+  if (list) {
+    list.addEventListener('click', function (e) {
+      var del = e.target.closest('.w-endpoint-del');
+      if (!del) return;
+      var rows = list.querySelectorAll('.w-endpoint');
+      if (rows.length <= 1) {
+        /* 保留最后一条，仅清空内容 */
+        var last = rows[0];
+        last.querySelector('.w-endpoint-url').value = '';
+        if (window.App && window.App.toast) window.App.toast('至少保留一条网络服务配置', 'warn');
+        return;
+      }
+      del.closest('.w-endpoint').remove();
+    });
+  }
+
+  bindSeg('[data-net-type]', 'net');
+  bindSeg('[data-run-type]', 'run');
+  render();
+})();
+
 })();

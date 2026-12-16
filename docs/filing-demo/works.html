@@ -6,7 +6,7 @@
   <title>我的游戏作品 · 游戏申报工作台</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
-  <link rel="stylesheet" href="assets/works.css?v=20261215d">
+  <link rel="stylesheet" href="assets/works.css?v=20261216a">
 </head>
 <body>
 
@@ -611,10 +611,6 @@
                 <label class="w-upload w-media-upload w-upload-169"><input type="file" hidden><i class="ri-video-upload-line"></i><b>点击上传演示视频</b><small>MP4，16:9，15–60 秒，≤ 100MB</small></label>
               </div>
               <div class="w-field w-span2">
-                <span>游戏横幅</span>
-                <label class="w-upload w-media-upload w-upload-215"><input type="file" hidden><i class="ri-panorama-line"></i><b>点击上传游戏横幅</b><small>JPG / PNG，21:5，建议 1680×400，≤ 5MB</small></label>
-              </div>
-              <div class="w-field w-span2">
                 <span>宣传截图 <em>*</em></span>
                 <div class="w-shots">
                   <label class="w-shot"><input type="file" hidden><i class="ri-image-add-line"></i><span>截图 1</span></label>
@@ -648,16 +644,118 @@
           </section>
 
           <section class="w-card w-section">
-            <div class="w-section-head"><span class="w-num">3</span><div><h2>游戏程序包与在线试玩</h2><p>审核与试玩基于该版本，请确保链接在审核期内有效</p></div></div>
-            <div class="w-grid">
-              <label class="w-field"><span>版本号 <em>*</em></span><input class="w-input" value="v1.0.0"></label>
-              <label class="w-field"><span>沙盒在线试玩链接 <em>*</em></span><input class="w-input" value="https://sandbox.aigame.cn/play/fog-changan"></label>
-              <label class="w-field"><span>隐私政策链接 <em>*</em></span><input class="w-input" value="https://www.aigame.cn/legal/privacy"></label>
-              <label class="w-field"><span>更新说明 <em>*</em></span><input class="w-input" value="首发版本，含 5 章主线与 AI 对白系统"></label>
-              <label class="w-field w-span2"><span>请求域名白名单 <em>*</em></span><textarea class="w-textarea">https://api.aigame.cn
-https://sandbox.aigame.cn</textarea></label>
+            <div class="w-section-head"><span class="w-num">3</span><div><h2>游戏版本信息与程序包</h2><p>填写版本号与试玩入口并上传程序包，审核以该版本为准，请确保链接在审核期内有效</p></div></div>
+
+            <!-- ========== 运行方式选择 ========== -->
+            <div class="w-net-type">
+              <div class="w-field">
+                <span>游戏联网类型 <em>*</em></span>
+                <div class="w-seg" data-net-type role="group" aria-label="游戏联网类型">
+                  <button class="w-seg-item is-on" type="button" data-value="offline" aria-pressed="true">单机游戏</button>
+                  <button class="w-seg-item" type="button" data-value="online" aria-pressed="false">网络游戏</button>
+                </div>
+              </div>
+              <div class="w-field">
+                <span>游戏运行方式 <em>*</em></span>
+                <div class="w-seg" data-run-type role="group" aria-label="游戏运行方式">
+                  <button class="w-seg-item is-on" type="button" data-value="web" aria-pressed="true">网页版</button>
+                  <button class="w-seg-item" type="button" data-value="exe" aria-pressed="false">Windows 客户端（.exe）</button>
+                </div>
+              </div>
             </div>
-            <label class="w-upload w-upload-wide"><input type="file" hidden><i class="ri-file-zip-line"></i><b>fog-changan-v1.0.0.zip</b><small>已选择 · 提交后由平台核验</small><span>重新上传</span></label>
+
+            <!-- ========== 游戏程序包 ========== -->
+            <div class="w-subsec">
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>游戏程序包</h3><em>*</em></div>
+
+              <p class="w-pkg-note">上传完整程序包，由平台保存、部署并生成试玩地址</p>
+              <label class="w-upload w-upload-wide w-pkg-upload">
+                <input type="file" hidden>
+                <i class="ri-file-zip-line"></i>
+                <b class="w-pkg-name">fog-changan-v1.0.0.zip</b>
+                <small>已选择 · 提交后由平台核验</small>
+                <span>重新上传</span>
+              </label>
+
+
+              <!-- 网页版：入口文件 -->
+              <div class="w-grid w-pkg-entry" data-for="web">
+                <label class="w-field w-span2">
+                  <span>网页入口文件 <em>*</em></span>
+                  <small class="w-help w-field-sub">网页入口文件是玩家打开游戏时首先加载的 HTML 文件。通常填写 index.html。它必须位于压缩包根目录，并能正确加载脚本、样式和资源。</small>
+                  <input class="w-input" value="index.html" placeholder="如 index.html">
+                </label>
+              </div>
+
+              <!-- 客户端：启动文件 -->
+              <div class="w-grid w-pkg-entry" data-for="exe" hidden>
+                <label class="w-field w-span2">
+                  <span>游戏启动文件 <em>*</em></span>
+                  <small class="w-help w-field-sub">游戏启动文件是平台启动游戏时执行的主程序。请选择真正进入游戏的 EXE，不要选择安装程序、卸载程序或配置工具。</small>
+                  <input class="w-input" value="FogChangan.exe" placeholder="如 game.exe">
+                </label>
+              </div>
+            </div>
+
+            <!-- ========== 运行配置（仅客户端）========== -->
+            <div class="w-subsec" data-for="exe" hidden>
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>运行配置</h3><em>*</em></div>
+              <div class="w-grid">
+                <label class="w-field">
+                  <span>系统架构 <em>*</em></span>
+                  <select class="w-select">
+                    <option>Windows 64 位</option>
+                    <option>Windows 32 位</option>
+                  </select>
+                </label>
+                <label class="w-field"><span>最低内存 <em>*</em></span><input class="w-input" value="8 GB" placeholder="如 8 GB"></label>
+                <label class="w-field w-span2"><span>存储空间 <em>*</em></span><input class="w-input" value="20 GB 可用空间" placeholder="如 20 GB 可用空间"></label>
+              </div>
+            </div>
+
+            <!-- ========== 联网服务（仅网络游戏）========== -->
+            <div class="w-subsec" data-for="online" hidden>
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>联网服务</h3><em>*</em></div>
+              <div class="w-field">
+                <small class="w-help w-field-sub w-field-sub--lead">请填写游戏运行时会访问的外部域名，例如登录接口、实时通信、资源 CDN 或 AI 服务域名。不要填写密码、Token 或完整接口路径。</small>
+                <div class="w-endpoint-list" id="endpointList">
+                  <div class="w-endpoint">
+                    <input class="w-input w-endpoint-url" value="https://api.aigame.cn" placeholder="填写服务地址">
+                    <select class="w-select w-endpoint-type">
+                      <option>HTTPS</option>
+                      <option>WSS</option>
+                    </select>
+                    <button class="w-endpoint-del" type="button" aria-label="删除该条"><i class="ri-delete-bin-line"></i></button>
+                  </div>
+                </div>
+                <button class="w-endpoint-add" type="button" id="endpointAdd">
+                  <i class="ri-add-line"></i>添加网络服务
+                </button>
+              </div>
+            </div>
+
+            <!-- ========== 公用信息 ========== -->
+            <!-- ========== 请求域名白名单 ========== -->
+            <div class="w-subsec">
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>请求域名白名单</h3><em>*</em></div>
+              <div class="w-field">
+                <small class="w-help w-field-sub w-field-sub--lead">填写游戏内会跳转或请求的外部域名；这里没填的域名，玩家点开或游戏请求时将被拦截，上线后新增也会被判为违规。</small>
+                <textarea class="w-textarea w-domain-list" placeholder="cdn.jsdelivr.net（加载渲染引擎）
+www.bilibili.com（跳转宣传视频）
+api.你的游戏域名.com（成绩上报）">cdn.jsdelivr.net（加载渲染引擎）
+www.bilibili.com（跳转宣传视频）
+api.aigame.cn（成绩上报）</textarea>
+                <small class="w-help">一行一个域名；括号内为用途说明，便于审核员判断必要性。</small>
+              </div>
+            </div>
+
+            <div class="w-subsec">
+              <div class="w-subsec-head"><span class="w-subsec-bar" aria-hidden="true"></span><h3>版本信息</h3></div>
+              <div class="w-ver-info">
+                <label class="w-field w-ver-full"><span>版本号 <em>*</em></span><input class="w-input" value="v1.0.0" placeholder="如 v1.0.0"></label>
+                <label class="w-field w-ver-full"><span>版本更新说明 <em>*</em></span><textarea class="w-textarea">首发版本，含 5 章主线与 AI 对白系统</textarea></label>
+              </div>
+            </div>
           </section>
 
           <section class="w-card w-section">
@@ -703,6 +801,11 @@ https://sandbox.aigame.cn</textarea></label>
 政治敏感</textarea></label>
               <label class="w-field w-span2"><span>AI 生成触发路径 <em>*</em></span><textarea class="w-textarea">第 2 章与 NPC「长安书生」对话 → 输入自定义对白 → 实时生成剧情 → 结果展示在对话框下方</textarea></label>
               <label class="w-field w-span2"><span>游戏防沉迷系统功能设置说明 <em>*</em></span><textarea class="w-textarea" placeholder="实名注册、付费、法定节假日时段时长控制等真实有效内容"></textarea></label>
+              <label class="w-field w-span2">
+                <span>隐私政策链接 <em>*</em></span>
+                <input class="w-input" value="https://www.aigame.cn/legal/privacy" placeholder="https://">
+                <small class="w-help">可公开访问的隐私政策页面，内容须与实际采集行为、第三方 SDK 一致</small>
+              </label>
             </div>
             <div class="w-field w-span2">
               <span>敏感场景指引</span>
@@ -1269,6 +1372,6 @@ https://sandbox.aigame.cn</textarea></label>
     apply();
   })();
   </script>
-  <script src="assets/works.js?v=20261215c"></script>
+  <script src="assets/works.js?v=20261216a"></script>
 </body>
 </html>
