@@ -2677,3 +2677,43 @@ body{font-size:15px}
   .w-cors-note{padding:14px}
   .w-cors-note p{font-size:12px;line-height:1.8}
 }
+
+/* 驳回卡片内的违规证据图 */
+.w-reject-media{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+.w-reject-media figure{
+  margin:0;
+  width:168px;
+  padding:5px;
+  background:#fff;
+  border:1px solid #f0d5d8;
+  border-radius:2px;
+  cursor:zoom-in;
+}
+.w-reject-media figure:hover{
+  border-color:#e6b8bd;
+}
+.w-reject-media figure:hover img{
+  opacity:.92;
+}
+.w-reject-media img{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#e9edf2;
+}
+.w-reject-media figcaption{
+  margin-top:4px;
+  color:var(--muted-2);
+  font-size:11px;
+  line-height:1.4;
+}
+
+@media (max-width:560px){
+  .w-reject-media figure{width:calc(50% - 5px)}
+}

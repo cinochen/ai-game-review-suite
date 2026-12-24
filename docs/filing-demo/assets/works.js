@@ -179,26 +179,23 @@
       steps: [["done","填写并提交资料"],["done","平台审核"],["bad","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-09-22 16:45 · 陈亦然（创作者）"},
-        {s:"done", t:"平台预审：预警", d:"2026-09-22 16:48 · 系统（MiniMax M3.1 Flash）· 耗时 3 分 05 秒", p:"命中 3 项预警：① 血腥描写 3 处 ② 未提供未成年人测试账号 ③ Agent 日志缺失 1 轮"},
-        {s:"done", t:"平台审核通过", d:"2026-09-26 09:20 · 审核员 SH-0213（初审）", p:"平台侧已整改完毕，进入发行上架环节。"},
-        {s:"bad", t:"平台复核驳回", d:"2026-10-08 15:30 · 审核员 SH-0213", p:"存在 3 项不达标内容，请按下方驳回意见修订后重新提审。"}
+        {s:"bad", t:"平台审核被驳回", d:"2026-10-08 15:30 · 审核员 SH-0213", p:"存在 2 项不达标内容，请按下方驳回意见修订后重新提审。"}
       ],
       warnings: null,
       authority: null,
       reject: {
-        count:"不达标 3 项",
+        count:"不达标 2 项",
         items:[
-          {tag:"内容违规", group:"游戏基础信息", title:"内容要素未申报玩家 UGC 自由输入", text:"「内容要素」标注为包含聊天功能与玩家 UGC 自由输入，但未提交 UGC 内容审核机制与侵权处置说明；另「适龄分级」16+ 与自由输入的不确定性不匹配，请补充说明或调整分级"},
-          {tag:"防沉迷失效", group:"审核配套测试物料", title:"「未成年人测试账号」未提供，两项验证无法进行", text:"「未成年人测试账号」为「未提供 · 不达标」，导致「时长限制验证」与「付费拦截验证」均无法执行，请补充至少 1 组未成年账号及密码后重新提交"},
-          {tag:"AI 溯源不全", group:"AI 生成溯源与版权材料", title:"「Agent 会话」第 2 轮日志缺失，溯源完整性不通过", text:"「Agent 会话」字段记录 26 轮，其中第 2 轮会话日志缺失；「溯源完整性」判定为不通过，请补充完整提示词工程记录后重新提交"}
+          {tag:"内容违规", group:"游戏基础信息", title:"游戏基础信息", text:"游戏宣传图片中存在违规图片，请即时整改", images:[["assets/8.webp","宣传封面 · 违规图片"],["assets/4.webp","宣传截图 · 违规图片"]]},
+          {tag:"内容违规", group:"游戏版本信息与程序包", title:"游戏版本信息与程序包", text:"检测到游戏包文件中带有涉黄涉政的图片，请严格遵守平台游戏上传承诺函"}
         ],
-        note:"以上为平台复核意见，整改后需重新提交平台审核。"
+        note:"以上为平台审核意见，整改后需重新提交平台审核。"
       },
-      history: [["v0.9.0","2026-09-22 16:45","已驳回","is-red","3 项不达标待整改"]],
+      history: [["v0.9.0","2026-09-22 16:45","已驳回","is-red","2 项不达标待整改"]],
       materials: [
         {t:"游戏基础信息", items:[["游戏分类","冒险 / 解谜"],["适龄分级","16+"],["内容要素","包含聊天功能 · 玩家 UGC 自由输入"],["一句话简介","深海科幻解谜冒险，玩家可自由输入并生成分支剧情"]]},
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","26 轮 · 第 2 轮会话日志缺失"],["AI 生成内容占比","48%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","不通过 · 待补充完整提示词工程记录"]]},
-        {t:"游戏程序包与在线试玩", items:[["提交版本","v0.9.0"],["安装包大小","2.4 GB"],["在线试玩","已开启"]]},
+        {t:"游戏版本信息与程序包", items:[["提交版本","v0.9.0"],["安装包大小","2.4 GB"],["在线试玩","已开启"]]},
         {t:"版权与资质文件", items:[["主体资质","营业执照 · 星野工作室"],["软著登记号","R-2026-0198"],["UGC 治理","已提交侵权投诉处理预案"]]},
         {t:"审核配套测试物料", items:[["未成年人测试账号","未提供 · 不达标"],["时长限制验证","未验证"],["付费拦截验证","未验证"]]},
       ],
@@ -309,7 +306,13 @@
 
   function renderReject(r) {
     return '<div class="w-reject-list">' + r.items.map(function (item) {
-      return '<div><div class="w-reject-head"><b>' + item.title + '</b><span class="w-badge is-red">' + item.tag + '</span></div><p>' + item.text + '</p></div>';
+      var media = '';
+      if (item.images && item.images.length) {
+        media = '<div class="w-reject-media">' + item.images.map(function (im) {
+          return materialFigure(im[0], im[1]);
+        }).join('') + '</div>';
+      }
+      return '<div><div class="w-reject-head"><b>' + item.title + '</b><span class="w-badge is-red">' + item.tag + '</span></div><p>' + item.text + '</p>' + media + '</div>';
     }).join('') + '</div><div class="w-note w-reject-note"><i class="ri-information-line"></i>' + r.note + '</div>';
   }
 
@@ -439,7 +442,7 @@
       attach['平台复核'] = '<div class="w-tl-attach">' + renderAuthority(work.authority) + '</div>';
     }
     if (work.reject) {
-      attach['平台复核驳回'] = '<div class="w-tl-attach">' + renderReject(work.reject) + '</div>';
+      attach['驳回'] = '<div class="w-tl-attach">' + renderReject(work.reject) + '</div>';
     }
     var merged = '<section class="w-card w-section">' + detailHead(no++, '审核进度', '最近更新 · ' + work.timeline[work.timeline.length - 1].d.split(' · ')[0]) + renderTimeline(work.timeline, work.warnings, attach);
     main += merged + '</section>';
